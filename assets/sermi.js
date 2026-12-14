@@ -1,4 +1,4 @@
-/* Sermi — novo layout (mock). Cabeçalho, rodapé, dados e interações compartilhados. */
+/* Sermi: novo layout (mock). Cabeçalho, rodapé, dados e interações compartilhados. */
 (function () {
   'use strict';
 
@@ -67,11 +67,11 @@
   };
 
   const LOJAS = [
-    { nome: 'Cravinhos', tag: 'Matriz e CD', end: 'R. Hilário Pessarelo, 97, Cravinhos - SP, 14140-000', fone: '16 3951-9191' },
-    { nome: 'Cravinhos — Centro', end: 'Rua XV de Novembro, 1068, Centro, Cravinhos - SP, 14140-000', fone: '16 3951-9192' },
-    { nome: 'Tambaú', end: 'Av. José Gatto, 1845, Tambaú - SP, 13710-000', fone: '(19) 3673-4676' },
-    { nome: 'Santa Rosa de Viterbo', end: 'R. Luís Bigneli, 58, Jardim Primavera, Santa Rosa de Viterbo - SP, 14270-000', fone: '(16) 3954-7240' },
-    { nome: 'Araraquara', end: 'Rua Maurício Galli, 3385, Jd. Imperador, Araraquara - SP, 14806-245', fone: '(16) 3357-1771' }
+    { nome: 'Cravinhos', tag: 'Matriz e CD', end: 'R. Hilário Pessarelo, 97, Cravinhos - SP, 14140-000', fone: '16 3951-9191', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/36/af/36af1fab-ee2b-421a-883a-1fea0910d73f/sermi_pecas_-_cravinhos.jpg' },
+    { nome: 'Cravinhos Centro', end: 'Rua XV de Novembro, 1068, Centro, Cravinhos - SP, 14140-000', fone: '16 3951-9192', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/38/c0/38c0c268-cd23-4cb7-b27d-205fa5d0b3c4/sermi_pecas_-_loja_2_-__rua_xv_de_novembro_1068.jpg' },
+    { nome: 'Tambaú', end: 'Av. José Gatto, 1845, Tambaú - SP, 13710-000', fone: '(19) 3673-4676', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/c8/be/c8be938a-6021-4aa7-9fd9-7eb595c492d9/sermi_pecas_-_tambau.jpg' },
+    { nome: 'Santa Rosa de Viterbo', end: 'R. Luís Bigneli, 58, Jardim Primavera, Santa Rosa de Viterbo - SP, 14270-000', fone: '(16) 3954-7240', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/ce/50/ce504941-ca42-4120-853d-b75864c6b144/sermi_pecas_-_santa_rosa_de_viterbo.jpg' },
+    { nome: 'Araraquara', end: 'Rua Maurício Galli, 3385, Jd. Imperador, Araraquara - SP, 14806-245', fone: '(16) 3357-1771', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/9a/02/9a0210fd-e639-4fee-80ad-d115dff52554/sermi_pecas_-_araraquara.jpg' }
   ];
   const ZAP = 'https://wa.me/5516994017495';
   const mapa = (e) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Sermi Auto Peças ' + e);
@@ -122,13 +122,9 @@
           <li><a href="categoria.html">Freios</a></li>
           <li><a href="categoria.html">Arrefecimento</a></li>
           <li><a href="categoria.html">Direção</a></li>
+          <li><a href="categoria.html">Embreagem</a></li>
+          <li><a href="categoria.html">Cabine</a></li>
           <li><a href="categoria.html">Tanques</a></li>
-          <li class="tipos">
-            <a href="categoria.html?tipo=carro" title="Peças para carro">${veic('carro', 'icone')}Carro</a>
-            <a href="categoria.html?tipo=moto" title="Peças para moto">${veic('moto', 'icone')}Moto</a>
-            <a href="categoria.html?tipo=picape" title="Peças para picape">${veic('picape', 'icone')}Picape</a>
-            <a href="categoria.html?tipo=caminhao" title="Peças para caminhão">${veic('caminhao', 'icone')}Caminhão</a>
-          </li>
         </ul></div>
       </nav>
     </header>`;
@@ -154,9 +150,9 @@
         </div>
       </div>
       <div class="container rodape-base">
-        <span>Seg. a sex., 8h às 18h · Sáb., 8h às 12h · contato@sermi.com.br</span>
+        <span>Seg. a sex., 8h às 18h. Sáb., 8h às 12h.<br>contato@sermi.com.br</span>
         <span class="selos"><span class="selo-seg">${ic('cadeado')}Site seguro</span><span class="selo-seg">${ic('escudo')}Compra protegida</span></span>
-        <span>Sermi Auto Peças LTDA · CNPJ 58.419.227/0001-56 · Cravinhos - SP · Desde 1988</span>
+        <span>Sermi Auto Peças LTDA, desde 1988<br>CNPJ 58.419.227/0001-56, Cravinhos - SP</span>
       </div>
     </footer>
     <a class="zap-flutuante" href="${ZAP}" aria-label="Falar no WhatsApp">${ZAP_SVG}</a>`;
@@ -185,6 +181,8 @@
     function reinicia() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => ir(atual + 1), 6500); }
     raiz.addEventListener('mouseenter', () => clearInterval(timer));
     raiz.addEventListener('mouseleave', reinicia);
+    raiz.addEventListener('focusin', () => clearInterval(timer));
+    raiz.addEventListener('focusout', reinicia);
     marca(); reinicia();
   }
 

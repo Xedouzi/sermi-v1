@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Kit Coxim Dianteiro Motor Ford Cargo R9024 | Sermi Auto Peças</title>
+<meta name="description" content="Kit coxim dianteiro do motor, superior e inferior, Suporte Rei R9024 para Ford Cargo 1722 a 3132. R$ 125,92 na Sermi Auto Peças.">
 <link rel="icon" href="assets/logo-sermi.svg">
 <link rel="stylesheet" href="assets/sermi.css">
 </head>
@@ -30,12 +31,12 @@
         <div class="compra-topo">
           <div class="marca-linha"><a href="categoria.html">Suporte Rei</a><span>Cód. Sermi 82798</span><span>Ref. R9024</span></div>
           <h1>Kit Coxim Dianteiro do Motor, Superior e Inferior, Ford Cargo 1722 a 3132</h1>
-          <div class="nota"><span class="estrelas" aria-hidden="true" style="color:var(--linha-forte)">★★★★★</span><span>Seja o primeiro a avaliar</span></div>
+          <div class="nota"><span class="estrelas" aria-hidden="true" style="color:var(--apoio)">★★★★★</span><span>Seja o primeiro a avaliar</span></div>
         </div>
 
         <div class="resumo-aplicacao">
           <span data-icone="check"></span>
-          <div><strong>Serve em: Ford Cargo 1722, 2428, 2429, 2622 e 3132</strong>Linha Novo Cargo. <a href="#compatibilidade">Ver tabela completa de compatibilidade</a></div>
+          <div><strong>Serve em: Ford Cargo 1722, 2428, 2429, 2622 e 3132</strong>Linha Novo Cargo. <a href="#compatibilidade" style="white-space:nowrap">Ver tabela completa</a></div>
         </div>
 
         <div class="preco-bloco">
@@ -46,9 +47,9 @@
 
         <div class="qtd-linha">
           <div class="qtd"><button type="button" aria-label="Diminuir quantidade" data-qtd="-1">−</button><input id="qtd" value="1" inputmode="numeric" aria-label="Quantidade"><button type="button" aria-label="Aumentar quantidade" data-qtd="1">+</button></div>
-          <button class="btn btn-primario comprar" type="button"><span data-icone="carrinho"></span>Adicionar ao carrinho</button>
+          <button class="btn btn-primario comprar" type="button"><span data-icone="carrinho"></span>Comprar</button>
         </div>
-        <a class="btn btn-zap" href="https://wa.me/5516994017495?text=Ol%C3%A1!%20Quero%20confirmar%20se%20o%20Kit%20Coxim%20R9024%20(c%C3%B3d.%2082798)%20serve%20no%20meu%20caminh%C3%A3o." target="_blank" rel="noopener"><span data-icone="conversa"></span>Confirmar compatibilidade no WhatsApp</a>
+        <a class="btn btn-zap" href="https://wa.me/5516994017495?text=Ol%C3%A1!%20Quero%20confirmar%20se%20o%20Kit%20Coxim%20R9024%20(c%C3%B3d.%2082798)%20serve%20no%20meu%20caminh%C3%A3o." target="_blank" rel="noopener"><span data-icone="conversa"></span>Confirmar no WhatsApp</a>
 
         <div class="caixa">
           <div class="caixa-linha"><span data-icone="entrega"></span><div><strong>Calcular frete</strong>
@@ -162,7 +163,7 @@
       <div class="lateral-card">
         <h3>Compre junto</h3>
         <p>Itens que costumam ir na mesma revisão.</p>
-        <ul class="vitrine" id="junto" style="grid-template-columns:1fr"></ul>
+        <div id="junto"></div>
       </div>
     </aside>
   </div>
@@ -199,7 +200,7 @@
   document.getElementById('form-cep').addEventListener('submit', e => {
     e.preventDefault();
     const r = document.getElementById('frete');
-    if (cep.value.replace(/\D/g, '').length !== 8) { r.innerHTML = '<p style="color:#B3261E;margin:0">Digite os 8 números do CEP.</p>'; return; }
+    if (cep.value.replace(/\D/g, '').length !== 8) { r.innerHTML = '<p style="color:var(--vermelho-forte);margin:0">Digite os 8 números do CEP.</p>'; return; }
     r.innerHTML = '<div><span>Retirar na loja (Cravinhos)</span><strong>Grátis</strong></div><div><span>Transportadora</span><strong>calculado pela ShopPub</strong></div>';
   });
 
@@ -216,7 +217,7 @@
 
   // vitrines
   const por = id => S.PRODUTOS.find(p => p.id === id);
-  document.getElementById('junto').innerHTML = [por(72069)].map(S.card).join('');
+  const j = por(72069); document.getElementById('junto').innerHTML = `<a class="junto" href="#"><img src="${j.img}" alt=""><span><span>${j.nome}</span><strong>${S.brl(j.preco)}</strong></span></a><button class="btn btn-contorno btn-bloco" type="button">Adicionar junto</button>`;
   document.getElementById('relacionados').innerHTML = S.PRODUTOS.filter(p => p.id !== 82798 && (p.mont.includes('Ford') || (p.tipos.includes('caminhao') && !p.mont.length))).map(S.card).join('');
 })();
 </script>

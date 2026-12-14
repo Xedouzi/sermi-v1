@@ -19,10 +19,8 @@
       <ul class="trilho">
         <li class="slide slide-vermelho" aria-roledescription="slide" aria-label="1 de 3">
           <div class="slide-texto">
-            <span class="marca">Mobil · Lubrax</span>
             <h2>Óleo certo pro seu diesel</h2>
-            <p>15W40 CI4 para motores turbo de picape e caminhão. Frasco, galão ou balde de 20 litros.</p>
-            <span class="slide-preco">a partir de <strong>R$ 48,12</strong></span>
+            <p>Mobil e Lubrax 15W40 CI4, a partir de R$ 48,12.</p>
             <a class="btn btn-claro" href="categoria.html">Ver lubrificantes</a>
           </div>
           <div class="slide-foto duplo">
@@ -32,10 +30,8 @@
         </li>
         <li class="slide slide-claro" aria-roledescription="slide" aria-label="2 de 3">
           <div class="slide-texto">
-            <span class="marca">Roadline · linha pesada</span>
             <h2>Rodas forjadas para caminhão</h2>
-            <p>Alumínio 22.5, 10 furos, polida por dentro e por fora. Mais leve que a de aço e pronta para o seu cavalo mecânico.</p>
-            <span class="slide-preco"><strong>R$ 1.610,00</strong></span>
+            <p>Roadline 22.5 de alumínio, 10 furos, por R$ 1.610,00.</p>
             <a class="btn btn-primario" href="categoria.html?tipo=caminhao">Ver peças para caminhão</a>
           </div>
           <div class="slide-foto">
@@ -44,10 +40,8 @@
         </li>
         <li class="slide slide-grafite" aria-roledescription="slide" aria-label="3 de 3">
           <div class="slide-texto">
-            <span class="marca">Bardahl</span>
             <h2>Aditivo Max S10 Diesel</h2>
-            <p>Limpa bicos e protege o sistema de injeção. O mais vendido da loja, com estoque para pronta entrega.</p>
-            <span class="slide-preco"><strong>R$ 53,66</strong> o frasco de 500 ml</span>
+            <p>Bardahl limpa os bicos do diesel S10. Frasco de 500 ml por R$ 53,66.</p>
             <a class="btn btn-claro" href="produto.html">Comprar agora</a>
           </div>
           <div class="slide-foto">
@@ -74,24 +68,11 @@
   <section class="secao" aria-labelledby="t-veiculo">
     <div class="container">
       <div class="secao-cabeca"><div><h2 id="t-veiculo">Comece pelo seu veículo</h2><p>Escolha o tipo e a gente mostra só o que serve.</p></div></div>
-      <div class="veiculo">
-        <div class="tipos-veiculo" role="group" aria-label="Tipo de veículo">
-          <button class="tipo" type="button" data-tipo="carro" aria-pressed="false"><span data-veic="carro"></span><strong>Carro</strong><small>Passeio e utilitário</small></button>
-          <button class="tipo" type="button" data-tipo="moto" aria-pressed="false"><span data-veic="moto"></span><strong>Moto</strong><small>Street e trail</small></button>
-          <button class="tipo" type="button" data-tipo="picape" aria-pressed="false"><span data-veic="picape"></span><strong>Picape</strong><small>Leve e média</small></button>
-          <button class="tipo" type="button" data-tipo="caminhao" aria-pressed="true"><span data-veic="caminhao"></span><strong>Caminhão</strong><small>Linha pesada</small></button>
-        </div>
-        <form class="form-veiculo" action="categoria.html" id="form-veiculo">
-          <h3 id="form-titulo">Peças para caminhão</h3>
-          <input type="hidden" name="tipo" id="f-tipo" value="caminhao">
-          <div class="linha3">
-            <div class="campo"><label for="f-mont">Montadora</label><select class="select" id="f-mont" name="montadora"></select></div>
-            <div class="campo"><label for="f-mod">Modelo</label><select class="select" id="f-mod" name="modelo" disabled></select></div>
-            <div class="campo"><label for="f-ano">Ano</label><select class="select" id="f-ano" name="ano"></select></div>
-          </div>
-          <button class="btn btn-primario btn-bloco" type="submit">Ver peças compatíveis</button>
-          <p class="dica">Não sabe o modelo? Busque só pela montadora ou pelo ano.</p>
-        </form>
+      <div class="tipos-veiculo">
+        <a class="tipo" href="categoria.html?tipo=carro"><span class="tipo-foto"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/2018_Volkswagen_Polo_1.6_MSi_Trendline_%28Brazil%2C_front%29.jpg/960px-2018_Volkswagen_Polo_1.6_MSi_Trendline_%28Brazil%2C_front%29.jpg" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Carro</strong><small>Passeio e utilitário</small></span></a>
+        <a class="tipo" href="categoria.html?tipo=moto"><span class="tipo-foto"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/%E3%83%9B%E3%83%B3%E3%83%80_CG125.jpg/960px-%E3%83%9B%E3%83%B3%E3%83%80_CG125.jpg" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Moto</strong><small>Street e trail</small></span></a>
+        <a class="tipo" href="categoria.html?tipo=picape"><span class="tipo-foto"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Toyota_Hilux_2.4_E_4x2_2020.jpg/960px-Toyota_Hilux_2.4_E_4x2_2020.jpg" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Picape</strong><small>Leve e média</small></span></a>
+        <a class="tipo" href="categoria.html?tipo=caminhao"><span class="tipo-foto"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/20221014E-_Scania_R450_Herois_da_estrada.jpg/960px-20221014E-_Scania_R450_Herois_da_estrada.jpg" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Caminhão</strong><small>Linha pesada</small></span></a>
       </div>
     </div>
   </section>
@@ -101,12 +82,14 @@
     <div class="container">
       <div class="secao-cabeca"><h2 id="t-deptos">Departamentos</h2><a class="link-seta" href="categoria.html">Ver todos</a></div>
       <div class="departamentos">
-        <a class="depto" href="categoria.html"><img src="https://shoppubcdn.com/sermi/media/uploads/produtos/categoriaimagem/roovnkfj/lubrificantes.png" alt="" loading="lazy">Lubrificantes</a>
-        <a class="depto" href="categoria.html"><img src="https://shoppubcdn.com/sermi/media/uploads/banners/2025/wdpdowac/2-aditivo-motores-icone-sermi-auto-pecas.png" alt="" loading="lazy">Aditivos</a>
-        <a class="depto" href="categoria.html"><img src="https://shoppubcdn.com/sermi/media/uploads/produtos/categoriaimagem/muoxmirg/kit.png" alt="" loading="lazy">Kits revisão</a>
-        <a class="depto" href="categoria.html"><img src="https://shoppubcdn.com/sermi/media/uploads/banners/2025/vylhdrnj/icone-disco-freio.png" alt="" loading="lazy">Freios</a>
-        <a class="depto" href="categoria.html"><img src="https://shoppubcdn.com/sermi/media/uploads/produtos/categoriaimagem/fdcakipo/barra-de-direcao-sermi-pecas.png" alt="" loading="lazy">Direção</a>
-        <a class="depto" href="categoria.html"><img src="https://shoppubcdn.com/sermi/media/uploads/banners/2025/bcjlafsd/6-oleos-hidraulicos-icone-sermi-auto-pecas.png" alt="" loading="lazy">Óleos hidráulicos</a>
+        <a class="depto" href="categoria.html"><span class="depto-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=500,q=80,f=auto/sermi/media/uploads/produtos/foto/trcmxtjl/71911-1.png" alt="" loading="lazy"></span><span class="depto-nome"><strong>Lubrificantes</strong><small>Óleos de motor e câmbio</small></span></a>
+        <a class="depto" href="categoria.html"><span class="depto-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=500,q=80,f=auto/sermi/media/migration/e69535d699671893ee01fb98df0428edd6a48b51/667962673c003.jpg" alt="" loading="lazy"></span><span class="depto-nome"><strong>Aditivos</strong><small>Combustível e radiador</small></span></a>
+        <a class="depto" href="categoria.html"><span class="depto-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=500,q=80,f=auto/sermi/media/migration/4c1853d52dadd6a8ea6f1484a4d280ba69a84d20/68442d62386cc.jpg" alt="" loading="lazy"></span><span class="depto-nome"><strong>Motor</strong><small>Coxins, juntas e suportes</small></span></a>
+        <a class="depto" href="categoria.html"><span class="depto-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=500,q=80,f=auto/sermi/media/migration/d37eb2e6a8d8a5c64834505e6bb73ae5113d0586/611ac672a56bb.jpg" alt="" loading="lazy"></span><span class="depto-nome"><strong>Freios</strong><small>Pastilhas, lonas e discos</small></span></a>
+        <a class="depto" href="categoria.html"><span class="depto-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=500,q=80,f=auto/sermi/media/migration/16bfb19d8c66643bf6b0610f33ebfdd215e53025/67addc69ef818.jpg" alt="" loading="lazy"></span><span class="depto-nome"><strong>Arrefecimento</strong><small>Bombas d’água e radiadores</small></span></a>
+        <a class="depto" href="categoria.html"><span class="depto-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=500,q=80,f=auto/sermi/media/migration/8545e4bf143a36f347bd91790f318a57d2f9cf5e/656723697b178.jpg" alt="" loading="lazy"></span><span class="depto-nome"><strong>Embreagem</strong><small>Kits, platôs e discos</small></span></a>
+        <a class="depto" href="categoria.html"><span class="depto-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=500,q=80,f=auto/sermi/media/migration/c826f30d2876fb6c440756ec6c8de84154971bc9/663b80c728269.jpg" alt="" loading="lazy"></span><span class="depto-nome"><strong>Rodas</strong><small>Alumínio e aço</small></span></a>
+        <a class="depto" href="categoria.html"><span class="depto-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=500,q=80,f=auto/sermi/media/migration/6707357e4ef9046db9d65583042144960e2f9e08/6856a54d0b311.jpg" alt="" loading="lazy"></span><span class="depto-nome"><strong>Cabine</strong><small>Retrovisores e acessórios</small></span></a>
       </div>
     </div>
   </section>
@@ -122,9 +105,10 @@
   <!-- Marcas -->
   <section class="secao secao-nevoa" aria-labelledby="t-marcas">
     <div class="container">
-      <div class="secao-cabeca"><h2 id="t-marcas">Marcas que você encontra aqui</h2></div>
+      <div class="secao-cabeca"><h2 id="t-marcas">Marcas que você encontra aqui</h2><button class="pausar" type="button" id="pausar-marcas" aria-pressed="false">Pausar</button></div>
       <div class="marcas">
-        <a class="marca-chip" href="categoria.html">LUBRAX</a><a class="marca-chip" href="categoria.html">MOBIL</a><a class="marca-chip" href="categoria.html">BARDAHL</a><a class="marca-chip" href="categoria.html">BEPO</a><a class="marca-chip" href="categoria.html">LUK</a><a class="marca-chip" href="categoria.html">INDISA</a><a class="marca-chip" href="categoria.html">ROADLINE</a><a class="marca-chip" href="categoria.html">SUPORTE REI</a><a class="marca-chip" href="categoria.html">EVORA</a><a class="marca-chip" href="categoria.html">TEXACO</a><a class="marca-chip" href="categoria.html">SIEGER</a><a class="marca-chip" href="categoria.html">ZM</a>
+        <div class="marcas-fila "><div class="marcas-trilho"><a class="marca-item" href="categoria.html">Lubrax</a><a class="marca-item" href="categoria.html">Mobil</a><a class="marca-item" href="categoria.html">Bardahl</a><a class="marca-item" href="categoria.html">Bepo</a><a class="marca-item" href="categoria.html">LuK</a><a class="marca-item" href="categoria.html">Indisa</a><span aria-hidden="true" class="marcas-copia"><a tabindex="-1" class="marca-item" href="categoria.html">Lubrax</a><a tabindex="-1" class="marca-item" href="categoria.html">Mobil</a><a tabindex="-1" class="marca-item" href="categoria.html">Bardahl</a><a tabindex="-1" class="marca-item" href="categoria.html">Bepo</a><a tabindex="-1" class="marca-item" href="categoria.html">LuK</a><a tabindex="-1" class="marca-item" href="categoria.html">Indisa</a></span></div></div>
+        <div class="marcas-fila reversa"><div class="marcas-trilho"><a class="marca-item" href="categoria.html">Roadline</a><a class="marca-item" href="categoria.html">Suporte Rei</a><a class="marca-item" href="categoria.html">Evora</a><a class="marca-item" href="categoria.html">Texaco</a><a class="marca-item" href="categoria.html">Sieger</a><a class="marca-item" href="categoria.html">ZM</a><span aria-hidden="true" class="marcas-copia"><a tabindex="-1" class="marca-item" href="categoria.html">Roadline</a><a tabindex="-1" class="marca-item" href="categoria.html">Suporte Rei</a><a tabindex="-1" class="marca-item" href="categoria.html">Evora</a><a tabindex="-1" class="marca-item" href="categoria.html">Texaco</a><a tabindex="-1" class="marca-item" href="categoria.html">Sieger</a><a tabindex="-1" class="marca-item" href="categoria.html">ZM</a></span></div></div>
       </div>
     </div>
   </section>
@@ -145,29 +129,36 @@
   const S = window.Sermi;
   // ícones
   document.querySelectorAll('[data-icone]').forEach(el => el.insertAdjacentHTML('afterbegin', S.ic(el.dataset.icone)));
-  document.querySelectorAll('[data-veic]').forEach(el => el.outerHTML = S.veic(el.dataset.veic));
   document.querySelector('[data-ant]').innerHTML = S.ic('esq');
   document.querySelector('[data-prox]').innerHTML = S.ic('dir');
   S.carrossel(document.getElementById('carrossel'));
 
-  // veículo
-  const tipoEl = document.getElementById('f-tipo'), tit = document.getElementById('form-titulo');
-  const c = S.cascata({ tipoInicial: 'caminhao', montSel: document.getElementById('f-mont'), modSel: document.getElementById('f-mod'), anoDe: document.getElementById('f-ano') });
-  const nomes = { carro: 'carro', moto: 'moto', picape: 'picape', caminhao: 'caminhão' };
-  document.querySelectorAll('.tipo').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.tipo').forEach(x => x.setAttribute('aria-pressed', x === b));
-    tipoEl.value = b.dataset.tipo; c.setTipo(b.dataset.tipo); tit.textContent = 'Peças para ' + nomes[b.dataset.tipo];
-  }));
+  // crédito das fotos de veículos (Wikimedia Commons)
+  document.querySelector('.rodape-base').insertAdjacentHTML('beforeend', '<span class="creditos">Fotos de veículos: Wikimedia Commons, licenças CC BY-SA. <a href="https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Polo_1.6_MSi_Trendline_(Brazil,_front).jpg">Polo</a>, <a href="https://commons.wikimedia.org/wiki/File:%E3%83%9B%E3%83%B3%E3%83%80_CG125.jpg">CG 125</a>, <a href="https://commons.wikimedia.org/wiki/File:Toyota_Hilux_2.4_E_4x2_2020.jpg">Hilux</a>, <a href="https://commons.wikimedia.org/wiki/File:20221014E-_Scania_R450_Herois_da_estrada.jpg">Scania R450</a>.</span>');
+
+  // pausa do letreiro
+  const bp = document.getElementById('pausar-marcas'), mc = document.querySelector('.marcas');
+  bp.addEventListener('click', () => { const p = mc.classList.toggle('pausado'); bp.setAttribute('aria-pressed', p); bp.textContent = p ? 'Continuar' : 'Pausar'; });
 
   // vitrine
   document.getElementById('vendidos').innerHTML = [...S.PRODUTOS].sort((a, b) => b.vendas - a.vendas).slice(0, 8).map(S.card).join('');
 
   // lojas
   document.getElementById('lista-lojas').innerHTML = S.LOJAS.map(l => `<article class="loja">
-    <h3>${l.nome}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</h3>
-    <p>${S.ic('pin')}<span>${l.end}</span></p>
-    <p>${S.ic('fone')}<a href="tel:${l.fone.replace(/\D/g, '')}">${l.fone}</a></p>    <div class="loja-acoes"><a class="btn btn-contorno" href="${S.mapa(l.end)}" target="_blank" rel="noopener">${S.ic('pin')}Como chegar</a><a class="btn btn-zap" href="${S.ZAP}" target="_blank" rel="noopener">WhatsApp</a></div>
-  </article>`).join('');
+    <img class="loja-foto" src="${l.foto}" alt="Fachada da loja Sermi em ${l.nome}" loading="lazy">
+    <div class="loja-info">
+      <h3>${l.nome}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</h3>
+      <p>${S.ic('pin')}<span>${l.end}</span></p>
+      <p>${S.ic('fone')}<a href="tel:${l.fone.replace(/\D/g, '')}">${l.fone}</a></p>
+      <div class="loja-acoes"><a class="btn btn-contorno" href="${S.mapa(l.end)}" target="_blank" rel="noopener">${S.ic('pin')}Como chegar</a><a class="btn btn-zap" href="${S.ZAP}?text=${encodeURIComponent('Olá! Vim pelo site e quero falar com a loja de ' + l.nome + '.')}" target="_blank" rel="noopener">${S.ic('conversa')}WhatsApp</a></div>
+    </div>
+  </article>`).join('') + `<article class="loja loja-cta">
+    <div class="loja-info">
+      <h3>Não sabe qual peça pedir?</h3>
+      <p>Mande o modelo, o ano ou uma foto da peça antiga. Um vendedor responde e separa na loja mais perto de você.</p>
+      <div class="loja-acoes"><a class="btn btn-claro" href="${S.ZAP}" target="_blank" rel="noopener">${S.ic('conversa')}Chamar no WhatsApp</a></div>
+    </div>
+  </article>`;
 })();
 </script>
 </body>

@@ -158,6 +158,32 @@
     <a class="zap-flutuante" href="${ZAP}" aria-label="Falar no WhatsApp">${ZAP_SVG}</a>`;
   }
 
+
+  /* ---------------- Avaliações do Google (texto literal do Google, consulta 14/12/2026) ---------------- */
+  const GOOGLE_SVG = '<svg class="logo-google" viewBox="0 0 48 48" aria-hidden="true"><path class="g-amarelo" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path class="g-vermelho" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path class="g-verde" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path class="g-azul" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+  const AVALIACOES = [
+    { nome: 'Ingrid Barreto', texto: 'A primeira foi um jogo de porcas centralizadora que não estava conseguindo achar em lugar nenhum perto de mim, a segunda foi um kit embreagem para caminhão. […] Toda vez que eu preciso de algo para meu caminhão acho aqui.' },
+    { nome: 'Antônio Maria Coutinho', texto: 'Já é a terceira compra que faço a distância (resido em Santa Catarina) e foi atendida plenamente.' },
+    { nome: 'Alexandre Pasquini', texto: 'Envio super rápido, com excelente pós venda.' }
+  ];
+  const GOOGLE_LINK = 'https://share.google/IBtFHIB51m0q24mQ3';
+  function avaliacoes() {
+    document.querySelectorAll('[data-avaliacoes]').forEach(alvo => {
+      const selo = alvo.dataset.avaliacoes === 'selo';
+      alvo.innerHTML = `<div class="container">
+        <div class="secao-cabeca qs-cabeca"><div><h2 id="t-confianca">Quem compra, volta</h2><p class="fonte-google">Avaliações de clientes no ${GOOGLE_SVG}<span>Google</span></p></div><a class="link-seta" href="${GOOGLE_LINK}" target="_blank" rel="noopener">Ver todas no Google</a></div>
+        <div class="qs-confianca${selo ? '' : ' sem-selo'}">${AVALIACOES.map((a, i) => `<figure class="qs-depo${i === 0 ? ' qs-depo-grande' : ''}">
+          <blockquote><p>${a.texto}</p></blockquote>
+          <figcaption><span>${a.nome}</span>${GOOGLE_SVG}<span class="sr-only">, avaliação no Google</span></figcaption>
+        </figure>`).join('')}${selo ? `<div class="qs-selo">
+          <img src="https://cdn.shoppub.io/sermi/media/filer_public/e5/9f/e59fd9a1-8dc7-4c02-8572-2985484c28c4/sermi_mercadolider_platinum.png" alt="Selo MercadoLíder Platinum" width="120" height="120" loading="lazy">
+          <p><strong>MercadoLíder Platinum</strong>Mais de 10 mil vendas no Mercado Livre.</p>
+          <a class="link-seta" href="https://www.mercadolivre.com.br/pagina/sermipecas" target="_blank" rel="noopener">Ver a loja no Mercado Livre</a>
+        </div>` : ''}</div>
+      </div>`;
+    });
+  }
+
   /* ---------------- Carrossel ---------------- */
   function carrossel(raiz) {
     const trilho = raiz.querySelector('.trilho');
@@ -212,4 +238,5 @@
   window.Sermi = { I, ic, veic, PRODUTOS, VEICULOS, LOJAS, ZAP, mapa, brl, card, carrossel, cascata, estoqueTxt };
   cabecalho();
   rodape();
+  avaliacoes();
 })();

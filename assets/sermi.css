@@ -594,3 +594,4 @@ p{text-wrap:pretty}
   .etiqueta{font-size:.62rem;padding:.15rem .4rem}
 }
 .vitrine-trilho{scroll-padding-inline:6px}.deps{scroll-padding-inline:4px}
+@media (max-width:40rem){.entrar{gap:0;border:0;border-radius:50%}.entrar>span:not(.bola){display:none}.entrar:hover{background:none}}

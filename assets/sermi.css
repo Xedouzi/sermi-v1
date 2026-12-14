@@ -621,3 +621,5 @@ p{text-wrap:pretty}
 .produto .btn-primario{background:var(--branco);color:var(--vermelho-forte);box-shadow:inset 0 0 0 1.5px var(--vermelho);font-size:.82rem}
 .produto .btn-primario:hover{background:var(--vermelho);color:var(--branco)}
 .produto .btn-primario:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+/* Listagem: cards no mesmo tamanho discreto da home */
+@media (min-width:40.01rem){#resultados.vitrine{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:.85rem}}

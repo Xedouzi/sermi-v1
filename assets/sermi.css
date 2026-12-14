@@ -733,10 +733,8 @@ p{text-wrap:pretty}
 .nl-cabeca .icone{width:20px;height:20px}
 .nl-cidades{margin-bottom:.4rem}
 .nl-aviso{min-height:1.5em;margin:0 0 .8rem;font-size:.93rem;color:var(--tinta-2)}
-.nl-grade{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:1.5rem;align-items:start;padding-bottom:clamp(2.5rem,5vw,4rem)}
-.nl-lista{display:grid;gap:1rem;margin:0;padding:0;list-style:none}
+.nl-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem;margin:0;padding:0 0 clamp(2.5rem,5vw,4rem);list-style:none}
 .nl-loja{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);overflow:hidden;border-radius:var(--raio);background:var(--branco);box-shadow:inset 0 0 0 1px var(--linha)}
-.nl-loja:has([aria-pressed="true"]){box-shadow:inset 0 0 0 2px var(--vermelho)}
 .nl-foto{width:100%;height:100%;min-height:200px;object-fit:cover}
 .nl-info{display:grid;align-content:center;gap:.55rem;padding:1.2rem 1.4rem}
 .nl-info h2{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:1.3rem;font-weight:750}
@@ -745,12 +743,12 @@ p{text-wrap:pretty}
 .nl-info p .icone{width:18px;height:18px;margin-top:.15rem;flex:none;color:var(--vermelho)}
 .nl-info a{color:inherit}
 .nl-dist{font-weight:650;color:var(--verde-tinta)!important}
-.nl-ver[aria-pressed="true"]{border-color:var(--vermelho);background:var(--vermelho-claro);color:var(--vermelho-forte)}
-.nl-mapa{position:sticky;top:9rem;margin:0}
-.nl-mapa iframe{display:block;width:100%;aspect-ratio:4/5;max-height:calc(100vh - 12rem);border:0;border-radius:var(--raio);background:var(--nevoa)}
-.nl-mapa p{margin:.6rem 0 0;font-size:.88rem;color:var(--apoio)}
-.nl-retira-grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem;align-items:start}
-.nl-passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none;counter-reset:p}
+.nl-ver{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--vermelho-forte);font:inherit;font-size:.93rem;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nl-ver:hover{color:var(--vermelho)}
+.nl-mapa-card{grid-column:1/-1;border-top:1px solid var(--linha)}
+.nl-mapa-card iframe{display:block;width:100%;height:280px;border:0;background:var(--nevoa)}
+.nl-retira-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;counter-reset:p}
+.nl-passos{display:contents;margin:0;padding:0;list-style:none}
 .nl-passos li{counter-increment:p;display:grid;gap:.35rem;align-content:start;padding:1.3rem;border-radius:var(--raio);background:var(--branco);box-shadow:inset 0 0 0 1px var(--linha)}
 .nl-passos li::before{content:counter(p);display:grid;place-items:center;width:36px;height:36px;margin-bottom:.4rem;border-radius:50%;background:var(--vermelho);color:var(--branco);font-weight:800}
 .nl-passos strong{font-size:1.05rem}
@@ -764,9 +762,8 @@ p{text-wrap:pretty}
 .nl-horario dd{margin:0;font-weight:700}
 .nl-horario p{margin:.9rem 0 0;font-size:.9rem;color:var(--rodape-texto)}
 @media (max-width:60rem){
-  .nl-grade,.nl-retira-grade{grid-template-columns:minmax(0,1fr)}
-  .nl-mapa,.nl-ver{display:none}
-  .nl-loja:has([aria-pressed="true"]){box-shadow:inset 0 0 0 1px var(--linha)}
+  .nl-lista{grid-template-columns:minmax(0,1fr)}
+  .nl-retira-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:40rem){
   .nl-cabeca .btn{flex:1}
@@ -775,7 +772,7 @@ p{text-wrap:pretty}
   .nl-loja{grid-template-columns:minmax(0,1fr)}
   .nl-foto{min-height:0;aspect-ratio:16/9}
   .nl-info .loja-acoes .btn{flex:1}
-  .nl-passos{grid-template-columns:minmax(0,1fr)}
+  .nl-retira-grade{grid-template-columns:minmax(0,1fr)}
   .nl-passos li{grid-template-columns:auto minmax(0,1fr);column-gap:.9rem}
   .nl-passos li::before{grid-row:span 2;margin:0}
 }

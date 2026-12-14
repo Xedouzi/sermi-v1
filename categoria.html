@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Peças automotivas | Sermi Auto Peças</title>
+<link rel="icon" href="assets/logo-sermi.svg">
+<link rel="stylesheet" href="assets/sermi.css">
+</head>
+<body data-pagina="categoria">
+<div id="topo"></div>
+
+<main class="container">
+  <ol class="trilha" aria-label="Você está em">
+    <li><a href="index.html">Início</a></li>
+    <li aria-current="page" id="trilha-atual">Todas as peças</li>
+  </ol>
+
+  <div class="lista-cabeca">
+    <h1 id="titulo">Todas as peças</h1>
+    <p>Filtre pelo seu veículo para ver só o que é compatível. Ficou em dúvida? Chame no WhatsApp e um vendedor confere pra você.</p>
+  </div>
+
+  <div class="tipos-faixa" role="group" aria-label="Tipo de veículo" id="tipos"></div>
+
+  <div class="lista">
+    <aside class="filtros" id="filtros" aria-label="Filtros">
+      <div class="filtros-topo">
+        <h2>Filtros</h2>
+        <button class="limpar" type="button" id="limpar-tudo">Limpar tudo</button>
+      </div>
+
+      <div class="meu-veiculo">
+        <h3><span data-icone="carroIcone"></span>Meu veículo</h3>
+        <div class="campo"><label for="v-mont">Montadora</label><select class="select" id="v-mont"></select></div>
+        <div class="linha2">
+          <div class="campo"><label for="v-mod">Modelo</label><select class="select" id="v-mod" disabled></select></div>
+          <div class="campo"><label for="v-ano">Ano</label><select class="select" id="v-ano"></select></div>
+        </div>
+      </div>
+
+      <details class="grupo" open data-grupo="cat">
+        <summary>Categoria</summary>
+        <div class="grupo-corpo"></div>
+      </details>
+      <details class="grupo" open data-grupo="marca">
+        <summary>Marca</summary>
+        <div class="grupo-corpo"><input class="grupo-busca" type="search" placeholder="Buscar marca" aria-label="Buscar marca"></div>
+      </details>
+      <details class="grupo" open data-grupo="preco">
+        <summary>Preço</summary>
+        <div class="grupo-corpo">
+          <div class="faixa-preco">
+            <input class="input" id="p-min" inputmode="numeric" placeholder="R$ mín." aria-label="Preço mínimo">
+            <span>até</span>
+            <input class="input" id="p-max" inputmode="numeric" placeholder="R$ máx." aria-label="Preço máximo">
+          </div>
+          <div class="atalhos-preco">
+            <button class="atalho" type="button" data-faixa="0-100">Até R$ 100</button>
+            <button class="atalho" type="button" data-faixa="100-500">R$ 100 a 500</button>
+            <button class="atalho" type="button" data-faixa="500-">Acima de R$ 500</button>
+          </div>
+        </div>
+      </details>
+      <details class="grupo" data-grupo="disp">
+        <summary>Disponibilidade</summary>
+        <div class="grupo-corpo"></div>
+      </details>
+      <details class="grupo" data-grupo="pos">
+        <summary>Posição</summary>
+        <div class="grupo-corpo"></div>
+      </details>
+      <button class="btn btn-primario btn-bloco ver-resultados" type="button" id="ver-resultados">Ver resultados</button>
+    </aside>
+    <div class="gaveta-fundo" id="gaveta-fundo"></div>
+
+    <section aria-labelledby="titulo">
+      <div class="resultados-barra">
+        <button class="btn btn-contorno btn-filtros" type="button" id="abrir-filtros"><span data-icone="filtro"></span>Filtros</button>
+        <p class="contagem" id="contagem" aria-live="polite"></p>
+        <label class="ordenar">Ordenar por
+          <select class="select" id="ordem">
+            <option value="rel">Mais relevantes</option>
+            <option value="vendas">Mais vendidos</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="az">Nome (A–Z)</option>
+          </select>
+        </label>
+      </div>
+      <div class="aplicados" id="aplicados"></div>
+      <ul class="vitrine" id="resultados"></ul>
+    </section>
+  </div>
+</main>
+
+<div id="rodape"></div>
+<script src="assets/sermi.js"></script>
+<script>
+(function () {
+  const S = window.Sermi;
+  const $ = (s, r = document) => r.querySelector(s);
+  document.querySelectorAll('[data-icone]').forEach(el => el.outerHTML = S.ic(el.dataset.icone));
+
+  const norm = (t) => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const url = new URLSearchParams(location.search);
+  const estado = {
+    tipo: url.get('tipo') || '',
+    mont: url.get('montadora') || '',
+    mod: url.get('modelo') || '',
+    ano: url.get('ano') || '',
+    q: url.get('q') || '',
+    cat: new Set(), marca: new Set(), disp: new Set(), pos: new Set(),
+    min: '', max: '', ordem: 'rel'
+  };
+  if (estado.q) $('#q').value = estado.q;
+
+  /* ---------- Regras de compatibilidade ---------- */
+  const regras = {
+    tipo: (p) => !estado.tipo || p.tipos.includes(estado.tipo),
+    mont: (p) => !estado.mont || !p.mont.length || p.mont.includes(estado.mont),
+    mod: (p) => { if (!estado.mod) return true; if (!p.mont.length) return true; const k = norm(estado.mod).split(' ').pop(); return norm(p.nome + ' ' + p.aplica).includes(k); },
+    ano: (p) => !estado.ano || !p.anos.length || (+estado.ano >= p.anos[0] && +estado.ano <= p.anos[1]),
+    q: (p) => !estado.q || norm(`${p.nome} ${p.marca} ${p.sku} ${p.cat}`).includes(norm(estado.q)),
+    cat: (p) => !estado.cat.size || estado.cat.has(p.cat),
+    marca: (p) => !estado.marca.size || estado.marca.has(p.marca),
+    disp: (p) => !estado.disp.size || [...estado.disp].every(d => d === 'estoque' ? p.est > 0 : d === 'pronta' ? p.est > 2 : true),
+    pos: (p) => !estado.pos.size || p.pos.some(x => estado.pos.has(x)),
+    preco: (p) => (estado.min === '' || p.preco >= +estado.min) && (estado.max === '' || p.preco <= +estado.max)
+  };
+  const filtra = (excluir) => S.PRODUTOS.filter(p => Object.entries(regras).every(([k, f]) => k === excluir || f(p)));
+
+  /* ---------- Tipos de veículo (chips com contagem) ---------- */
+  const tiposEl = $('#tipos');
+  const casc = S.cascata({ tipoInicial: estado.tipo, montSel: $('#v-mont'), modSel: $('#v-mod'), anoDe: $('#v-ano'), aoMudar: () => { estado.mont = $('#v-mont').value; estado.mod = $('#v-mod').value; estado.ano = $('#v-ano').value; render(); } });
+  function preencheVeiculo() {
+    if (estado.mont) { $('#v-mont').value = estado.mont; $('#v-mont').dispatchEvent(new Event('change')); }
+    if (estado.mod) { $('#v-mod').value = estado.mod; }
+    if (estado.ano) { $('#v-ano').value = estado.ano; }
+    estado.mont = $('#v-mont').value; estado.mod = $('#v-mod').value; estado.ano = $('#v-ano').value;
+  }
+  preencheVeiculo();
+
+  function renderTipos() {
+    const base = filtra('tipo');
+    tiposEl.innerHTML = Object.entries(S.VEICULOS).map(([k, v]) => {
+      const n = base.filter(p => p.tipos.includes(k)).length;
+      return `<button class="tipo-chip" type="button" data-tipo="${k}" aria-pressed="${estado.tipo === k}">${S.veic(k)}${v.nome}<span class="n">${n}</span></button>`;
+    }).join('');
+  }
+  tiposEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tipo]'); if (!b) return;
+    estado.tipo = estado.tipo === b.dataset.tipo ? '' : b.dataset.tipo;
+    casc.setTipo(estado.tipo); estado.mont = estado.mod = ''; render();
+  });
+
+  /* ---------- Grupos de opções ---------- */
+  const rotulos = { disp: { estoque: 'Em estoque', pronta: 'Pronta entrega (3+ un.)' } };
+  const VISIVEIS = 6;
+  function opcoes(grupo, valores, contador) {
+    const corpo = $(`[data-grupo="${grupo}"] .grupo-corpo`);
+    const busca = corpo.querySelector('.grupo-busca');
+    const termo = busca ? norm(busca.value) : '';
+    const expandido = corpo.dataset.expandido === '1';
+    let lista = valores.filter(v => !termo || norm(rotulos[grupo]?.[v] || v).includes(termo));
+    const total = lista.length;
+    if (!expandido && !termo) lista = lista.slice(0, VISIVEIS);
+    corpo.querySelectorAll('.opcao,.ver-mais').forEach(n => n.remove());
+    lista.forEach(v => {
+      const n = contador(v); const marcado = estado[grupo].has(v);
+      corpo.insertAdjacentHTML('beforeend', `<label class="opcao${n === 0 && !marcado ? ' vazia' : ''}"><input type="checkbox" value="${v}" ${marcado ? 'checked' : ''}><span>${rotulos[grupo]?.[v] || v}</span><span class="n">${n}</span></label>`);
+    });
+    if (total > VISIVEIS && !termo) corpo.insertAdjacentHTML('beforeend', `<button type="button" class="ver-mais">${expandido ? 'Ver menos' : `Ver mais (${total - VISIVEIS})`}</button>`);
+    const sum = $(`[data-grupo="${grupo}"] summary`);
+    sum.querySelector('.conta')?.remove();
+    if (estado[grupo].size) sum.insertAdjacentHTML('beforeend', `<span class="conta">${estado[grupo].size}</span>`);
+  }
+  const unicos = (f) => [...new Set(S.PRODUTOS.flatMap(f))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const CATS = unicos(p => [p.cat]), MARCAS = unicos(p => [p.marca]), POS = unicos(p => p.pos);
+
+  document.querySelectorAll('.grupo').forEach(g => {
+    g.addEventListener('change', (e) => {
+      if (e.target.type !== 'checkbox') return;
+      const set = estado[g.dataset.grupo];
+      e.target.checked ? set.add(e.target.value) : set.delete(e.target.value);
+      render();
+    });
+    g.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('ver-mais')) return;
+      const c = g.querySelector('.grupo-corpo'); c.dataset.expandido = c.dataset.expandido === '1' ? '0' : '1'; render();
+    });
+    g.querySelector('.grupo-busca')?.addEventListener('input', render);
+  });
+
+  /* ---------- Preço ---------- */
+  const pMin = $('#p-min'), pMax = $('#p-max');
+  let tPreco;
+  [pMin, pMax].forEach(i => i.addEventListener('input', () => { clearTimeout(tPreco); tPreco = setTimeout(() => { estado.min = pMin.value.replace(/\D/g, ''); estado.max = pMax.value.replace(/\D/g, ''); render(); }, 350); }));
+  document.querySelectorAll('[data-faixa]').forEach(b => b.addEventListener('click', () => {
+    const [a, z] = b.dataset.faixa.split('-');
+    const ativo = estado.min === a && estado.max === z;
+    estado.min = ativo ? '' : a; estado.max = ativo ? '' : z; pMin.value = estado.min; pMax.value = estado.max; render();
+  }));
+
+  /* ---------- Chips aplicados ---------- */
+  const X = '<span class="x"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>';
+  function aplicados() {
+    const c = [];
+    if (estado.q) c.push(['q', '', `Busca: “${estado.q}”`]);
+    if (estado.tipo) c.push(['tipo', '', S.VEICULOS[estado.tipo].nome]);
+    if (estado.mont) c.push(['mont', '', estado.mont + (estado.mod ? ' ' + estado.mod : '')]);
+    if (estado.ano) c.push(['ano', '', 'Ano ' + estado.ano]);
+    ['cat', 'marca', 'disp', 'pos'].forEach(g => estado[g].forEach(v => c.push([g, v, rotulos[g]?.[v] || v])));
+    if (estado.min || estado.max) c.push(['preco', '', estado.min && estado.max ? `${S.brl(+estado.min)} a ${S.brl(+estado.max)}` : estado.min ? `A partir de ${S.brl(+estado.min)}` : `Até ${S.brl(+estado.max)}`]);
+    $('#aplicados').innerHTML = c.map(([g, v, t]) => `<button class="aplicado" type="button" data-g="${g}" data-v="${v}" aria-label="Remover filtro ${t}">${t}${X}</button>`).join('');
+    $('#limpar-tudo').disabled = !c.length;
+    return c.length;
+  }
+  function remove(g, v) {
+    if (g === 'q') { estado.q = ''; $('#q').value = ''; }
+    else if (g === 'tipo') { estado.tipo = ''; casc.setTipo(''); estado.mont = estado.mod = ''; }
+    else if (g === 'mont') { estado.mont = estado.mod = ''; $('#v-mont').value = ''; $('#v-mont').dispatchEvent(new Event('change')); return; }
+    else if (g === 'ano') { estado.ano = ''; $('#v-ano').value = ''; }
+    else if (g === 'preco') { estado.min = estado.max = ''; pMin.value = pMax.value = ''; }
+    else estado[g].delete(v);
+    render();
+  }
+  $('#aplicados').addEventListener('click', (e) => { const b = e.target.closest('.aplicado'); if (b) remove(b.dataset.g, b.dataset.v); });
+  $('#limpar-tudo').addEventListener('click', () => {
+    Object.assign(estado, { tipo: '', mont: '', mod: '', ano: '', q: '', min: '', max: '' });
+    ['cat', 'marca', 'disp', 'pos'].forEach(g => estado[g].clear());
+    $('#q').value = ''; pMin.value = pMax.value = ''; $('#v-ano').value = ''; casc.setTipo(''); render();
+  });
+  $('#ordem').addEventListener('change', (e) => { estado.ordem = e.target.value; render(); });
+
+  /* ---------- Gaveta (celular) ---------- */
+  const fil = $('#filtros'), fundo = $('#gaveta-fundo');
+  const gaveta = (abrir) => { fil.classList.toggle('aberto', abrir); fundo.classList.toggle('aberto', abrir); };
+  $('#abrir-filtros').addEventListener('click', () => gaveta(true));
+  fundo.addEventListener('click', () => gaveta(false));
+  $('#ver-resultados').addEventListener('click', () => { gaveta(false); $('#resultados').scrollIntoView({ block: 'start' }); });
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && gaveta(false));
+
+  /* ---------- Render ---------- */
+  const peso = (p) => (estado.mont && p.mont.length ? 1e6 : 0) + p.vendas * (p.est > 0 ? 1 : 0);
+  const ordenar = { rel: (a, b) => peso(b) - peso(a), vendas: (a, b) => b.vendas - a.vendas, menor: (a, b) => a.preco - b.preco, maior: (a, b) => b.preco - a.preco, az: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') };
+  function render() {
+    const res = filtra().sort(ordenar[estado.ordem]);
+    renderTipos();
+    opcoes('cat', CATS, v => filtra('cat').filter(p => p.cat === v).length);
+    opcoes('marca', MARCAS, v => filtra('marca').filter(p => p.marca === v).length);
+    opcoes('disp', ['estoque', 'pronta'], v => filtra('disp').filter(p => v === 'estoque' ? p.est > 0 : p.est > 2).length);
+    opcoes('pos', POS, v => filtra('pos').filter(p => p.pos.includes(v)).length);
+    document.querySelectorAll('[data-faixa]').forEach(b => { const [a, z] = b.dataset.faixa.split('-'); b.setAttribute('aria-pressed', estado.min === a && estado.max === z); });
+    const n = aplicados();
+
+    const titulo = estado.tipo ? `Peças para ${S.VEICULOS[estado.tipo].nome.toLowerCase()}` : estado.q ? `Resultados para “${estado.q}”` : 'Todas as peças';
+    $('#titulo').textContent = titulo + (estado.mont ? ` ${estado.mont}${estado.mod ? ' ' + estado.mod : ''}${estado.ano ? ' ' + estado.ano : ''}` : '');
+    $('#trilha-atual').textContent = titulo;
+    $('#ver-resultados').textContent = `Ver ${res.length} ${res.length === 1 ? 'resultado' : 'resultados'}`;
+    $('#contagem').innerHTML =`<strong>${res.length}</strong> ${res.length === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
+    $('#abrir-filtros').lastChild.textContent = n ? `Filtros (${n})` : 'Filtros';
+
+    const lista = $('#resultados');
+    lista.classList.add('atualizando');
+    requestAnimationFrame(() => {
+      lista.innerHTML = res.length ? res.map(p => S.card(p, !!(estado.mont && p.mont.length))).join('') : `<li style="grid-column:1/-1"><div class="vazio">${S.ic('busca')}<h3>Nenhuma peça com esses filtros</h3><p>Tire um filtro ou fale com a gente: um vendedor procura a peça certa pro seu veículo.</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center"><button class="btn btn-contorno" type="button" id="desfaz">Remover o último filtro</button><a class="btn btn-zap" href="${S.ZAP}">Pedir ajuda no WhatsApp</a></div></div></li>`;
+      lista.classList.remove('atualizando');
+      $('#desfaz')?.addEventListener('click', () => { const ult = [...document.querySelectorAll('.aplicado')].pop(); ult && ult.click(); });
+    });
+
+    const u = new URLSearchParams();
+    if (estado.tipo) u.set('tipo', estado.tipo); if (estado.mont) u.set('montadora', estado.mont); if (estado.mod) u.set('modelo', estado.mod); if (estado.ano) u.set('ano', estado.ano); if (estado.q) u.set('q', estado.q);
+    history.replaceState(null, '', u.toString() ? '?' + u : location.pathname);
+  }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* Sermi — novo layout (mock). Cabeçalho, rodapé, dados e interações compartilhados. */
+(function () {
+  'use strict';
+
+  /* ---------------- Ícones (traço único, 24px) ---------------- */
+  const I = {
+    busca: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    usuario: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+    carrinho: '<path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    entrega: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+    loja: '<path d="M4 10v10h16V10M3 6l1.5-3h15L21 6v1.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0V6"/><path d="M10 20v-5h4v5"/>',
+    cartao: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    conversa: '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    fone: '<path d="M5 4h3.5l1.5 4.5-2.3 1.4a11 11 0 0 0 6.4 6.4l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
+    relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    escudo: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    cadeado: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    check: '<path d="M5 12l5 5 9-10"/>',
+    esq: '<path d="M15 5l-7 7 7 7"/>',
+    dir: '<path d="M9 5l7 7-7 7"/>',
+    filtro: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    caixa: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',
+    chave: '<path d="M14.5 4a5.5 5.5 0 0 0-5.2 7.3L3 17.6V21h3.4l.8-.8V18h2.2v-2.2h2.2l1.6-1.6A5.5 5.5 0 1 0 14.5 4z"/><circle cx="16" cy="8" r="1"/>',
+    carroIcone: '<path d="M3 16v-3.5l2-1 2.5-4.2a2 2 0 0 1 1.7-1h5.6a2 2 0 0 1 1.7 1l2.5 4.2 2 1V16"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/>',
+    garantia: '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.8L7 21l5-2.5 5 2.5-1.5-7.2"/>',
+    alerta: '<path d="M12 4l9.5 16h-19z"/><path d="M12 10v4M12 17h.01"/>'
+  };
+  const ic = (n, cls = 'icone') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+  /* Silhuetas de veículo (64x40, mesmo traço) */
+  const V = {
+    carro: '<path d="M4 28v-5.6c0-1 .7-1.8 1.6-2l7.6-1.6 6.6-6.4c.7-.6 1.6-1 2.6-1h15.3c1 0 2 .4 2.7 1.1l6.4 6.4 8.2 1.6c1 .2 1.7 1 1.7 2V28"/><path d="M4 28h9M24 28h16M51 28h9"/><circle cx="18.5" cy="28" r="5"/><circle cx="45.5" cy="28" r="5"/><path d="M20 18.4h25M31 11.4v7"/>',
+    moto: '<circle cx="13" cy="27" r="7.5"/><circle cx="51" cy="27" r="7.5"/><path d="M13 27l8.5-11H31l5.5 6.5H23"/><path d="M36.5 22.5L51 27"/><path d="M41 10h5l5 17"/><path d="M27 16l2.5-4.5H37"/>',
+    picape: '<path d="M4 28v-6.4c0-.9.6-1.6 1.4-1.8l8.6-2.2 6.4-6.8c.6-.5 1.3-.8 2.1-.8H33c.8 0 1.5.7 1.5 1.5V19H58c1.1 0 2 .9 2 2v7"/><path d="M4 28h7.5M22.5 28h18M51.5 28H60"/><circle cx="17" cy="28" r="5"/><circle cx="46" cy="28" r="5"/><path d="M34.5 19H19.5"/>',
+    caminhao: '<path d="M22 28V8.5C22 7.7 22.7 7 23.5 7h34c.8 0 1.5.7 1.5 1.5V28"/><path d="M22 12h-8.3c-.5 0-1 .2-1.3.6L5.7 20.4c-.5.6-.7 1.3-.7 2V28h3.3"/><path d="M5 21h17"/><path d="M15.7 28h22.6M56.3 28H59"/><circle cx="12" cy="28" r="3.8"/><circle cx="42" cy="28" r="3.8"/><circle cx="52.5" cy="28" r="3.8"/>'
+  };
+  const veic = (t, cls = '') => `<svg class="${cls}" viewBox="0 0 64 40" aria-hidden="true">${V[t]}</svg>`;
+
+  const ZAP_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5 0-.2-.3-.3-.6-.5z"/></svg>';
+
+  /* ---------------- Dados reais (base 14/12/2026) ---------------- */
+  const CDN = 'https://cdn.shoppub.io/cdn-cgi/image/w=600,h=600,q=80,f=auto/sermi/media/';
+  const PRODUTOS = [
+    { id: 82798, sku: '82798', nome: 'Kit Coxim Dianteiro Motor Sup/Inf Ford Novo Cargo 1722 2428 2429 2622 3132 R9024', marca: 'Suporte Rei', preco: 125.92, est: 9, cat: 'Motor', tipos: ['caminhao'], mont: ['Ford'], anos: [2012, 2026], aplica: 'Ford Cargo 1722 a 3132', img: CDN + 'migration/4c1853d52dadd6a8ea6f1484a4d280ba69a84d20/68442d62386cc.jpg', pos: ['Dianteiro'], href: 'produto.html', vendas: 1 },
+    { id: 72069, sku: '72069', nome: 'Aditivo Bardahl Combustível Max S10 Diesel 500ml', marca: 'Bardahl', preco: 53.66, est: 899, cat: 'Aditivos', tipos: ['caminhao', 'picape', 'carro'], mont: [], anos: [], aplica: 'Motores a diesel S10', img: CDN + 'migration/e69535d699671893ee01fb98df0428edd6a48b51/667962673c003.jpg', pos: [], vendas: 93 },
+    { id: 71911, sku: '71911', nome: 'Óleo Motor Mobil Delvac MX Power CI4 15W40 4L', marca: 'Mobil', preco: 199.01, est: 37, cat: 'Lubrificantes', tipos: ['picape', 'caminhao'], mont: [], anos: [], aplica: 'Diesel leve e pesado', img: CDN + 'uploads/produtos/foto/trcmxtjl/71911-1.png', pos: [], vendas: 80 },
+    { id: 75371, sku: '75371', nome: 'Óleo Motor Lubrax Top Turbo Essencial 15W40 CI4 1L', marca: 'Lubrax', preco: 48.12, est: 17, cat: 'Lubrificantes', tipos: ['picape', 'caminhao'], mont: [], anos: [], aplica: 'Diesel turbo', img: CDN + 'uploads/produtos/foto/noejmvcl/75371-1.png', pos: [], vendas: 70 },
+    { id: 78809, sku: '78809', nome: 'Roda Alumínio 22.5 Forjada Alto Brilho 10 Furos Polida Ext/Int', marca: 'Roadline', preco: 1610.0, est: 8, cat: 'Rodas de Caminhão', tipos: ['caminhao'], mont: ['Mercedes-Benz', 'Volvo', 'Scania', 'Volkswagen'], anos: [2000, 2026], aplica: 'Cubo 10 furos', img: CDN + 'migration/c826f30d2876fb6c440756ec6c8de84154971bc9/663b80c728269.jpg', pos: [], vendas: 40 },
+    { id: 82730, sku: '82730', nome: 'Espelho Retrovisor Completo Lado Esquerdo Ford Cargo 1215 a 4030 98/08', marca: 'Bepo', preco: 465.39, est: 1, cat: 'Cabine', tipos: ['caminhao'], mont: ['Ford'], anos: [1998, 2008], aplica: 'Ford Cargo 1998 a 2008', img: CDN + 'migration/6707357e4ef9046db9d65583042144960e2f9e08/6856a54d0b311.jpg', pos: ['Esquerdo'], vendas: 12 },
+    { id: 70425, sku: '70425', nome: 'Graxa Rolamento Evora Lith Blue 1kg', marca: 'Evora', preco: 58.3, est: 20, cat: 'Lubrificantes', tipos: ['carro', 'picape', 'caminhao'], mont: [], anos: [], aplica: 'Rolamentos e chassi', img: CDN + 'migration/c3e19ffb2b44c7ae72c51118c074920d2deefa79/608c3416011dc.jpg', pos: [], vendas: 35 },
+    { id: 83062, sku: '83062', nome: 'Placa Painel Comando Climatizador Bepo Revolution 12v/24v', marca: 'Bepo', preco: 190.11, est: 6, cat: 'Climatização', tipos: ['caminhao'], mont: ['Mercedes-Benz', 'Scania', 'Volvo', 'Volkswagen'], anos: [2010, 2026], aplica: 'Climatizador Bepo Revolution', img: CDN + 'uploads/produtos/foto/ondqsoqk/file.png', pos: [], vendas: 18 },
+    { id: 1460, sku: '01460', nome: 'Pastilha de Freio Dianteira Mercedes-Benz 709 912', marca: 'Sermi', preco: 79.45, est: 2, cat: 'Freios', tipos: ['caminhao'], mont: ['Mercedes-Benz'], anos: [1987, 2012], aplica: 'Mercedes-Benz 709 e 912', img: CDN + 'migration/d37eb2e6a8d8a5c64834505e6bb73ae5113d0586/611ac672a56bb.jpg', pos: ['Dianteiro'], vendas: 10 },
+    { id: 57230, sku: '57230', nome: 'Bomba d’Água Chevrolet Chevette Marajó Chevy 1976 em diante', marca: 'Indisa', preco: 165.13, est: 1, cat: 'Arrefecimento', tipos: ['carro', 'picape'], mont: ['Chevrolet'], anos: [1976, 1994], aplica: 'Chevette, Marajó e Chevy 500', img: CDN + 'migration/16bfb19d8c66643bf6b0610f33ebfdd215e53025/67addc69ef818.jpg', pos: [], vendas: 22 },
+    { id: 71362, sku: '71362', nome: 'Kit Embreagem Dupla DSG Audi A1 A3 Golf Jetta 1.4 TFSI', marca: 'LuK', preco: 4678.67, est: 1, cat: 'Embreagem', tipos: ['carro'], mont: ['Audi', 'Volkswagen'], anos: [2010, 2020], aplica: 'Audi A1/A3, VW Golf e Jetta 1.4 TFSI', img: CDN + 'migration/8545e4bf143a36f347bd91790f318a57d2f9cf5e/656723697b178.jpg', pos: [], vendas: 50 },
+    { id: 74740, sku: '74740', nome: 'Suporte Tanque Combustível 300L Mercedes-Benz Axor/Ônibus Esquerdo com Cinta', marca: 'Bepo', preco: 513.06, est: 1, cat: 'Tanques', tipos: ['caminhao'], mont: ['Mercedes-Benz'], anos: [2005, 2026], aplica: 'Mercedes-Benz Axor e ônibus', img: CDN + 'migration/aaf78cc14d3470e5ab41f7ae52c60d31806ae25c/63b889e735040.jpg', pos: ['Esquerdo'], vendas: 15 }
+  ];
+
+  const VEICULOS = {
+    carro: { nome: 'Carro', mont: { Chevrolet: ['Onix', 'Prisma', 'Celta', 'Corsa', 'Chevette', 'Cruze'], Fiat: ['Uno', 'Palio', 'Argo', 'Mobi', 'Siena'], Ford: ['Ka', 'Fiesta', 'Focus', 'EcoSport'], Volkswagen: ['Gol', 'Polo', 'Golf', 'Jetta', 'Voyage', 'Fox'], Audi: ['A1', 'A3', 'A4'], Toyota: ['Corolla', 'Etios', 'Yaris'], Honda: ['Civic', 'City', 'Fit', 'HR-V'], Hyundai: ['HB20', 'Creta'] } },
+    moto: { nome: 'Moto', mont: { Honda: ['CG 160', 'Biz', 'Bros', 'CB 300'], Yamaha: ['Fazer 250', 'Factor', 'Lander'], Suzuki: ['Yes', 'Intruder'] } },
+    picape: { nome: 'Picape', mont: { Toyota: ['Hilux'], Chevrolet: ['S10', 'Montana'], Ford: ['Ranger', 'F-250'], Volkswagen: ['Amarok', 'Saveiro'], Mitsubishi: ['L200 Triton'], Fiat: ['Toro', 'Strada'] } },
+    caminhao: { nome: 'Caminhão', mont: { 'Mercedes-Benz': ['Accelo', 'Atego', 'Axor', 'Actros', '709', '912', '1620', '1634'], Volvo: ['FH', 'FM', 'VM'], Scania: ['R 450', 'G 420', 'P 310'], Ford: ['Cargo 1722', 'Cargo 2428', 'Cargo 2429', 'Cargo 2622', 'Cargo 3132'], Volkswagen: ['Constellation', 'Delivery', 'Worker'], Iveco: ['Tector', 'Daily', 'Stralis'], DAF: ['XF', 'CF'] } }
+  };
+
+  const LOJAS = [
+    { nome: 'Cravinhos', tag: 'Matriz e CD', end: 'R. Hilário Pessarelo, 97, Cravinhos - SP, 14140-000', fone: '16 3951-9191' },
+    { nome: 'Cravinhos — Centro', end: 'Rua XV de Novembro, 1068, Centro, Cravinhos - SP, 14140-000', fone: '16 3951-9192' },
+    { nome: 'Tambaú', end: 'Av. José Gatto, 1845, Tambaú - SP, 13710-000', fone: '(19) 3673-4676' },
+    { nome: 'Santa Rosa de Viterbo', end: 'R. Luís Bigneli, 58, Jardim Primavera, Santa Rosa de Viterbo - SP, 14270-000', fone: '(16) 3954-7240' },
+    { nome: 'Araraquara', end: 'Rua Maurício Galli, 3385, Jd. Imperador, Araraquara - SP, 14806-245', fone: '(16) 3357-1771' }
+  ];
+  const ZAP = 'https://wa.me/5516994017495';
+  const mapa = (e) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Sermi Auto Peças ' + e);
+
+  const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const estoqueTxt = (n) => n <= 0 ? '<span class="estoque sem">Sob encomenda</span>' : n <= 2 ? `<span class="estoque baixo">Últimas ${n} unidades</span>` : '<span class="estoque">Em estoque</span>';
+
+  function card(p, compat) {
+    const etq = [];
+    if (compat === true) etq.push('<span class="etiqueta etiqueta-verde">Serve no seu veículo</span>');
+    if (p.vendas >= 70) etq.push('<span class="etiqueta etiqueta-vermelha">Mais vendido</span>');
+    if (p.tipos.length === 1) etq.push(`<span class="etiqueta etiqueta-clara">${VEICULOS[p.tipos[0]].nome}</span>`);
+    return `<li><article class="produto">
+      <a class="produto-foto" href="${p.href || 'produto.html'}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="300" height="300"><span class="etiquetas">${etq.join('')}</span></a>
+      <div class="produto-info">
+        <span class="produto-marca">${p.marca}</span>
+        <h3 class="produto-nome"><a href="${p.href || 'produto.html'}">${p.nome}</a></h3>
+        ${p.aplica ? `<span class="produto-aplica">${ic('carroIcone')}${p.aplica}</span>` : ''}
+        <span class="produto-preco">${brl(p.preco)}</span>
+        ${estoqueTxt(p.est)}
+        <button class="btn btn-primario" type="button">Adicionar</button>
+      </div></article></li>`;
+  }
+
+  /* ---------------- Cabeçalho e rodapé ---------------- */
+  function cabecalho() {
+    const alvo = document.getElementById('topo');
+    if (!alvo) return;
+    alvo.outerHTML = `<header class="topo">
+      <div class="container topo-linha">
+        <a class="logo" href="index.html" aria-label="Sermi Auto Peças, página inicial"><img src="assets/logo-sermi.svg" alt="Sermi Auto Peças" width="150" height="63"></a>
+        <form class="busca" role="search" action="categoria.html">
+          <label class="sr-only" for="q">Buscar peças</label>
+          <input id="q" name="q" type="search" placeholder="Busque por peça, marca ou código" autocomplete="off">
+          <button type="submit" aria-label="Buscar">${ic('busca')}</button>
+        </form>
+        <div class="acoes">
+          <a class="entrar" href="#entrar"><span class="bola">${ic('usuario')}</span><span><small>Olá! Faça seu</small><strong>Entrar / Cadastrar</strong></span></a>
+          <a class="carrinho" href="#carrinho" aria-label="Carrinho, 2 itens">${ic('carrinho')}<span class="qtd">2</span></a>
+        </div>
+      </div>
+      <nav class="menu" aria-label="Departamentos">
+        <div class="container"><ul>
+          <li><a class="todos" href="categoria.html">${ic('menu')}Todos os departamentos</a></li>
+          <li><a href="categoria.html">Lubrificantes</a></li>
+          <li><a href="categoria.html">Aditivos</a></li>
+          <li><a href="categoria.html">Motor</a></li>
+          <li><a href="categoria.html">Freios</a></li>
+          <li><a href="categoria.html">Arrefecimento</a></li>
+          <li><a href="categoria.html">Direção</a></li>
+          <li><a href="categoria.html">Tanques</a></li>
+          <li class="tipos">
+            <a href="categoria.html?tipo=carro" title="Peças para carro">${veic('carro', 'icone')}Carro</a>
+            <a href="categoria.html?tipo=moto" title="Peças para moto">${veic('moto', 'icone')}Moto</a>
+            <a href="categoria.html?tipo=picape" title="Peças para picape">${veic('picape', 'icone')}Picape</a>
+            <a href="categoria.html?tipo=caminhao" title="Peças para caminhão">${veic('caminhao', 'icone')}Caminhão</a>
+          </li>
+        </ul></div>
+      </nav>
+    </header>`;
+  }
+
+  function rodape() {
+    const alvo = document.getElementById('rodape');
+    if (!alvo) return;
+    alvo.outerHTML = `<footer class="rodape">
+      <div class="container rodape-topo">
+        <a class="logo" href="index.html"><img src="assets/logo-sermi.svg" alt="Sermi Auto Peças" width="110" height="46"></a>
+        <ul class="rodape-links">
+          <li><a href="https://www.sermi.com.br/pagina/quem-somos/">Quem somos</a></li>
+          <li><a href="index.html#lojas">Nossas lojas</a></li>
+          <li><a href="https://www.sermi.com.br/pagina/prazos-e-entregas/">Prazos e entregas</a></li>
+          <li><a href="https://www.sermi.com.br/pedidos/trocas-devolucoes/">Trocas e devoluções</a></li>
+          <li><a href="#">Dúvidas frequentes</a></li>
+          <li><a href="#">Privacidade</a></li>
+        </ul>
+        <div class="rodape-contato">
+          <span>${ic('fone')}<a href="tel:+551639519191">16 3951-9191</a></span>
+          <span>${ic('conversa')}<a href="${ZAP}">16 99401-7495</a></span>
+        </div>
+      </div>
+      <div class="container rodape-base">
+        <span>Seg. a sex., 8h às 18h · Sáb., 8h às 12h · contato@sermi.com.br</span>
+        <span class="selos"><span class="selo-seg">${ic('cadeado')}Site seguro</span><span class="selo-seg">${ic('escudo')}Compra protegida</span></span>
+        <span>Sermi Auto Peças LTDA · CNPJ 58.419.227/0001-56 · Cravinhos - SP · Desde 1988</span>
+      </div>
+    </footer>
+    <a class="zap-flutuante" href="${ZAP}" aria-label="Falar no WhatsApp">${ZAP_SVG}</a>`;
+  }
+
+  /* ---------------- Carrossel ---------------- */
+  function carrossel(raiz) {
+    const trilho = raiz.querySelector('.trilho');
+    const slides = [...trilho.children];
+    const pontos = raiz.querySelector('.pontos');
+    let atual = 0, timer;
+    slides.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'ponto'; b.type = 'button'; b.setAttribute('aria-label', `Ir para o destaque ${i + 1}`);
+      b.addEventListener('click', () => { ir(i); reinicia(); });
+      pontos.appendChild(b);
+    });
+    function marca() {
+      [...pontos.children].forEach((b, i) => b.setAttribute('aria-current', i === atual));
+      raiz.classList.toggle('claro', slides[atual].classList.contains('slide-claro'));
+    }
+    function ir(i) { atual = (i + slides.length) % slides.length; trilho.scrollTo({ left: trilho.clientWidth * atual }); marca(); }
+    raiz.querySelector('[data-ant]').addEventListener('click', () => { ir(atual - 1); reinicia(); });
+    raiz.querySelector('[data-prox]').addEventListener('click', () => { ir(atual + 1); reinicia(); });
+    trilho.addEventListener('scroll', () => { const i = Math.round(trilho.scrollLeft / trilho.clientWidth); if (i !== atual) { atual = i; marca(); } }, { passive: true });
+    function reinicia() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => ir(atual + 1), 6500); }
+    raiz.addEventListener('mouseenter', () => clearInterval(timer));
+    raiz.addEventListener('mouseleave', reinicia);
+    marca(); reinicia();
+  }
+
+  /* ---------------- Seletor de veículo (cascata) ---------------- */
+  function cascata({ tipoInicial, montSel, modSel, anoDe, anoAte, aoMudar }) {
+    let tipo = tipoInicial || '';
+    const opc = (arr, ph) => `<option value="">${ph}</option>` + arr.map((v) => `<option>${v}</option>`).join('');
+    function anos(sel, ph) { const a = []; for (let y = 2026; y >= 1976; y--) a.push(y); sel.innerHTML = opc(a, ph); }
+    function preencheMont() {
+      const m = tipo ? Object.keys(VEICULOS[tipo].mont) : [...new Set(Object.values(VEICULOS).flatMap((v) => Object.keys(v.mont)))].sort();
+      montSel.innerHTML = opc(m, 'Montadora');
+      modSel.innerHTML = opc([], 'Modelo'); modSel.disabled = true;
+    }
+    montSel.addEventListener('change', () => {
+      const m = montSel.value;
+      const mods = m ? (tipo ? VEICULOS[tipo].mont[m] || [] : Object.values(VEICULOS).flatMap((v) => v.mont[m] || [])) : [];
+      modSel.innerHTML = opc(mods, 'Modelo'); modSel.disabled = !m;
+      aoMudar && aoMudar();
+    });
+    modSel.addEventListener('change', () => aoMudar && aoMudar());
+    if (anoDe) { anos(anoDe, anoAte ? 'De' : 'Ano'); anoDe.addEventListener('change', () => aoMudar && aoMudar()); }
+    if (anoAte) { anos(anoAte, 'Até'); anoAte.addEventListener('change', () => aoMudar && aoMudar()); }
+    preencheMont();
+    return { setTipo(t) { tipo = t; preencheMont(); }, get tipo() { return tipo; } };
+  }
+
+  window.Sermi = { I, ic, veic, PRODUTOS, VEICULOS, LOJAS, ZAP, mapa, brl, card, carrossel, cascata, estoqueTxt };
+  cabecalho();
+  rodape();
+})();

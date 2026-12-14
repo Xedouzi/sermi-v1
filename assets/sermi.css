@@ -526,3 +526,31 @@ p{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 @media (max-width:60rem){.trilha a,.link-seta,.resumo-aplicacao a,.exemplo figcaption a,.marca-linha a,.rodape-links a,.fecho-contato a{display:inline-flex;align-items:center;min-height:44px}.ponto{position:relative}.ponto::after{content:"";position:absolute;inset:-18px -9px}}
+
+/* Departamentos em carrossel compacto */
+.deps{display:grid;grid-auto-flow:column;grid-auto-columns:128px;gap:1rem;margin:0;padding:4px 4px .75rem;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deps::-webkit-scrollbar{display:none}
+.deps>li{scroll-snap-align:start}
+.dep{display:grid;justify-items:center;gap:.6rem;text-decoration:none;color:var(--tinta)}
+.dep-chapa{position:relative;display:grid;place-items:center;width:128px;aspect-ratio:1;border-radius:var(--raio);background-color:var(--branco);background-image:radial-gradient(circle,var(--furo) 0 1.8px,transparent 2.3px);background-size:16px 16px;background-position:8px 8px;box-shadow:inset 0 0 0 1px var(--linha);transition:box-shadow .2s}
+.dep-chapa::before{content:"";position:absolute;left:50%;top:8px;width:22px;height:8px;margin-left:-11px;border:2px solid var(--gancho);border-bottom:0;border-radius:11px 11px 0 0}
+.dep-chapa img{width:66%;height:66%;margin-top:10px;object-fit:contain;mix-blend-mode:multiply;transition:transform .3s var(--ease)}
+.dep-nome{font-size:.92rem;font-weight:700;text-align:center;line-height:1.2}
+.dep:hover .dep-chapa{box-shadow:inset 0 0 0 2px var(--vermelho)}
+.dep:hover .dep-nome{color:var(--vermelho-forte)}
+.dep:focus-visible{outline:2px solid var(--tinta);outline-offset:4px;border-radius:var(--raio)}
+
+/* Setas dos trilhos */
+.rolar-par{display:inline-flex;align-items:center;gap:.5rem}
+.rolar{width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);background:var(--branco);color:var(--tinta);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,color .2s}
+.rolar:hover:not(:disabled){border-color:var(--vermelho);color:var(--vermelho-forte)}
+.rolar:disabled{background:var(--nevoa);color:var(--tinta-2);border-color:var(--linha);opacity:.6;cursor:not-allowed}
+.rolar svg{width:18px;height:18px}
+
+/* Prateleiras por categoria: mais juntas que as outras seções */
+.secao-prateleira{padding-block:clamp(1.5rem,3vw,2.25rem)}
+.secao-prateleira + .secao-prateleira,#prateleiras .secao-prateleira{border-top:1px solid var(--linha)}
+.secao-prateleira .secao-cabeca{margin-bottom:.75rem}
+.secao-prateleira .secao-cabeca h2{font-size:clamp(1.35rem,2.2vw,1.85rem)}
+@media (max-width:40rem){.rolar{display:none}.deps{grid-auto-columns:104px;gap:.75rem}.dep-chapa{width:104px}}
+.vitrine-trilho{scrollbar-width:none}.vitrine-trilho::-webkit-scrollbar{display:none}

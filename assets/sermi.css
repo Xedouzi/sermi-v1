@@ -623,3 +623,4 @@ p{text-wrap:pretty}
 .produto .btn-primario:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 /* Listagem: cards no mesmo tamanho discreto da home */
 @media (min-width:40.01rem){#resultados.vitrine{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:.85rem}}
+.produto-marca,.produto-aplica,.produto-preco,.produto-parcela,.produto .estoque{position:relative;z-index:1;pointer-events:none}

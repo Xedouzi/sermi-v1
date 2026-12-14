@@ -733,9 +733,10 @@ p{text-wrap:pretty}
 .nl-cabeca .icone{width:20px;height:20px}
 .nl-cidades{margin-bottom:.4rem}
 .nl-aviso{min-height:1.5em;margin:0 0 .8rem;font-size:.93rem;color:var(--tinta-2)}
-.nl-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem;margin:0;padding:0 0 clamp(2.5rem,5vw,4rem);list-style:none}
+.nl-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:1rem;margin:0;padding:0 0 clamp(2.5rem,5vw,4rem);list-style:none}
 .nl-loja{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);overflow:hidden;border-radius:var(--raio);background:var(--branco);box-shadow:inset 0 0 0 1px var(--linha)}
-.nl-foto{width:100%;height:100%;min-height:200px;object-fit:cover}
+.nl-midia{position:relative;min-height:220px;background:var(--nevoa)}
+.nl-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nl-info{display:grid;align-content:center;gap:.55rem;padding:1.2rem 1.4rem}
 .nl-info h2{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:1.3rem;font-weight:750}
 .nl-info .tag{padding:.15rem .5rem;border-radius:4px;background:var(--vermelho-claro);color:var(--vermelho-forte);font-size:.75rem;font-weight:700;letter-spacing:0}
@@ -745,14 +746,17 @@ p{text-wrap:pretty}
 .nl-dist{font-weight:650;color:var(--verde-tinta)!important}
 .nl-ver{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--vermelho-forte);font:inherit;font-size:.93rem;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .nl-ver:hover{color:var(--vermelho)}
-.nl-mapa-card{grid-column:1/-1;border-top:1px solid var(--linha)}
-.nl-mapa-card iframe{display:block;width:100%;height:280px;border:0;background:var(--nevoa)}
-.nl-retira-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;counter-reset:p}
+.nl-mapa-card{position:absolute;inset:0}
+.nl-mapa-card[hidden],.nl-foto[hidden]{display:none}
+.nl-mapa-card iframe{display:block;width:100%;height:100%;border:0}
+.nl-retira-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:1rem}
 .nl-passos{display:contents;margin:0;padding:0;list-style:none}
-.nl-passos li{counter-increment:p;display:grid;gap:.35rem;align-content:start;padding:1.3rem;border-radius:var(--raio);background:var(--branco);box-shadow:inset 0 0 0 1px var(--linha)}
-.nl-passos li::before{content:counter(p);display:grid;place-items:center;width:36px;height:36px;margin-bottom:.4rem;border-radius:50%;background:var(--vermelho);color:var(--branco);font-weight:800}
-.nl-passos strong{font-size:1.05rem}
-.nl-passos span{color:var(--tinta-2);font-size:.93rem}
+.nl-passos li{display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;padding:1.4rem;border-radius:var(--raio);background:var(--branco);box-shadow:inset 0 0 0 1px var(--linha)}
+.nl-passo-icone{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:var(--raio);background:var(--vermelho-claro);color:var(--vermelho)}
+.nl-passo-icone .icone{width:28px;height:28px}
+.nl-passo-n{display:block;margin-bottom:.3rem;font-size:.9rem;font-weight:700;color:var(--vermelho-forte)}
+.nl-passos strong{display:block;font-size:1.2rem;font-weight:750;line-height:1.25}
+.nl-passos p{margin:.4rem 0 0;color:var(--tinta-2);font-size:1rem}
 .nl-horario{padding:1.3rem 1.4rem;border-radius:var(--raio);background:var(--tinta);color:var(--branco)}
 .nl-horario h3{display:flex;align-items:center;gap:.5rem;font-size:1.15rem}
 .nl-horario h3 .icone{width:22px;height:22px}
@@ -770,9 +774,7 @@ p{text-wrap:pretty}
   .nl-cidades{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--margem));padding-inline:var(--margem)}
   .nl-cidades .tipo-chip{flex:none}
   .nl-loja{grid-template-columns:minmax(0,1fr)}
-  .nl-foto{min-height:0;aspect-ratio:16/9}
+  .nl-midia{min-height:0;aspect-ratio:16/9}
   .nl-info .loja-acoes .btn{flex:1}
   .nl-retira-grade{grid-template-columns:minmax(0,1fr)}
-  .nl-passos li{grid-template-columns:auto minmax(0,1fr);column-gap:.9rem}
-  .nl-passos li::before{grid-row:span 2;margin:0}
 }

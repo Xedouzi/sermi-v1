@@ -7,7 +7,7 @@
 <title>Nossas lojas | Sermi Auto Peças</title>
 <meta name="description" content="Endereço, telefone, WhatsApp e mapa das 5 lojas Sermi Auto Peças em Cravinhos, Tambaú, Santa Rosa de Viterbo e Araraquara (SP). Compre no site e retire na loja.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261214b">
+<link rel="stylesheet" href="assets/sermi.css?v=20261214c">
 </head>
 <body data-pagina="institucional">
 <div id="topo"></div>
@@ -39,9 +39,9 @@
       <div class="secao-cabeca"><div><h2 id="t-retira">Compre no site, retire na loja</h2><p>Sem frete e sem esperar a transportadora.</p></div></div>
       <div class="nl-retira-grade">
         <ol class="nl-passos" role="list">
-          <li><strong>Escolha “Retirar na loja”</strong><span>No carrinho, na hora de calcular o frete.</span></li>
-          <li><strong>Espere o aviso</strong><span>A loja avisa quando o pedido estiver separado.</span></li>
-          <li><strong>Passe para buscar</strong><span>Leve um documento com foto e o número do pedido.</span></li>
+          <li><span class="nl-passo-icone"><span data-icone="carrinho"></span></span><div><span class="nl-passo-n">Passo 1</span><strong>Escolha “Retirar na loja”</strong><p>No carrinho, na hora de calcular o frete.</p></div></li>
+          <li><span class="nl-passo-icone"><span data-icone="conversa"></span></span><div><span class="nl-passo-n">Passo 2</span><strong>Espere o aviso</strong><p>A loja avisa quando o pedido estiver separado.</p></div></li>
+          <li><span class="nl-passo-icone"><span data-icone="loja"></span></span><div><span class="nl-passo-n">Passo 3</span><strong>Passe para buscar</strong><p>Leve um documento com foto e o número do pedido.</p></div></li>
         </ol>
         <div class="nl-horario">
           <h3><span data-icone="relogio"></span>Horário de atendimento</h3>
@@ -58,7 +58,7 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261214b"></script>
+<script src="assets/sermi.js?v=20261214c"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -75,7 +75,10 @@
     let lojas = S.LOJAS.filter(l => cidade === 'Todas' || l.cidade === cidade);
     if (distancias) lojas = [...lojas].sort((a, b) => distancias[a.nome] - distancias[b.nome]);
     lista.innerHTML = lojas.map((l, i) => `<li class="nl-loja">
-      <img class="nl-foto" src="${l.foto}" alt="Fachada da loja Sermi em ${l.nome}" loading="lazy">
+      <div class="nl-midia">
+        <img class="nl-foto" src="${l.foto}" alt="Fachada da loja Sermi em ${l.nome}" loading="lazy">
+        <div class="nl-mapa-card" id="mapa-${i}" hidden></div>
+      </div>
       <div class="nl-info">
         <h2>${l.nome}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</h2>
         ${distancias ? `<p class="nl-dist">A cerca de ${Math.round(distancias[l.nome])} km de você</p>` : ''}
@@ -87,7 +90,6 @@
         </div>
         <button class="nl-ver" type="button" aria-expanded="false" aria-controls="mapa-${i}" data-loja="${l.nome}">Ver no mapa</button>
       </div>
-      <div class="nl-mapa-card" id="mapa-${i}" hidden></div>
     </li>`).join('');
   }
 
@@ -101,8 +103,9 @@
       caixa.innerHTML = `<iframe src="${embed(l)}" title="Mapa da loja Sermi em ${l.nome}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
     }
     caixa.hidden = !abrir;
+    caixa.previousElementSibling.hidden = abrir;
     b.setAttribute('aria-expanded', abrir);
-    b.textContent = abrir ? 'Fechar mapa' : 'Ver no mapa';
+    b.textContent = abrir ? 'Ver foto da loja' : 'Ver no mapa';
   });
 
   // filtro por cidade

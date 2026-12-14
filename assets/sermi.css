@@ -581,3 +581,16 @@ p{text-wrap:pretty}
   .carrinho .icone{width:22px;height:22px}
   .carrinho .qtd{top:0;right:-2px;min-width:18px;height:18px;font-size:.68rem}
 }
+/* Card de produto mais compacto no celular */
+@media (max-width:40rem){
+  .produto-foto{aspect-ratio:5/4;padding:.5rem}
+  .produto-info{gap:.2rem;padding:.55rem .6rem .7rem}
+  .produto-marca{font-size:.72rem}
+  .produto-nome{font-size:.8rem;line-height:1.25;-webkit-line-clamp:2;min-height:2.5em}
+  .produto-aplica{display:none}
+  .produto-preco{padding-top:.3rem;font-size:1.05rem}
+  .produto .estoque,.produto [class*="estoque"]{font-size:.72rem}
+  .produto .btn{margin-top:.4rem;font-size:.8rem;padding-inline:.5rem}
+  .etiqueta{font-size:.62rem;padding:.15rem .4rem}
+}
+.vitrine-trilho{scroll-padding-inline:6px}.deps{scroll-padding-inline:4px}

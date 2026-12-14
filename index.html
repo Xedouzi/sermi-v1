@@ -165,7 +165,7 @@
     b.innerHTML = S.ic(b.dataset.dir === '1' ? 'dir' : 'esq');
     const t = document.getElementById(b.dataset.rolar);
     b.addEventListener('click', () => {
-      const de = t.scrollLeft, alvo = Math.max(0, Math.min(t.scrollWidth - t.clientWidth, de + Number(b.dataset.dir) * t.clientWidth * 0.8));
+      const de = t.scrollLeft, alvo = Math.max(0, Math.min(t.scrollWidth - t.clientWidth, de + Number(b.dataset.dir) * (t.clientWidth - parseFloat(getComputedStyle(t).paddingLeft) - parseFloat(getComputedStyle(t).paddingRight) + parseFloat(getComputedStyle(t).columnGap))));
       t.scrollTo({ left: alvo, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       setTimeout(() => { if (Math.abs(t.scrollLeft - de) < 2) t.scrollLeft = alvo; }, 350);
     });

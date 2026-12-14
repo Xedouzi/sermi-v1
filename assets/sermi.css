@@ -554,3 +554,14 @@ p{text-wrap:pretty}
 .secao-prateleira .secao-cabeca h2{font-size:clamp(1.35rem,2.2vw,1.85rem)}
 @media (max-width:40rem){.rolar{display:none}.deps{grid-auto-columns:104px;gap:.75rem}.dep-chapa{width:104px}}
 .vitrine-trilho{scrollbar-width:none}.vitrine-trilho::-webkit-scrollbar{display:none}
+/* Departamentos: número inteiro de cards por tela, sem card cortado na borda */
+.deps{--n:9;grid-auto-columns:calc((100% - (var(--n) - 1) * 1rem) / var(--n))}
+.dep-chapa{width:100%}
+@media (max-width:75rem){.deps{--n:7}}
+@media (max-width:60rem){.deps{--n:5}}
+@media (max-width:40rem){.deps{--n:3;gap:.75rem;grid-auto-columns:calc((100% - 2 * .75rem) / 3)}.dep-chapa{width:100%}}
+/* Trilhos de produto: número inteiro de cards por tela */
+.vitrine-trilho{--n:5;grid-auto-columns:calc((100% - (var(--n) - 1) * 1rem) / var(--n))}
+@media (max-width:75rem){.vitrine-trilho{--n:4}}
+@media (max-width:60rem){.vitrine-trilho{--n:3}}
+@media (max-width:40rem){.vitrine-trilho{--n:2;grid-auto-columns:calc((100% - .6rem) / 2)}}

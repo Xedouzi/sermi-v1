@@ -137,7 +137,7 @@
       <div class="container rodape-topo">
         <a class="logo" href="index.html"><img src="assets/logo-sermi.svg" alt="Sermi Auto Peças" width="110" height="46"></a>
         <ul class="rodape-links">
-          <li><a href="https://www.sermi.com.br/pagina/quem-somos/">Quem somos</a></li>
+          <li><a href="quem-somos.html">Quem somos</a></li>
           <li><a href="index.html#lojas">Nossas lojas</a></li>
           <li><a href="https://www.sermi.com.br/pagina/prazos-e-entregas/">Prazos e entregas</a></li>
           <li><a href="https://www.sermi.com.br/pedidos/trocas-devolucoes/">Trocas e devoluções</a></li>

@@ -253,9 +253,9 @@ p{text-wrap:pretty}
 /* ---------- Marcas (letreiro em movimento) ---------- */
 .marcas{display:grid;gap:.2rem;overflow:hidden;border-block:1px solid var(--linha);padding-block:1rem;mask-image:linear-gradient(90deg,transparent,var(--mascara) 8%,var(--mascara) 92%,transparent)}
 .marcas-fila{overflow:hidden}
-.marcas-trilho{display:flex;width:max-content;animation:letreiro 38s linear infinite}
-.marcas-fila.reversa .marcas-trilho{animation-direction:reverse;animation-duration:44s}
-.marcas:hover .marcas-trilho,.marcas:focus-within .marcas-trilho,.marcas.pausado .marcas-trilho{animation-play-state:paused}
+.marcas-trilho{display:flex;width:max-content;animation:letreiro 65s linear infinite}
+.marcas-fila.reversa .marcas-trilho{animation-direction:reverse;animation-duration:75s}
+.marcas:focus-within .marcas-trilho,.marcas.pausado .marcas-trilho{animation-play-state:paused}
 .pausar{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem .9rem;border:1px solid var(--linha-forte);border-radius:var(--raio-p);background:var(--branco);font-size:.88rem;font-weight:600;cursor:pointer}
 .pausar:hover{border-color:var(--tinta)}
 .marcas-copia{display:flex}

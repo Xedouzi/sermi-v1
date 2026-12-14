@@ -105,7 +105,7 @@
         <a class="logo" href="index.html" aria-label="Sermi Auto Peças, página inicial"><img src="assets/logo-sermi.svg" alt="Sermi Auto Peças" width="150" height="63"></a>
         <form class="busca" role="search" action="categoria.html">
           <label class="sr-only" for="q">Buscar peças</label>
-          <input id="q" name="q" type="search" placeholder="Busque por peça, marca ou código" autocomplete="off">
+          <input id="q" name="q" type="search" placeholder="${matchMedia('(max-width:40rem)').matches ? 'Buscar peças' : 'Busque por peça, marca ou código'}" autocomplete="off">
           <button type="submit" aria-label="Buscar">${ic('busca')}</button>
         </form>
         <div class="acoes">

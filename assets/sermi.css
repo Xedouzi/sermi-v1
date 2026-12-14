@@ -566,3 +566,18 @@ p{text-wrap:pretty}
 @media (max-width:75rem){.vitrine-trilho{--n:4}}
 @media (max-width:60rem){.vitrine-trilho{--n:3}}
 @media (max-width:40rem){.vitrine-trilho{--n:2;grid-auto-columns:calc((100% - .6rem) / 2)}}
+/* Cabeçalho do celular numa linha só: logo pequena, busca no meio, ícones à direita */
+@media (max-width:40rem){
+  .topo-linha{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo busca acoes";column-gap:.5rem;row-gap:0;padding-block:.55rem}
+  .topo .logo{width:68px}
+  .busca input{height:40px;padding:0 2.6rem 0 .8rem;font-size:.9rem}
+  .busca button{width:32px;height:32px;right:4px;top:4px}
+  .busca button .icone{width:16px;height:16px}
+  .acoes{gap:0}
+  .entrar{padding:0}
+  .entrar .bola{width:30px;height:30px}
+  .entrar .bola .icone{width:16px;height:16px}
+  .entrar,.carrinho{width:40px;height:40px;justify-content:center}
+  .carrinho .icone{width:22px;height:22px}
+  .carrinho .qtd{top:0;right:-2px;min-width:18px;height:18px;font-size:.68rem}
+}

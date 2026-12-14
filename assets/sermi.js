@@ -77,7 +77,7 @@
   const mapa = (e) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Sermi Auto Peças ' + e);
 
   const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  const estoqueTxt = (n) => n <= 0 ? '<span class="estoque sem">Sob encomenda</span>' : n <= 2 ? `<span class="estoque baixo">Últimas ${n} unidades</span>` : '<span class="estoque">Em estoque</span>';
+  const estoqueTxt = (n) => n <= 0 ? '<span class="estoque sem">Sob encomenda</span>' : n <= 2 ? `<span class="estoque baixo">${n === 1 ? "Última unidade" : "Últimas " + n + " unidades"}</span>` : '<span class="estoque">Em estoque</span>';
 
   function card(p, compat) {
     const etq = [];

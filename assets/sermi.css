@@ -602,3 +602,22 @@ p{text-wrap:pretty}
 .dep-todos .dep-nome{color:var(--vermelho-forte)}
 .dep-todos:hover .dep-chapa{background:var(--vermelho)}
 .dep-todos:hover svg{stroke:var(--branco)}
+/* Card de produto mais discreto no computador */
+@media (min-width:40.01rem){
+  .vitrine-trilho{--n:6}
+  .produto-foto{padding:.75rem}
+  .produto-info{gap:.25rem;padding:.65rem .75rem .8rem}
+  .produto-marca{font-size:.75rem}
+  .produto-nome{font-size:.85rem;line-height:1.3}
+  .produto-aplica{font-size:.74rem}
+  .produto-preco{font-size:1.12rem;padding-top:.35rem}
+  .produto .estoque{font-size:.74rem}
+  .etiqueta{font-size:.66rem;padding:.15rem .45rem}
+}
+@media (min-width:40.01rem) and (max-width:60rem){.vitrine-trilho{--n:4}}
+@media (min-width:60.01rem) and (max-width:75rem){.vitrine-trilho{--n:5}}
+@media (min-width:75.01rem){.vitrine-trilho{--n:6}}
+/* Botão Adicionar só com contorno; enche ao passar o mouse */
+.produto .btn-primario{background:var(--branco);color:var(--vermelho-forte);box-shadow:inset 0 0 0 1.5px var(--vermelho);font-size:.82rem}
+.produto .btn-primario:hover{background:var(--vermelho);color:var(--branco)}
+.produto .btn-primario:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}

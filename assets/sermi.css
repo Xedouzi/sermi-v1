@@ -778,3 +778,49 @@ p{text-wrap:pretty}
   .nl-info .loja-acoes .btn{flex:1}
   .nl-retira-grade{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ===== Como comprar ===== */
+.cc-secao{padding-top:.5rem}
+.cc-passos{display:grid;gap:clamp(2.5rem,5vw,4rem);margin:0;padding:0;list-style:none}
+.cc-passo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.cc-n{display:block;margin-bottom:.4rem;font-size:.95rem;font-weight:700;color:var(--vermelho-forte)}
+.cc-texto h2{font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:750}
+.cc-texto p{margin:.7rem 0 0;font-size:1.1rem;color:var(--tinta-2);max-width:46ch}
+.cc-texto a{color:var(--vermelho-forte);font-weight:650}
+.cc-tela{position:relative;margin:0;aspect-ratio:1.63;overflow:hidden;border-radius:var(--raio);background:var(--branco);box-shadow:inset 0 0 0 1px var(--linha),var(--sombra)}
+.cc-tela img{position:absolute;top:0;left:0;width:var(--w,100%);max-width:none;height:auto;transform:translate(var(--x,0),var(--y,0))}
+.cc-montada{display:grid;place-items:center;padding:clamp(1rem,3vw,2rem);background:var(--nevoa);box-shadow:inset 0 0 0 1px var(--linha)}
+.cc-pag{display:grid;gap:.7rem;width:min(100%,24rem)}
+.cc-pag-titulo{font-weight:750;font-size:1.05rem}
+.cc-opcao{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;align-items:center;padding:1rem 1.1rem;border-radius:var(--raio);background:var(--branco);box-shadow:inset 0 0 0 1.5px var(--linha)}
+.cc-opcao small{grid-column:2;color:var(--apoio);font-size:.88rem}
+.cc-opcao-sel{box-shadow:inset 0 0 0 2px var(--vermelho)}
+.cc-radio{grid-row:span 2;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--linha-forte)}
+.cc-opcao-sel .cc-radio{box-shadow:inset 0 0 0 6px var(--vermelho)}
+.cc-status{display:grid;gap:0;width:min(100%,24rem);margin:0;padding:1.2rem 1.3rem;list-style:none;border-radius:var(--raio);background:var(--branco);box-shadow:inset 0 0 0 1px var(--linha)}
+.cc-status li{position:relative;padding:0 0 1.1rem 2rem}
+.cc-status li:last-child{padding-bottom:0}
+.cc-status li::before{content:"";position:absolute;left:0;top:.2rem;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--linha-forte);background:var(--branco)}
+.cc-status li::after{content:"";position:absolute;left:6px;top:1.25rem;bottom:.1rem;width:2px;background:var(--linha)}
+.cc-status li:last-child::after{display:none}
+.cc-status li.ok::before{background:var(--verde);box-shadow:none}
+.cc-status li.ok::after{background:var(--verde)}
+.cc-status li.agora::before{background:var(--vermelho);box-shadow:0 0 0 4px var(--vermelho-claro)}
+.cc-status strong{display:block;font-size:1rem}
+.cc-status li:not(.ok):not(.agora) strong{color:var(--apoio);font-weight:500}
+.cc-status small{display:block;margin-top:.15rem;color:var(--tinta-2);font-size:.88rem}
+.cc-duvidas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.cc-duvidas h2{font-size:clamp(1.6rem,2.8vw,2.5rem);font-weight:750}
+.cc-duvidas>div>p{margin:.6rem 0 1.2rem;color:var(--tinta-2)}
+.cc-duvidas .btn .icone{width:20px;height:20px}
+.cc-faq{display:grid;gap:.6rem}
+.cc-faq details{border-radius:var(--raio);background:var(--branco);box-shadow:inset 0 0 0 1px var(--linha)}
+.cc-faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:56px;padding:.9rem 1.2rem;font-weight:650;cursor:pointer;list-style:none}
+.cc-faq summary::-webkit-details-marker{display:none}
+.cc-faq summary::after{content:"+";flex:none;font-size:1.4rem;font-weight:500;line-height:1;color:var(--vermelho)}
+.cc-faq details[open] summary::after{content:"\2212"}
+.cc-faq details p{margin:0;padding:0 1.2rem 1.1rem;color:var(--tinta-2)}
+@media (max-width:60rem){
+  .cc-passo,.cc-duvidas{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:40rem){.cc-tela img{width:var(--mw,var(--w,100%));transform:translate(var(--mx,var(--x,0)),var(--my,var(--y,0)))}}

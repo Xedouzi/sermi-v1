@@ -139,6 +139,7 @@
         <ul class="rodape-links">
           <li><a href="quem-somos.html">Quem somos</a></li>
           <li><a href="nossas-lojas.html">Nossas lojas</a></li>
+          <li><a href="como-comprar.html">Como comprar</a></li>
           <li><a href="https://www.sermi.com.br/pagina/prazos-e-entregas/">Prazos e entregas</a></li>
           <li><a href="https://www.sermi.com.br/pedidos/trocas-devolucoes/">Trocas e devoluções</a></li>
           <li><a href="#">Dúvidas frequentes</a></li>

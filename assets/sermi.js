@@ -67,11 +67,11 @@
   };
 
   const LOJAS = [
-    { nome: 'Cravinhos', tag: 'Matriz e CD', end: 'R. Hilário Pessarelo, 97, Cravinhos - SP, 14140-000', fone: '16 3951-9191', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/36/af/36af1fab-ee2b-421a-883a-1fea0910d73f/sermi_pecas_-_cravinhos.jpg' },
-    { nome: 'Cravinhos Centro', end: 'Rua XV de Novembro, 1068, Centro, Cravinhos - SP, 14140-000', fone: '16 3951-9192', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/38/c0/38c0c268-cd23-4cb7-b27d-205fa5d0b3c4/sermi_pecas_-_loja_2_-__rua_xv_de_novembro_1068.jpg' },
-    { nome: 'Tambaú', end: 'Av. José Gatto, 1845, Tambaú - SP, 13710-000', fone: '(19) 3673-4676', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/c8/be/c8be938a-6021-4aa7-9fd9-7eb595c492d9/sermi_pecas_-_tambau.jpg' },
-    { nome: 'Santa Rosa de Viterbo', end: 'R. Luís Bigneli, 58, Jardim Primavera, Santa Rosa de Viterbo - SP, 14270-000', fone: '(16) 3954-7240', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/ce/50/ce504941-ca42-4120-853d-b75864c6b144/sermi_pecas_-_santa_rosa_de_viterbo.jpg' },
-    { nome: 'Araraquara', end: 'Rua Maurício Galli, 3385, Jd. Imperador, Araraquara - SP, 14806-245', fone: '(16) 3357-1771', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/9a/02/9a0210fd-e639-4fee-80ad-d115dff52554/sermi_pecas_-_araraquara.jpg' }
+    { nome: 'Cravinhos', cidade: 'Cravinhos', tag: 'Matriz e CD', zap: '5516994017495', lat: -21.340, lng: -47.729, end: 'R. Hilário Pessarelo, 97, Cravinhos - SP, 14140-000', fone: '16 3951-9191', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/36/af/36af1fab-ee2b-421a-883a-1fea0910d73f/sermi_pecas_-_cravinhos.jpg' },
+    { nome: 'Cravinhos Centro', cidade: 'Cravinhos', zap: '5516991767293', lat: -21.338, lng: -47.732, end: 'Rua XV de Novembro, 1068, Centro, Cravinhos - SP, 14140-000', fone: '16 3951-9192', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/38/c0/38c0c268-cd23-4cb7-b27d-205fa5d0b3c4/sermi_pecas_-_loja_2_-__rua_xv_de_novembro_1068.jpg' },
+    { nome: 'Tambaú', cidade: 'Tambaú', zap: '5519991911812', lat: -21.705, lng: -47.274, end: 'Av. José Gatto, 1845, Tambaú - SP, 13710-000', fone: '(19) 3673-4676', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/c8/be/c8be938a-6021-4aa7-9fd9-7eb595c492d9/sermi_pecas_-_tambau.jpg' },
+    { nome: 'Santa Rosa de Viterbo', cidade: 'Santa Rosa de Viterbo', zap: '5516991795794', lat: -21.473, lng: -47.363, end: 'R. Luís Bigneli, 58, Jardim Primavera, Santa Rosa de Viterbo - SP, 14270-000', fone: '(16) 3954-7240', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/ce/50/ce504941-ca42-4120-853d-b75864c6b144/sermi_pecas_-_santa_rosa_de_viterbo.jpg' },
+    { nome: 'Araraquara', cidade: 'Araraquara', zap: '5516994017930', lat: -21.794, lng: -48.176, end: 'Rua Maurício Galli, 3385, Jd. Imperador, Araraquara - SP, 14806-245', fone: '(16) 3357-1771', foto: 'https://cdn.shoppub.io/cdn-cgi/image/w=700,q=80,f=auto/sermi/media/filer_public/9a/02/9a0210fd-e639-4fee-80ad-d115dff52554/sermi_pecas_-_araraquara.jpg' }
   ];
   const ZAP = 'https://wa.me/5516994017495';
   const mapa = (e) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Sermi Auto Peças ' + e);
@@ -138,7 +138,7 @@
         <a class="logo" href="index.html"><img src="assets/logo-sermi.svg" alt="Sermi Auto Peças" width="110" height="46"></a>
         <ul class="rodape-links">
           <li><a href="quem-somos.html">Quem somos</a></li>
-          <li><a href="index.html#lojas">Nossas lojas</a></li>
+          <li><a href="nossas-lojas.html">Nossas lojas</a></li>
           <li><a href="https://www.sermi.com.br/pagina/prazos-e-entregas/">Prazos e entregas</a></li>
           <li><a href="https://www.sermi.com.br/pedidos/trocas-devolucoes/">Trocas e devoluções</a></li>
           <li><a href="#">Dúvidas frequentes</a></li>

@@ -103,7 +103,7 @@
       <h3>${l.nome}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</h3>
       <p>${S.ic('pin')}<span>${l.end}</span></p>
       <p>${S.ic('fone')}<a href="tel:${l.fone.replace(/\D/g, '')}">${l.fone}</a></p>
-      <div class="loja-acoes"><a class="btn btn-contorno" href="${S.mapa(l.end)}" target="_blank" rel="noopener">${S.ic('pin')}Como chegar</a><a class="btn btn-zap" href="${S.ZAP}?text=${encodeURIComponent('Olá! Vim pelo site e quero falar com a loja de ' + l.nome + '.')}" target="_blank" rel="noopener">${S.ic('conversa')}WhatsApp</a></div>
+      <div class="loja-acoes"><a class="btn btn-contorno" href="${S.mapa(l.end)}" target="_blank" rel="noopener">${S.ic('pin')}Como chegar</a><a class="btn btn-zap" href="https://wa.me/${l.zap}?text=${encodeURIComponent('Olá! Vim pelo site e quero falar com a loja de ' + l.nome + '.')}" target="_blank" rel="noopener">${S.ic('conversa')}WhatsApp</a></div>
     </div>
   </article>`).join('') + `<article class="loja loja-cta">
     <div class="loja-info">

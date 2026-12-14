@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nossas lojas | Sermi Auto Peças</title>
+<meta name="description" content="Endereço, telefone, WhatsApp e mapa das 5 lojas Sermi Auto Peças em Cravinhos, Tambaú, Santa Rosa de Viterbo e Araraquara (SP). Compre no site e retire na loja.">
+<link rel="icon" href="assets/logo-sermi.svg">
+<link rel="stylesheet" href="assets/sermi.css">
+</head>
+<body data-pagina="institucional">
+<div id="topo"></div>
+
+<main>
+  <div class="container">
+    <ol class="trilha" aria-label="Você está em">
+      <li><a href="index.html">Início</a></li>
+      <li aria-current="page">Nossas lojas</li>
+    </ol>
+
+    <div class="nl-cabeca">
+      <div>
+        <h1>Nossas lojas</h1>
+        <p>Cinco lojas no interior de SP. Compre no site e retire sem pagar frete.</p>
+      </div>
+      <button class="btn btn-primario" type="button" id="perto"><span data-icone="pin"></span>Ver a loja mais perto</button>
+    </div>
+
+    <div class="tipos-faixa nl-cidades" role="group" aria-label="Filtrar por cidade" id="cidades"></div>
+    <p class="nl-aviso" id="aviso" aria-live="polite"></p>
+
+    <div class="nl-grade">
+      <ul class="nl-lista" id="lista"></ul>
+      <div class="nl-mapa">
+        <iframe id="mapa" title="Mapa da loja selecionada" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <p id="mapa-legenda"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retirada e horário -->
+  <section class="secao secao-nevoa nl-retira" aria-labelledby="t-retira">
+    <div class="container">
+      <div class="secao-cabeca"><div><h2 id="t-retira">Compre no site, retire na loja</h2><p>Sem frete e sem esperar a transportadora.</p></div></div>
+      <div class="nl-retira-grade">
+        <ol class="nl-passos">
+          <li><strong>Escolha “Retirar na loja”</strong><span>No carrinho, na hora de calcular o frete.</span></li>
+          <li><strong>Espere o aviso</strong><span>A loja avisa quando o pedido estiver separado.</span></li>
+          <li><strong>Passe para buscar</strong><span>Leve um documento com foto e o número do pedido.</span></li>
+        </ol>
+        <div class="nl-horario">
+          <h3><span data-icone="relogio"></span>Horário de atendimento</h3>
+          <dl>
+            <div><dt>Segunda a sexta</dt><dd>8h às 18h</dd></div>
+            <div><dt>Sábado</dt><dd>8h às 12h</dd></div>
+            <div><dt>Domingo e feriados</dt><dd>Fechado</dd></div>
+          </dl>
+          <p>Dúvida sobre uma peça? Chame a loja pelo WhatsApp antes de sair de casa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="rodape"></div>
+<script src="assets/sermi.js"></script>
+<script>
+(function () {
+  const S = window.Sermi;
+  document.querySelectorAll('[data-icone]').forEach(el => el.outerHTML = S.ic(el.dataset.icone));
+
+  const lista = document.getElementById('lista');
+  const mapa = document.getElementById('mapa');
+  const legenda = document.getElementById('mapa-legenda');
+  const aviso = document.getElementById('aviso');
+  let cidade = 'Todas', distancias = null, selecionada = S.LOJAS[0].nome;
+
+  const embed = (l) => 'https://www.google.com/maps?q=' + encodeURIComponent('Sermi Auto Peças, ' + l.end) + '&z=15&output=embed';
+  const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+
+  function mostraMapa(l) {
+    selecionada = l.nome;
+    mapa.src = embed(l);
+    legenda.textContent = 'Sermi ' + l.nome + ', ' + l.end;
+    lista.querySelectorAll('[data-ver]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ver === l.nome));
+  }
+
+  function desenha() {
+    let lojas = S.LOJAS.filter(l => cidade === 'Todas' || l.cidade === cidade);
+    if (distancias) lojas = [...lojas].sort((a, b) => distancias[a.nome] - distancias[b.nome]);
+    lista.innerHTML = lojas.map(l => `<li class="nl-loja">
+      <img class="nl-foto" src="${l.foto}" alt="Fachada da loja Sermi em ${l.nome}" loading="lazy">
+      <div class="nl-info">
+        <h2>${l.nome}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</h2>
+        ${distancias ? `<p class="nl-dist">A cerca de ${Math.round(distancias[l.nome])} km de você</p>` : ''}
+        <p>${S.ic('pin')}<span>${l.end}</span></p>
+        <p>${S.ic('fone')}<a href="tel:${l.fone.replace(/\D/g, '')}">${l.fone}</a></p>
+        <div class="loja-acoes">
+          <button class="btn btn-contorno nl-ver" type="button" data-ver="${l.nome}" aria-pressed="${l.nome === selecionada}">Ver no mapa</button>
+          <a class="btn btn-contorno" href="${S.mapa(l.end)}" target="_blank" rel="noopener">${S.ic('pin')}Como chegar</a>
+          <a class="btn btn-zap" href="https://wa.me/${l.zap}?text=${encodeURIComponent('Olá! Vim pelo site e quero falar com a loja de ' + l.nome + '.')}" target="_blank" rel="noopener">${S.ic('conversa')}WhatsApp</a>
+        </div>
+      </div>
+    </li>`).join('');
+    lista.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => mostraMapa(S.LOJAS.find(l => l.nome === b.dataset.ver))));
+    if (!lojas.some(l => l.nome === selecionada)) mostraMapa(lojas[0]);
+  }
+
+  // filtro por cidade
+  const cidades = ['Todas', ...new Set(S.LOJAS.map(l => l.cidade))];
+  const faixa = document.getElementById('cidades');
+  faixa.innerHTML = cidades.map(c => `<button class="tipo-chip" type="button" aria-pressed="${c === 'Todas'}" data-cidade="${c}">${c}<span class="n">${c === 'Todas' ? S.LOJAS.length : S.LOJAS.filter(l => l.cidade === c).length}</span></button>`).join('');
+  faixa.addEventListener('click', e => {
+    const b = e.target.closest('[data-cidade]'); if (!b) return;
+    cidade = b.dataset.cidade;
+    faixa.querySelectorAll('[data-cidade]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    desenha();
+  });
+
+  // loja mais perto (distância em linha reta até o endereço da loja)
+  document.getElementById('perto').addEventListener('click', () => {
+    if (!navigator.geolocation) { aviso.textContent = 'Seu navegador não informa a localização. Escolha a cidade acima.'; return; }
+    aviso.textContent = 'Procurando a loja mais perto…';
+    navigator.geolocation.getCurrentPosition(p => {
+      const eu = { lat: p.coords.latitude, lng: p.coords.longitude };
+      distancias = Object.fromEntries(S.LOJAS.map(l => [l.nome, km(eu, l)]));
+      cidade = 'Todas';
+      faixa.querySelectorAll('[data-cidade]').forEach(x => x.setAttribute('aria-pressed', x.dataset.cidade === 'Todas'));
+      const perto = [...S.LOJAS].sort((a, b) => distancias[a.nome] - distancias[b.nome])[0];
+      selecionada = perto.nome;
+      desenha(); mostraMapa(perto);
+      aviso.textContent = 'A mais perto é a de ' + perto.nome + '. Lojas ordenadas pela distância.';
+    }, () => { aviso.textContent = 'Não deu para pegar sua localização. Escolha a cidade acima.'; }, { timeout: 10000 });
+  });
+
+  desenha();
+  mostraMapa(S.LOJAS[0]);
+})();
+</script>
+</body>
+</html>

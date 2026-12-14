@@ -172,9 +172,9 @@
       const selo = alvo.dataset.avaliacoes === 'selo';
       alvo.innerHTML = `<div class="container">
         <div class="secao-cabeca qs-cabeca"><div><h2 id="t-confianca">Quem compra, volta</h2><p class="fonte-google">Avaliações de clientes no ${GOOGLE_SVG}<span>Google</span></p></div><a class="link-seta" href="${GOOGLE_LINK}" target="_blank" rel="noopener">Ver todas no Google</a></div>
-        <div class="qs-confianca${selo ? '' : ' sem-selo'}">${AVALIACOES.map((a, i) => `<figure class="qs-depo${i === 0 ? ' qs-depo-grande' : ''}">
+        <div class="qs-confianca">${AVALIACOES.map((a, i) => `<figure class="qs-depo${i === 0 ? ' qs-depo-grande' : ''}">
           <blockquote><p>${a.texto}</p></blockquote>
-          <figcaption><span>${a.nome}</span>${GOOGLE_SVG}<span class="sr-only">, avaliação no Google</span></figcaption>
+          <figcaption><span class="depo-autor"><span class="depo-avatar" aria-hidden="true">${a.nome.split(' ').filter((p, k, l) => k === 0 || k === l.length - 1).map(p => p[0]).join('')}</span><span><strong>${a.nome}</strong><small>Avaliação no Google</small></span></span>${GOOGLE_SVG}</figcaption>
         </figure>`).join('')}${selo ? `<div class="qs-selo">
           <img src="https://cdn.shoppub.io/sermi/media/filer_public/e5/9f/e59fd9a1-8dc7-4c02-8572-2985484c28c4/sermi_mercadolider_platinum.png" alt="Selo MercadoLíder Platinum" width="120" height="120" loading="lazy">
           <p><strong>MercadoLíder Platinum</strong>Mais de 10 mil vendas no Mercado Livre.</p>

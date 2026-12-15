@@ -125,7 +125,7 @@
         <div class="acoes">
           <a class="entrar" href="#entrar"><span class="bola">${ic('usuario')}</span><span><small>Olá! Faça seu</small><strong>Entrar / Cadastrar</strong></span></a>
           <a class="carrinho" href="#carrinho" aria-label="Carrinho, 2 itens">${ic('carrinho')}<span class="qtd">2</span></a>
-          <a class="suporte" href="${ZAP}?text=${encodeURIComponent('Olá! Vim pelo site e preciso de ajuda.')}" target="_blank" rel="noopener" aria-label="Suporte pelo WhatsApp">${ic('suporte')}Suporte</a>
+          <a class="suporte" href="${ZAP}?text=${encodeURIComponent('Olá! Vim pelo site e preciso de ajuda.')}" target="_blank" rel="noopener" aria-label="Suporte pelo WhatsApp" title="Suporte pelo WhatsApp">${ic('suporte')}</a>
         </div>
       </div>
       <nav class="menu" aria-label="Departamentos">

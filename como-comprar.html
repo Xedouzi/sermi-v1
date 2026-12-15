@@ -7,7 +7,7 @@
 <title>Como comprar | Sermi Auto Peças</title>
 <meta name="description" content="Passo a passo para comprar peças no site da Sermi: ache a peça pelo veículo, calcule o frete ou retire na loja, pague com Pix ou cartão e acompanhe o pedido.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261214d">
+<link rel="stylesheet" href="assets/sermi.css?v=20261214e">
 </head>
 <body data-pagina="institucional">
 <div id="topo"></div>
@@ -28,66 +28,62 @@
     </div>
   </div>
 
-  <section class="secao cc-secao" aria-label="Passo a passo">
+  <section class="secao cc-secao" aria-labelledby="t-passos">
     <div class="container">
-      <ol class="cc-passos">
-        <li class="cc-passo">
-          <div class="cc-texto">
-            <span class="cc-n">Passo 1</span>
-            <h2>Ache a peça</h2>
-            <p>Busque pelo nome, marca ou código. Ou escolha o tipo de veículo e filtre por montadora, modelo e ano.</p>
+      <h2 class="sr-only" id="t-passos">Passo a passo</h2>
+      <ol class="cc-tour" id="tour">
+        <li class="cc-item ativo">
+          <button class="cc-botao" type="button" aria-expanded="true" aria-controls="passo-1"><span class="cc-num">1</span><span class="cc-tt"><strong>Ache a peça</strong><span>Busque pelo nome, marca ou código. Ou escolha o tipo de veículo e filtre por montadora, modelo e ano.</span></span></button>
+          <div class="cc-painel" id="passo-1">
+            <figure class="cc-tela" style="--w:140%;--x:-2.34%;--y:-34.3%;--mw:228%;--mx:-2.34%;--my:-44%">
+              <img src="assets/telas/categoria.png" alt="Tela de peças para caminhão com o filtro Meu veículo e os produtos encontrados" width="1280" height="860" fetchpriority="high">
+            </figure>
+            <div class="cc-nav"><span>Passo 1 de 5</span><span class="cc-nav-botoes"><button class="rolar" type="button" data-ir="-1" aria-label="Passo anterior" disabled></button><button class="rolar" type="button" data-ir="1" aria-label="Próximo passo"></button></span></div>
           </div>
-          <figure class="cc-tela" style="--w:140%;--x:-2.34%;--y:-34.3%;--mw:228%;--mx:-2.34%;--my:-44%">
-            <img src="assets/telas/categoria.png" alt="Tela de peças para caminhão com o filtro Meu veículo e os produtos encontrados" width="1280" height="860" fetchpriority="high">
-          </figure>
         </li>
-        <li class="cc-passo">
-          <div class="cc-texto">
-            <span class="cc-n">Passo 2</span>
-            <h2>Coloque no carrinho</h2>
-            <p>Na página da peça, confira o quadro “Serve em”, escolha a quantidade e clique em Comprar.</p>
+        <li class="cc-item">
+          <button class="cc-botao" type="button" aria-expanded="false" aria-controls="passo-2"><span class="cc-num">2</span><span class="cc-tt"><strong>Coloque no carrinho</strong><span>Na página da peça, confira o quadro “Serve em”, escolha a quantidade e clique em Comprar.</span></span></button>
+          <div class="cc-painel" id="passo-2">
+            <figure class="cc-tela" style="--w:205%;--x:-51%;--y:-38.2%">
+              <img src="assets/telas/produto.png" alt="Bloco de compra da página de produto, com o quadro Serve em, o preço e o botão Comprar" width="1280" height="860" loading="lazy">
+            </figure>
+            <div class="cc-nav"><span>Passo 2 de 5</span><span class="cc-nav-botoes"><button class="rolar" type="button" data-ir="0" aria-label="Passo anterior"></button><button class="rolar" type="button" data-ir="2" aria-label="Próximo passo"></button></span></div>
           </div>
-          <figure class="cc-tela" style="--w:224.6%;--x:-53.13%;--y:-38.37%">
-            <img src="assets/telas/produto.png" alt="Bloco de compra da página de produto, com o quadro Serve em, o preço e o botão Comprar" width="1280" height="860" loading="lazy">
-          </figure>
         </li>
-        <li class="cc-passo">
-          <div class="cc-texto">
-            <span class="cc-n">Passo 3</span>
-            <h2>Frete ou retirada</h2>
-            <p>Digite o CEP para ver o preço e o prazo. Prefere buscar? Retire grátis numa das <a href="nossas-lojas.html">5 lojas</a>.</p>
+        <li class="cc-item">
+          <button class="cc-botao" type="button" aria-expanded="false" aria-controls="passo-3"><span class="cc-num">3</span><span class="cc-tt"><strong>Frete ou retirada</strong><span>Digite o CEP para ver o preço e o prazo. Prefere buscar? Retire grátis numa das 5 lojas.</span></span></button>
+          <div class="cc-painel" id="passo-3">
+            <figure class="cc-tela" style="--w:224.6%;--x:-53.13%;--y:-56%">
+              <img src="assets/telas/produto-frete.png" alt="Campo de CEP para calcular o frete e a opção de retirar grátis na loja" width="1280" height="1250" loading="lazy">
+            </figure>
+            <div class="cc-nav"><span>Passo 3 de 5</span><span class="cc-nav-botoes"><button class="rolar" type="button" data-ir="1" aria-label="Passo anterior"></button><button class="rolar" type="button" data-ir="3" aria-label="Próximo passo"></button></span></div>
           </div>
-          <figure class="cc-tela" style="--w:224.6%;--x:-53.13%;--y:-56%">
-            <img src="assets/telas/produto-frete.png" alt="Campo de CEP para calcular o frete e a opção de retirar grátis na loja" width="1280" height="1250" loading="lazy">
-          </figure>
         </li>
-        <li class="cc-passo">
-          <div class="cc-texto">
-            <span class="cc-n">Passo 4</span>
-            <h2>Pague</h2>
-            <p>Pix ou cartão de crédito. As parcelas do cartão aparecem no carrinho.</p>
-          </div>
-          <div class="cc-tela cc-montada" aria-hidden="true">
-            <div class="cc-pag">
-              <span class="cc-pag-titulo">Forma de pagamento</span>
-              <span class="cc-opcao cc-opcao-sel"><span class="cc-radio"></span><strong>Pix</strong><small>Aprovação na hora</small></span>
-              <span class="cc-opcao"><span class="cc-radio"></span><strong>Cartão de crédito</strong><small>Parcelas no carrinho</small></span>
+        <li class="cc-item">
+          <button class="cc-botao" type="button" aria-expanded="false" aria-controls="passo-4"><span class="cc-num">4</span><span class="cc-tt"><strong>Pague</strong><span>Pix ou cartão de crédito. As parcelas do cartão aparecem no carrinho.</span></span></button>
+          <div class="cc-painel" id="passo-4">
+            <div class="cc-tela cc-montada" aria-hidden="true">
+              <div class="cc-pag">
+                <span class="cc-pag-titulo">Forma de pagamento</span>
+                <span class="cc-opcao cc-opcao-sel"><span class="cc-radio"></span><strong>Pix</strong><small>Aprovação na hora</small></span>
+                <span class="cc-opcao"><span class="cc-radio"></span><strong>Cartão de crédito</strong><small>Parcelas no carrinho</small></span>
+              </div>
             </div>
+            <div class="cc-nav"><span>Passo 4 de 5</span><span class="cc-nav-botoes"><button class="rolar" type="button" data-ir="2" aria-label="Passo anterior"></button><button class="rolar" type="button" data-ir="4" aria-label="Próximo passo"></button></span></div>
           </div>
         </li>
-        <li class="cc-passo">
-          <div class="cc-texto">
-            <span class="cc-n">Passo 5</span>
-            <h2>Acompanhe</h2>
-            <p>Com o pagamento aprovado, o pedido sai e o código de rastreio chega no seu e-mail.</p>
-          </div>
-          <div class="cc-tela cc-montada" aria-hidden="true">
-            <ol class="cc-status">
-              <li class="ok"><strong>Pedido recebido</strong></li>
-              <li class="ok"><strong>Pagamento aprovado</strong></li>
-              <li class="agora"><strong>Enviado</strong><small>Código de rastreio no seu e-mail</small></li>
-              <li><strong>Entregue</strong></li>
-            </ol>
+        <li class="cc-item">
+          <button class="cc-botao" type="button" aria-expanded="false" aria-controls="passo-5"><span class="cc-num">5</span><span class="cc-tt"><strong>Acompanhe</strong><span>Com o pagamento aprovado, o pedido sai e o código de rastreio chega no seu e-mail.</span></span></button>
+          <div class="cc-painel" id="passo-5">
+            <div class="cc-tela cc-montada" aria-hidden="true">
+              <ol class="cc-status">
+                <li class="ok"><strong>Pedido recebido</strong></li>
+                <li class="ok"><strong>Pagamento aprovado</strong></li>
+                <li class="agora"><strong>Enviado</strong><small>Código de rastreio no seu e-mail</small></li>
+                <li><strong>Entregue</strong></li>
+              </ol>
+            </div>
+            <div class="cc-nav"><span>Passo 5 de 5</span><span class="cc-nav-botoes"><button class="rolar" type="button" data-ir="3" aria-label="Passo anterior"></button><button class="rolar" type="button" data-ir="5" aria-label="Próximo passo" disabled></button></span></div>
           </div>
         </li>
       </ol>
@@ -124,9 +120,24 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261214d"></script>
+<script src="assets/sermi.js?v=20261214e"></script>
 <script>
-document.querySelectorAll('[data-icone]').forEach(el => el.outerHTML = window.Sermi.ic(el.dataset.icone));
+(function () {
+  const S = window.Sermi;
+  document.querySelectorAll('[data-icone]').forEach(el => el.outerHTML = S.ic(el.dataset.icone));
+  const tour = document.getElementById('tour');
+  const itens = [...tour.querySelectorAll('.cc-item')];
+  tour.classList.add('com-js');
+  tour.querySelectorAll('[data-ir]').forEach(b => b.innerHTML = S.ic(Number(b.dataset.ir) > itens.indexOf(b.closest('.cc-item')) ? 'dir' : 'esq'));
+  function ativa(n, foco) {
+    itens.forEach((li, i) => { li.classList.toggle('ativo', i === n); li.querySelector('.cc-botao').setAttribute('aria-expanded', i === n); });
+    if (foco) itens[n].querySelector('.cc-botao').focus();
+  }
+  tour.addEventListener('click', e => {
+    const b = e.target.closest('.cc-botao'); if (b) return ativa(itens.indexOf(b.closest('.cc-item')));
+    const ir = e.target.closest('[data-ir]'); if (ir && !ir.disabled) ativa(Number(ir.dataset.ir), true);
+  });
+})();
 </script>
 </body>
 </html>

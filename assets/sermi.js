@@ -28,6 +28,9 @@
     chave: '<path d="M14.5 4a5.5 5.5 0 0 0-5.2 7.3L3 17.6V21h3.4l.8-.8V18h2.2v-2.2h2.2l1.6-1.6A5.5 5.5 0 1 0 14.5 4z"/><circle cx="16" cy="8" r="1"/>',
     carroIcone: '<path d="M3 16v-3.5l2-1 2.5-4.2a2 2 0 0 1 1.7-1h5.6a2 2 0 0 1 1.7 1l2.5 4.2 2 1V16"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/>',
     garantia: '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.8L7 21l5-2.5 5 2.5-1.5-7.2"/>',
+    voltar: '<path d="M8 5L4 9l4 4"/><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H8"/>',
+    ferramenta: '<path d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940l-3.760 3.760z"/>',
+    trocar: '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',
     alerta: '<path d="M12 4l9.5 16h-19z"/><path d="M12 10v4M12 17h.01"/>'
   };
   const ic = (n, cls = 'icone') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -156,7 +159,7 @@
           <li><a href="nossas-lojas.html">Nossas lojas</a></li>
           <li><a href="como-comprar.html">Como comprar</a></li>
           <li><a href="prazos-e-entregas.html">Prazos e entregas</a></li>
-          <li><a href="https://www.sermi.com.br/pedidos/trocas-devolucoes/">Trocas e devoluções</a></li>
+          <li><a href="trocas-e-devolucoes.html">Trocas e devoluções</a></li>
           <li><a href="#">Dúvidas frequentes</a></li>
           <li><a href="#">Privacidade</a></li>
         </ul>

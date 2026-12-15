@@ -903,3 +903,9 @@ p{text-wrap:pretty}
   .loja-cta{grid-template-columns:minmax(0,1fr)}
   .cta-foto{min-height:0;height:auto;aspect-ratio:16/10;clip-path:polygon(0 7%,100% 0,100% 100%,0 100%)}
 }
+
+/* Trocas e devoluções: texto legal na sanfona */
+.td-politica details{scroll-margin-top:140px}
+.td-politica h3{padding:0 1.2rem .4rem;font-size:1rem;font-weight:650;letter-spacing:0}
+.td-politica ul{margin:0;padding:0 1.2rem 1.1rem 2.4rem;color:var(--tinta-2)}
+.td-politica li+li{margin-top:.3rem}

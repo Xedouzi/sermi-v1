@@ -873,37 +873,7 @@ p{text-wrap:pretty}
 @media (max-width:40rem){.suporte{display:none}} /* no celular, o botão flutuante do WhatsApp já faz esse papel */
 
 /* ===== Prazos e entregas ===== */
-.pe-calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3rem);padding:clamp(1.1rem,3vw,2.25rem);border-radius:calc(var(--raio) * 2);background:var(--nevoa)}
-.pe-form{display:flex;flex-direction:column;gap:1.1rem}
-.pe-form h2{font-size:clamp(1.4rem,2.2vw,1.85rem);font-weight:750}
-.pe-campo{display:grid;gap:.4rem}
-.pe-campo label{font-weight:650;font-size:.95rem}
-.pe-campo input{min-height:48px;padding:.5rem .9rem;border:1px solid var(--linha-forte);border-radius:var(--raio-p);background:var(--branco);color:var(--tinta);font:inherit;font-weight:600}
-.pe-campo input[type=date]{width:100%;max-width:17rem}
-.pe-dias{display:flex;align-items:center;gap:.4rem}
-.pe-dias input{width:4.2rem;text-align:center;appearance:textfield;-moz-appearance:textfield}
-.pe-dias input::-webkit-inner-spin-button{display:none}
-.pe-dias button{width:48px;height:48px;border:1px solid var(--linha-forte);border-radius:var(--raio-p);background:var(--branco);color:var(--tinta);font:inherit;font-size:1.3rem;cursor:pointer}
-.pe-dias button:hover{border-color:var(--vermelho);color:var(--vermelho)}
-.pe-dias span{margin-left:.4rem;color:var(--tinta-2)}
-.pe-resultado{margin:auto 0 0;padding-top:1.1rem;border-top:1px solid var(--linha)}
-.pe-resultado span{display:block;color:var(--tinta-2)}
-.pe-resultado strong{display:block;margin-top:.15rem;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--vermelho-forte)}
-.pe-obs{margin:0;font-size:.88rem;color:var(--tinta-2)}
-.pe-cal{align-self:start;padding:clamp(.8rem,2vw,1.4rem);border-radius:var(--raio);background:var(--branco);box-shadow:var(--sombra)}
-.pe-semana,.pe-dias-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(.25rem,.6vw,.45rem)}
-.pe-semana{margin-bottom:.5rem;text-align:center;font-size:.85rem;font-weight:600;color:var(--apoio)}
-.pe-dias-cal{margin:0;padding:0;list-style:none}
-.pe-dias-cal li{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:var(--raio-p);font-weight:650;line-height:1.15}
-.pe-dias-cal small{font-size:.75rem;font-weight:500}
-.pe-dias-cal .folga{color:var(--apoio);font-weight:500}
-.pe-dias-cal .compra,.pe-legenda .compra{background:var(--tinta);color:var(--branco)}
-.pe-dias-cal .pagamento,.pe-legenda .pagamento{background:var(--ambar-claro);box-shadow:inset 0 0 0 1px var(--ambar-borda);color:var(--ambar-tinta)}
-.pe-dias-cal .caminho,.pe-legenda .caminho{background:var(--vermelho-claro);color:var(--vermelho-forte)}
-.pe-dias-cal .chega,.pe-legenda .chega{background:var(--vermelho);color:var(--branco)}
-.pe-legenda{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:1rem 0 0;padding:0;list-style:none;font-size:.88rem;color:var(--tinta-2)}
-.pe-legenda li{display:flex;align-items:center;gap:.4rem}
-.pe-legenda i{width:14px;height:14px;border-radius:4px}
+.pe-secao{padding-top:.25rem}
 .pe-formas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .pe-forma{display:grid;align-content:start;grid-template-columns:auto minmax(0,1fr);gap:1rem 1.1rem;align-items:center;padding:clamp(1.2rem,2.5vw,1.9rem);border-radius:var(--raio);box-shadow:inset 0 0 0 1px var(--linha)}
 .pe-icone{display:grid;place-items:center;width:52px;height:52px;border-radius:var(--raio);background:var(--vermelho-claro);color:var(--vermelho)}
@@ -919,14 +889,11 @@ p{text-wrap:pretty}
 .pe-alerta p{flex:1;margin:0}
 .pe-alerta .btn{flex:none}
 .pe-alerta .btn .icone{width:20px;height:20px}
-@media (max-width:60rem){.pe-calc{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:40rem){
   .pe-formas{grid-template-columns:minmax(0,1fr)}
   .pe-alerta{flex-wrap:wrap}
   .pe-alerta p{flex:1 1 70%}
   .pe-alerta .btn{flex:1 1 100%}
-  .pe-dias-cal li{min-height:48px}
-  .pe-dias-cal small{font-size:.68rem}
 }
 .loja-cta .loja-info{padding:clamp(1.4rem,3vw,2.5rem)}
 .loja-cta .loja-info h3{font-size:clamp(1.4rem,2.4vw,2rem)}

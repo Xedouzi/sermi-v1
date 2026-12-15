@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prazos e entregas | Sermi Auto Peças</title>
+<meta name="description" content="Veja quando o prazo de entrega começa a contar, como rastrear e como retirar sem frete em uma das 5 lojas Sermi.">
+<link rel="icon" href="assets/logo-sermi.svg">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215g">
+</head>
+<body data-pagina="institucional">
+<div id="topo"></div>
+
+<main>
+  <div class="container">
+    <ol class="trilha" aria-label="Você está em">
+      <li><a href="index.html">Início</a></li>
+      <li aria-current="page">Prazos e entregas</li>
+    </ol>
+    <div class="nl-cabeca">
+      <div>
+        <h1>Prazos e entregas</h1>
+        <p>Entrega para todo o Brasil ou retirada grátis nas 5 lojas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receber ou retirar -->
+  <section class="secao pe-secao" aria-labelledby="t-formas">
+    <div class="container">
+      <h2 class="sr-only" id="t-formas">Receba em casa ou retire na loja</h2>
+      <div class="pe-formas">
+        <article class="pe-forma">
+          <span class="pe-icone" data-icone="entrega"></span>
+          <h3>Receber em casa</h3>
+          <dl>
+            <div><dt>Onde</dt><dd>Todo o Brasil</dd></div>
+            <div><dt>Quando</dt><dd>Segunda a sexta, das 8h às 18h</dd></div>
+            <div><dt>Frete</dt><dd>Calculado pelo CEP</dd></div>
+            <div><dt>Rastreio</dt><dd>Código por e-mail no despacho</dd></div>
+          </dl>
+          <a class="link-seta" href="categoria.html">Escolher as peças</a>
+        </article>
+        <article class="pe-forma">
+          <span class="pe-icone" data-icone="loja"></span>
+          <h3>Retirar na loja</h3>
+          <dl>
+            <div><dt>Onde</dt><dd>Nas 5 lojas do interior de SP</dd></div>
+            <div><dt>Quando</dt><dd>Depois do pagamento confirmado</dd></div>
+            <div><dt>Frete</dt><dd>Grátis</dd></div>
+            <div><dt>Aviso</dt><dd>A loja avisa quando estiver separado</dd></div>
+          </dl>
+          <a class="link-seta" href="nossas-lojas.html">Ver endereços e horários</a>
+        </article>
+      </div>
+      <div class="pe-alerta">
+        <span data-icone="alerta"></span>
+        <p><strong>Pacote violado? Não aceite.</strong> Confira a embalagem antes de receber e fale com a gente na hora.</p>
+        <a class="btn btn-zap" id="zap-pacote" target="_blank" rel="noopener"><span data-icone="conversa"></span>Avisar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dúvidas -->
+  <section class="secao secao-nevoa" aria-labelledby="t-duvidas">
+    <div class="container cc-duvidas">
+      <div>
+        <h2 id="t-duvidas">Dúvidas sobre a entrega</h2>
+        <p>Veja também como funciona a compra, do carrinho ao rastreio.</p>
+        <a class="link-seta" href="como-comprar.html">Como comprar</a>
+      </div>
+      <div class="cc-faq">
+        <details open>
+          <summary>Quando o prazo começa a contar?</summary>
+          <p>Depois que o pedido e o pagamento são confirmados. Essa confirmação pode levar até 2 dias úteis.</p>
+        </details>
+        <details>
+          <summary>O que é dia útil?</summary>
+          <p>De segunda a sexta. Sábado, domingo e feriado não entram na conta.</p>
+        </details>
+        <details>
+          <summary>Preciso estar em casa para receber?</summary>
+          <p>Precisa ter alguém no endereço na data prevista. Acompanhe o status do pedido para não perder a entrega.</p>
+        </details>
+        <details>
+          <summary>O que pode atrasar a entrega?</summary>
+          <p>Roubo ou extravio da carga, chuva forte e enchente, greve e manifestação que feche a estrada. Nesses casos, o prazo pode passar do previsto.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="rodape"></div>
+<script src="assets/sermi.js?v=20261215g"></script>
+<script>
+(function () {
+  const S = window.Sermi;
+  document.querySelectorAll('[data-icone]').forEach(el => {
+    if (el.classList.contains('pe-icone')) el.innerHTML = S.ic(el.dataset.icone); else el.outerHTML = S.ic(el.dataset.icone);
+  });
+  document.getElementById('zap-pacote').href = S.ZAP + '?text=' + encodeURIComponent('Olá! Meu pacote chegou violado e preciso de ajuda.');
+})();
+</script>
+</body>
+</html>

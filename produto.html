@@ -8,7 +8,7 @@
 <meta name="description" content="Kit coxim dianteiro do motor, superior e inferior, Suporte Rei R9024 para Ford Cargo 1722 a 3132. R$ 119,62 na Sermi Auto Peças.">
 <link rel="icon" href="assets/logo-sermi.svg">
 <script>document.documentElement.className = 'abrindo'</script>
-<link rel="stylesheet" href="assets/sermi.css?v=20261215u">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215y">
 </head>
 <body data-pagina="produto">
 <div id="topo"></div>
@@ -98,9 +98,9 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261215u"></script>
-<script src="assets/vitrines.js?v=20261215u"></script>
-<script src="assets/fichas.js?v=20261215u"></script>
+<script src="assets/sermi.js?v=20261215y"></script>
+<script src="assets/vitrines.js?v=20261215y"></script>
+<script src="assets/fichas.js?v=20261215y"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -130,7 +130,7 @@
   $('p-sku').textContent = ficha.sku;
   $('p-nome').textContent = p.nome;
   $('p-preco').textContent = S.brl(p.preco);
-  if (ficha.cheio > p.preco) $('p-cond').textContent = `À vista no Pix ou boleto. No cartão, ${S.brl(ficha.cheio)}.`;
+  if (ficha.cheio > p.preco) $('p-cond').textContent = `À vista no Pix ou boleto. No cartão, ${S.brl(ficha.cheio)} em até 6x sem juros.`;
   const est = ficha.est;
   $('p-est').textContent = est > 1 ? est + ' unidades em estoque' : est ? 'Última unidade' : 'Sem estoque no momento';
   $('p-est').classList.toggle('baixo', est > 0 && est < 3);

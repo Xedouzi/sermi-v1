@@ -111,6 +111,7 @@
   const CHAVE = 'sermi-carrinho';
   const carrinho = {
     itens() { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } },
+    lista() { return carrinho.itens().map(i => ({ ...i, p: catalogo().find(p => p.id === i.id) })).filter(i => i.p && i.qtd > 0); },
     grava(l) { try { localStorage.setItem(CHAVE, JSON.stringify(l)); } catch { /* navegador sem armazenamento */ } carrinho.conta(); },
     soma(id, n = 1) {
       const p = catalogo().find(x => x.id === id);

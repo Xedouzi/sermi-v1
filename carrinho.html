@@ -7,7 +7,7 @@
 <title>Carrinho | Sermi Auto Peças</title>
 <meta name="description" content="Confira as peças do seu carrinho na Sermi, ajuste a quantidade e siga para a entrega ou a retirada na loja.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261215u">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215y">
 </head>
 <body data-pagina="carrinho">
 <div id="topo"></div>
@@ -24,15 +24,14 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261215u"></script>
-<script src="assets/vitrines.js?v=20261215u"></script>
-<script src="assets/fichas.js?v=20261215u"></script>
+<script src="assets/sermi.js?v=20261215y"></script>
+<script src="assets/vitrines.js?v=20261215y"></script>
+<script src="assets/fichas.js?v=20261215y"></script>
 <script>
 (function () {
   const S = window.Sermi, F = window.SERMI_FICHAS, alvo = document.getElementById('carrinho');
-  const itens = () => S.carrinho.itens().map(i => ({ ...i, p: S.catalogo().find(p => p.id === i.id) })).filter(i => i.p && i.qtd > 0);
   function desenha() {
-    const l = itens();
+    const l = S.carrinho.lista();
     if (!l.length) {
       alvo.innerHTML = `<div class="vazio">${S.ic('carrinho')}<h3>Seu carrinho está vazio</h3><p>Busque pelo nome da peça ou escolha um departamento.</p><a class="btn btn-primario" href="categoria.html">Ver peças</a></div>`;
       return;
@@ -55,15 +54,14 @@
           <div><dt>Frete</dt><dd>Calculado na entrega</dd></div>
           <div class="ca-soma"><dt>Total no Pix</dt><dd>${S.brl(pix)}</dd></div>
         </dl>
-        <button class="btn btn-primario" type="button" id="finalizar">Finalizar compra</button>
-        <p class="ct-retorno" role="status" hidden>Layout de teste: aqui entra o pagamento da ShopPub.</p>
+        <p>No cartão, ${S.brl(cheio)} em até 6x sem juros.</p>
+        <a class="btn btn-primario" href="finalizar.html">Finalizar compra</a>
         <a class="btn btn-contorno" href="${S.ZAP}?text=${encodeURIComponent(zap)}" target="_blank" rel="noopener">Pedir ajuda no WhatsApp</a>
         <a class="link-seta" href="categoria.html">Continuar comprando</a>
       </aside>
     </div>`;
   }
   alvo.addEventListener('click', e => {
-    if (e.target.closest('#finalizar')) { alvo.querySelector('.ct-retorno').hidden = false; return; }
     const li = e.target.closest('.ca-item'); if (!li) return;
     const id = Number(li.dataset.id), muda = e.target.closest('[data-muda]');
     if (!muda && !e.target.closest('.ca-tirar')) return;

@@ -173,7 +173,7 @@
         <a class="logo" href="index.html" aria-label="Sermi Auto Peças, página inicial"><img src="assets/logo-sermi.svg" alt="Sermi Auto Peças" width="150" height="63"></a>
         <form class="busca" role="search" action="categoria.html">
           <label class="sr-only" for="q">Buscar peças</label>
-          <input id="q" name="q" type="search" placeholder="${matchMedia('(max-width:40rem)').matches ? 'Buscar peças' : 'Busque por peça, marca ou código'}" autocomplete="off">
+          <input id="q" name="q" type="search" placeholder="Buscar" autocomplete="off">
           <button type="submit" aria-label="Buscar">${ic('busca')}</button>
         </form>
         <div class="acoes">
@@ -199,6 +199,9 @@
         </ul></div>
       </nav>
     </header>`;
+    /* o texto curto acompanha a largura, também ao girar o celular */
+    const estreito = matchMedia('(max-width:40rem)'), dica = () => { document.getElementById('q').placeholder = estreito.matches ? 'Buscar' : 'Busque por peça, marca ou código'; };
+    estreito.addEventListener('change', dica); dica();
   }
 
   function rodape() {
@@ -216,7 +219,7 @@
           <li><a href="trocas-e-devolucoes.html">Trocas e devoluções</a></li>
           <li><a href="suporte.html#duvidas">Dúvidas frequentes</a></li>
           <li><a href="suporte.html">Suporte</a></li>
-          <li><a href="https://www.sermi.com.br/pagina/politica-de-privacidade/">Privacidade</a></li>
+          <li><a href="privacidade.html">Privacidade</a></li>
         </ul>
         <div class="rodape-contato">
           <span>${ic('fone')}<a href="tel:+551639519191">16 3951-9191</a></span>

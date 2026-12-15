@@ -7,7 +7,7 @@
 <title>Política de privacidade | Sermi Auto Peças</title>
 <meta name="description" content="Quais dados a Sermi Auto Peças coleta, para que usa, com quem compartilha e como funcionam os cookies do site.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261215ze">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215zg">
 </head>
 <body data-pagina="privacidade">
 <div id="topo"></div>
@@ -18,51 +18,58 @@
       <li><a href="index.html">Início</a></li>
       <li aria-current="page">Política de privacidade</li>
     </ol>
-    <div class="nl-cabeca">
-      <div>
+    <div class="pv-topo">
+      <div class="pv-topo-texto">
         <h1>Políticas de Privacidade</h1>
         <p>Compromisso Sermi Auto Peças com a Lei Geral de Proteção de Dados (LGPD)</p>
+        <a class="btn btn-claro" href="suporte.html#mensagem"><span data-icone="conversa"></span>Perguntar sobre meus dados</a>
       </div>
+      <span class="pv-escudo" data-icone="escudo" aria-hidden="true"></span>
     </div>
 
     <!-- Resumo: só repete o que está no texto oficial abaixo -->
-    <nav class="pv-resumo" aria-labelledby="t-resumo">
-      <h2 id="t-resumo">Em resumo</h2>
-      <ul>
-        <li><a href="#dados"><strong>O que a loja coleta</strong><span>Cadastro, endereço, navegação e dados do pedido</span></a></li>
-        <li><a href="#uso"><strong>Para que usa</strong><span>Atender o pedido, falar com você, evitar fraude e mostrar anúncios</span></a></li>
-        <li><a href="#compartilhamento"><strong>Com quem compartilha</strong><span>Transportadoras e prestadores de serviço</span></a></li>
-        <li><a href="#cookies"><strong>Cookies</strong><span>Dá para bloquear no navegador</span></a></li>
+    <nav aria-label="Resumo da política">
+      <ul class="pv-resumo">
+        <li><a href="#dados" data-abre-regra><span class="pe-icone" data-icone="usuario"></span><span><strong>O que a loja coleta</strong><small>Cadastro, endereço, navegação e dados do pedido</small></span></a></li>
+        <li><a href="#uso" data-abre-regra><span class="pe-icone" data-icone="info"></span><span><strong>Para que usa</strong><small>Atender o pedido, falar com você, evitar fraude e mostrar anúncios</small></span></a></li>
+        <li><a href="#compartilhamento" data-abre-regra><span class="pe-icone" data-icone="entrega"></span><span><strong>Com quem compartilha</strong><small>Transportadoras e prestadores de serviço</small></span></a></li>
+        <li><a href="#cookies" data-abre-regra><span class="pe-icone" data-icone="cookie"></span><span><strong>Cookies</strong><small>Dá para bloquear no navegador</small></span></a></li>
       </ul>
-      <p>O que vale é o texto completo, abaixo.</p>
     </nav>
+  </div>
 
-    <!-- Texto oficial: cópia literal de sermi.com.br/pagina/politica-de-privacidade/ (15/12/2026). Não reescrever sem aprovação. -->
-    <div class="pv-texto" id="oficial">
-      <section id="compromisso">
-        <h2>Compromisso com a sua Proteção</h2>
-        <div>
+  <!-- Texto oficial: cópia literal de sermi.com.br/pagina/politica-de-privacidade/ (15/12/2026). Não reescrever sem aprovação. -->
+  <section class="secao secao-nevoa" aria-labelledby="t-politica">
+    <div class="container">
+      <div class="td-cabeca">
+        <h2 id="t-politica">Texto completo</h2>
+      </div>
+      <ul class="td-regras" id="regras">
+        <li class="td-regra ativo">
+          <button class="td-botao" type="button" aria-expanded="true" aria-controls="compromisso"><span class="td-icone" data-icone="escudo"></span>Compromisso com a sua Proteção</button>
+          <div class="td-painel" id="compromisso">
+          <h3>Compromisso com a sua Proteção</h3>
           <p>A cada compra realizada em nosso site, você nos fornece alguns dados pessoais. A equipe Sermi Auto Peças está comprometida com a sua proteção e, seguindo as orientações da Lei Geral de Proteção de Dados “LGPD” (Lei Federal nº 13.709/2018), traz informações que detalham como seus dados serão tratados.</p>
-          <p><strong>Controladora de Dados:</strong> Sermi Auto Peças LTDA, CNPJ 58.419.227/0001-56, com sede na Rua Hilário Pessarelo n° 97, Sumaré, Cravinhos – SP.</p>
-        </div>
-      </section>
-
-      <section id="dados">
-        <h2>Quais Dados Pessoais Coletamos?</h2>
-        <div>
+          <p class="pv-destaque"><strong>Controladora de Dados:</strong> Sermi Auto Peças LTDA, CNPJ 58.419.227/0001-56, com sede na Rua Hilário Pessarelo n° 97, Sumaré, Cravinhos – SP.</p>
+          </div>
+        </li>
+        <li class="td-regra">
+          <button class="td-botao" type="button" aria-expanded="false" aria-controls="dados"><span class="td-icone" data-icone="usuario"></span>Quais Dados Pessoais Coletamos?</button>
+          <div class="td-painel" id="dados">
+          <h3>Quais Dados Pessoais Coletamos?</h3>
           <p>As informações são coletadas durante a sua navegação e realização de pedidos, e são essenciais para a finalização e entrega:</p>
-          <div class="pv-duas">
-            <div>
-              <h3>Dados de Cadastro:</h3>
+          <div class="td-blocos">
+            <div class="td-bloco">
+              <h4>Dados de Cadastro:</h4>
               <ul><li>Nome completo;</li><li>CPF;</li><li>Data de Nascimento;</li><li>Telefone de Contato.</li></ul>
             </div>
-            <div>
-              <h3>Dados de Endereço:</h3>
+            <div class="td-bloco">
+              <h4>Dados de Endereço:</h4>
               <ul><li>Endereço de Entrega (Rua, Avenida);</li><li>Bairro;</li><li>Cidade;</li><li>CEP;</li><li>Estado.</li></ul>
             </div>
           </div>
-          <h3>Outras Informações Coletadas:</h3>
-          <ul>
+          <h4>Outras Informações Coletadas:</h4>
+          <ul class="pv-colunas">
             <li>Endereço de IP e informações sobre o dispositivo utilizado;</li>
             <li>Páginas visitadas, produtos e categorias pesquisadas;</li>
             <li>Dados de transação (valor do pedido, quantidade de itens, natureza financeira);</li>
@@ -71,12 +78,12 @@
             <li>Score gerado por agências de crédito (para prevenção de fraudes).</li>
           </ul>
           <p>*Informações do Cartão de Crédito são coletadas apenas quando escolhido como forma de pagamento.</p>
-        </div>
-      </section>
-
-      <section id="uso">
-        <h2>Como Utilizamos Seus Dados?</h2>
-        <div>
+          </div>
+        </li>
+        <li class="td-regra">
+          <button class="td-botao" type="button" aria-expanded="false" aria-controls="uso"><span class="td-icone" data-icone="info"></span>Como Utilizamos Seus Dados?</button>
+          <div class="td-painel" id="uso">
+          <h3>Como Utilizamos Seus Dados?</h3>
           <p>Utilizamos seus dados pessoais para garantir uma excelente experiência de compra e personalização:</p>
           <ul>
             <li>Para exibir anúncios de produtos ou banners de publicidade;</li>
@@ -85,47 +92,50 @@
             <li>Para consultar informações em bases de dados de agências de crédito, utilizando medidas de prevenção e combate a fraudes;</li>
             <li>Para adequar-se a ordens judiciais ou solicitações de órgãos fiscalizadores.</li>
           </ul>
-        </div>
-      </section>
-
-      <section id="compartilhamento">
-        <h2>Compartilhamento de Informações</h2>
-        <div>
+          </div>
+        </li>
+        <li class="td-regra">
+          <button class="td-botao" type="button" aria-expanded="false" aria-controls="compartilhamento"><span class="td-icone" data-icone="entrega"></span>Compartilhamento de Informações</button>
+          <div class="td-painel" id="compartilhamento">
+          <h3>Compartilhamento de Informações</h3>
           <p>Compartilhamos algumas informações com empresas terceiras essenciais para a operação:</p>
-          <ul>
+          <ul class="pv-blocos">
             <li><strong>Transportadoras:</strong> Utilizam informações referentes ao endereço de entrega e nome do comprador.</li>
             <li><strong>Prestadores de Serviços:</strong> Auxiliam em análises antifraude, meios de pagamentos e gestão em marketing.</li>
           </ul>
-        </div>
-      </section>
-
-      <section id="cookies">
-        <h2>Cookies e Monitoramentos</h2>
-        <div>
+          </div>
+        </li>
+        <li class="td-regra">
+          <button class="td-botao" type="button" aria-expanded="false" aria-controls="cookies"><span class="td-icone" data-icone="cookie"></span>Cookies e Monitoramentos</button>
+          <div class="td-painel" id="cookies">
+          <h3>Cookies e Monitoramentos</h3>
           <p>Cookies são pequenos arquivos digitais que a Sermi Auto Peças LTDA utiliza para aprimorar sua experiência, performance e usabilidade do site, direcionando conteúdos de acordo com suas necessidades.</p>
-          <h3>Tipos de Cookies Utilizados:</h3>
-          <ul>
+          <h4>Tipos de Cookies Utilizados:</h4>
+          <ul class="pv-blocos">
             <li><strong>Estritamente Necessários:</strong> Essenciais para o funcionamento e navegação no site.</li>
             <li><strong>De Desempenho:</strong> Coletam informações anônimas (número de visitantes, páginas acessadas) para estudos estatísticos.</li>
             <li><strong>De Terceiros:</strong> Utilizados por prestadores de serviços (Google, Facebook) com nossa autorização, para finalidades de mídia e análise.</li>
           </ul>
-          <p><strong>Gerenciamento:</strong> A maioria dos navegadores aceita cookies automaticamente. Você pode alterar as configurações do seu navegador para bloquear ou alertar sobre o envio de cookies. Bloquear todos os cookies afetará o funcionamento do site.</p>
+          <p class="pv-destaque"><strong>Gerenciamento:</strong> A maioria dos navegadores aceita cookies automaticamente. Você pode alterar as configurações do seu navegador para bloquear ou alertar sobre o envio de cookies. Bloquear todos os cookies afetará o funcionamento do site.</p>
           <p>Se não concordar, você pode ajustar as configurações do navegador ou não acessar o site. Lembre-se: a desabilitação pode prejudicar sua experiência de navegação.</p>
-        </div>
-      </section>
-
-      <section id="seguranca">
-        <h2>Compromisso com a Segurança</h2>
-        <div>
+          </div>
+        </li>
+        <li class="td-regra">
+          <button class="td-botao" type="button" aria-expanded="false" aria-controls="seguranca"><span class="td-icone" data-icone="cadeado"></span>Compromisso com a Segurança</button>
+          <div class="td-painel" id="seguranca">
+          <h3>Compromisso com a Segurança</h3>
           <p>Todos os seus dados são armazenados de forma segura em nosso servidor, com medidas robustas de proteção. No entanto, é importante ressaltar que nenhuma plataforma é totalmente segura.</p>
           <p>Em caso de dúvidas ou preocupações, entre em contato conosco pelos nossos <a href="suporte.html">canais de atendimento</a>.</p>
-        </div>
-      </section>
+          </div>
+        </li>
+      </ul>
     </div>
-  </div>
+  </section>
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261215ze"></script>
+<script src="assets/sermi.js?v=20261215zg"></script>
+<script>document.querySelectorAll('[data-icone]').forEach(el => { el.innerHTML = window.Sermi.ic(el.dataset.icone); });</script>
+<script src="assets/regras.js?v=20261215zg"></script>
 </body>
 </html>

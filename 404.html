@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Página não encontrada | Sermi Auto Peças</title>
+<meta name="description" content="Este endereço não existe. Busque a peça, escolha um departamento ou fale com um vendedor.">
+<!-- o erro pode acontecer em qualquer pasta; a base faz os arquivos e links abrirem mesmo assim -->
+<base href="/sermi-v1/">
+<script>if (!location.hostname.endsWith('github.io')) document.querySelector('base').href = '/'; /* fora do GitHub Pages o site fica na raiz */</script>
+<link rel="icon" href="assets/logo-sermi.svg">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215zg">
+</head>
+<body data-pagina="404">
+<div id="topo"></div>
+
+<main class="er">
+  <section class="container er-topo" aria-labelledby="t-erro">
+    <div class="er-texto">
+      <h1 id="t-erro">Esta página não existe</h1>
+      <p>O endereço pode ter mudado ou a peça saiu do site. Busque pelo nome ou pelo código.</p>
+      <form class="busca" role="search" action="categoria.html">
+        <label class="sr-only" for="busca-erro">Nome ou código da peça</label>
+        <input id="busca-erro" name="q" type="search" placeholder="Nome ou código da peça" autocomplete="off" required>
+        <button type="submit" aria-label="Buscar peça" data-icone="busca"></button>
+      </form>
+      <div class="er-acoes">
+        <a class="btn btn-contorno" href="index.html">Ir para o início</a>
+        <a class="btn btn-zap" id="zap-erro" target="_blank" rel="noopener"><span data-icone="conversa"></span>Perguntar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="er-arte" aria-hidden="true"><span>4</span><svg class="er-roda" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="13"/><circle cx="50" cy="50" r="48.400" fill="none" stroke="currentColor" stroke-width="3.200" pathLength="120" stroke-dasharray="3 1"/><g fill="var(--vermelho)"><circle cx="50" cy="50" r="31.200" fill="none" stroke="var(--vermelho)" stroke-width="3.600"/><path d="M43.1 44.2L40.8 19.9L47.3 18.6L50.0 35.0L52.7 18.6L59.2 19.9L56.9 44.2z"/><path d="M53.4 41.7L75.8 31.9L79.0 37.7L64.3 45.4L80.7 42.9L81.5 49.5L57.6 54.8z"/><path d="M59.0 50.6L75.2 69.0L70.7 73.8L58.8 62.1L66.2 77.0L60.3 79.8L47.8 58.7z"/><path d="M52.2 58.7L39.7 79.8L33.8 77.0L41.2 62.1L29.3 73.8L24.8 69.0L41.0 50.6z"/><path d="M42.4 54.8L18.5 49.5L19.3 42.9L35.7 45.4L21.0 37.7L24.2 31.9L46.6 41.7z"/><circle cx="50" cy="50" r="11"/></g><g fill="#fff"><circle cx="53.9" cy="44.7" r="1.5"/><circle cx="56.3" cy="52.0" r="1.5"/><circle cx="50.0" cy="56.6" r="1.5"/><circle cx="43.7" cy="52.0" r="1.5"/><circle cx="46.1" cy="44.7" r="1.5"/><circle cx="50" cy="50" r="2.600"/></g></svg><span>4</span></div>
+  </section>
+
+  <section class="secao secao-prateleira" id="parecidas" aria-labelledby="t-parecidas" hidden>
+    <div class="container">
+      <div class="secao-cabeca"><h2 id="t-parecidas">Talvez você procure</h2></div>
+      <ul class="vitrine of-vitrine" id="lista-parecidas"></ul>
+    </div>
+  </section>
+
+  <section class="secao secao-nevoa" aria-labelledby="t-deps">
+    <div class="container">
+      <div class="secao-cabeca"><h2 id="t-deps">Departamentos</h2><a class="link-seta" href="categoria.html">Ver todos os produtos</a></div>
+      <ul class="er-deps">
+        <li><a class="dep" href="categoria.html?cat=Lubrificantes"><span class="dep-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=300,q=80,f=auto/sermi/media/uploads/produtos/foto/trcmxtjl/71911-1.png" alt="" loading="lazy"></span><span class="dep-nome">Lubrificantes</span></a></li>
+        <li><a class="dep" href="categoria.html?cat=Aditivos"><span class="dep-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=300,q=80,f=auto/sermi/media/migration/e69535d699671893ee01fb98df0428edd6a48b51/667962673c003.jpg" alt="" loading="lazy"></span><span class="dep-nome">Aditivos</span></a></li>
+        <li><a class="dep" href="categoria.html?cat=Motor"><span class="dep-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=300,q=80,f=auto/sermi/media/migration/4c1853d52dadd6a8ea6f1484a4d280ba69a84d20/68442d62386cc.jpg" alt="" loading="lazy"></span><span class="dep-nome">Motor</span></a></li>
+        <li><a class="dep" href="categoria.html?cat=Freios"><span class="dep-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=300,q=80,f=auto/sermi/media/migration/d37eb2e6a8d8a5c64834505e6bb73ae5113d0586/611ac672a56bb.jpg" alt="" loading="lazy"></span><span class="dep-nome">Freios</span></a></li>
+        <li><a class="dep" href="categoria.html?cat=Arrefecimento"><span class="dep-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=300,q=80,f=auto/sermi/media/migration/16bfb19d8c66643bf6b0610f33ebfdd215e53025/67addc69ef818.jpg" alt="" loading="lazy"></span><span class="dep-nome">Arrefecimento</span></a></li>
+        <li><a class="dep" href="categoria.html?cat=Embreagem"><span class="dep-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=300,q=80,f=auto/sermi/media/migration/8545e4bf143a36f347bd91790f318a57d2f9cf5e/656723697b178.jpg" alt="" loading="lazy"></span><span class="dep-nome">Embreagem</span></a></li>
+        <li><a class="dep" href="categoria.html?cat=Cabine"><span class="dep-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=300,q=80,f=auto/sermi/media/migration/6707357e4ef9046db9d65583042144960e2f9e08/6856a54d0b311.jpg" alt="" loading="lazy"></span><span class="dep-nome">Cabine</span></a></li>
+        <li><a class="dep" href="categoria.html?cat=Tanques"><span class="dep-chapa"><img src="https://cdn.shoppub.io/cdn-cgi/image/w=300,q=80,f=auto/sermi/media/migration/aaf78cc14d3470e5ab41f7ae52c60d31806ae25c/63b889e735040.jpg" alt="" loading="lazy"></span><span class="dep-nome">Tanques</span></a></li>
+        <li class="er-todos"><a class="dep dep-todos" href="categoria.html"><span class="dep-chapa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></span><span class="dep-nome">Todos os produtos</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div id="rodape"></div>
+<script src="assets/sermi.js?v=20261215zg"></script>
+<script src="assets/vitrines.js?v=20261215zg"></script>
+<script src="assets/fichas.js?v=20261215zg"></script>
+<script>
+(function () {
+  const S = window.Sermi, $ = id => document.getElementById(id);
+  document.querySelectorAll('[data-icone]').forEach(el => { el.innerHTML = S.ic(el.dataset.icone); });
+  $('zap-erro').href = S.ZAP + '?text=' + encodeURIComponent('Olá! Não achei uma página no site. Procuro esta peça: ');
+
+  /* o endereço antigo costuma ter o nome e o código da peça: usa isso para sugerir */
+  let caminho = location.pathname;
+  try { caminho = decodeURIComponent(caminho); } catch { /* endereço malformado: usa como veio */ }
+  const limpa = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/);
+  const pedacos = new Set(limpa(caminho).filter(t => t.length > 3 && !['html', 'produto', 'produtos', 'pagina', 'sermi', 'para', 'marcas', 'categoria'].includes(t)));
+  const achadas = S.catalogo().map(p => {
+    const codigo = pedacos.has(String(p.id)) || pedacos.has(p.sku);
+    return { p, pontos: (codigo ? 10 : 0) + [...new Set(limpa(p.nome + ' ' + p.marca))].filter(t => pedacos.has(t)).length };
+  }).filter(x => x.pontos >= Math.min(2, pedacos.size || 2)).sort((a, b) => b.pontos - a.pontos).slice(0, 6);
+  if (achadas.length) {
+    $('lista-parecidas').innerHTML = achadas.map(x => S.card(x.p)).join('');
+    $('parecidas').hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

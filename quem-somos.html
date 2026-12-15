@@ -7,7 +7,7 @@
 <title>Quem somos | Sermi Auto Peças</title>
 <meta name="description" content="Desde 1988 em Cravinhos (SP), a Sermi vende peças para carro, picape, van e caminhão. 5 lojas no interior de SP e entrega para todo o Brasil.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261214e">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215a">
 </head>
 <body data-pagina="institucional">
 <div id="topo"></div>
@@ -22,6 +22,7 @@
       </ol>
       <div class="qs-hero">
         <div class="qs-hero-texto">
+          <div class="qs-pecas" aria-hidden="true"><span data-peca="engrenagem"></span><span data-peca="vela"></span><span data-peca="engrenagem"></span></div>
           <h1 id="t-quem">Peças para quem roda, desde 1988</h1>
           <p>Cinco lojas no interior de SP e entrega para todo o Brasil.</p>
           <div class="qs-acoes">
@@ -47,7 +48,7 @@
   <!-- Linha do tempo -->
   <section class="secao secao-nevoa" aria-labelledby="t-historia">
     <div class="container">
-      <div class="secao-cabeca"><div><h2 id="t-historia">Nossa história</h2><p>De uma loja em Cravinhos a peças para o Brasil inteiro.</p></div></div>
+      <div class="secao-cabeca"><div><h2 id="t-historia">Nossa história</h2><p>De uma loja em Cravinhos a peças para o Brasil inteiro.</p></div><span class="qs-peca-titulo" data-peca="disco"></span></div>
       <ol class="qs-linha">
         <li><span class="qs-ano">1988</span><strong>Primeira loja</strong><p>A Sermi abre em Cravinhos, no interior de São Paulo.</p></li>
         <li><span class="qs-ano qs-pendente">Ano a confirmar</span><strong>Cravinhos Centro</strong><p>Segunda loja, na Rua XV de Novembro.</p></li>
@@ -64,8 +65,8 @@
     <div class="container qs-proposito">
       <div class="qs-proposito-frases">
         <h2 id="t-proposito">No que a gente acredita</h2>
-        <div class="qs-frase"><span>Missão</span><p>Satisfazer as necessidades de reposição de peças automotivas dos nossos clientes.</p></div>
-        <div class="qs-frase"><span>Visão</span><p>Ser referência em negócios automotivos.</p></div>
+        <div class="qs-frase"><i class="qs-frase-peca" data-peca="pistao"></i><div><span>Missão</span><p>Satisfazer as necessidades de reposição de peças automotivas dos nossos clientes.</p></div></div>
+        <div class="qs-frase"><i class="qs-frase-peca" data-peca="farol"></i><div><span>Visão</span><p>Ser referência em negócios automotivos.</p></div></div>
       </div>
       <div class="qs-valores-bloco">
         <p class="qs-valores-titulo">Nossos valores formam a palavra <strong>ética</strong>.</p>
@@ -93,10 +94,11 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261214e"></script>
+<script src="assets/sermi.js?v=20261215a"></script>
 <script>
 (function () {
   const S = window.Sermi;
+  document.querySelectorAll('[data-peca]').forEach(el => el.innerHTML = S.peca(el.dataset.peca));
   document.getElementById('lista-lojas').innerHTML = S.LOJAS.map(l => `<article class="loja">
     <img class="loja-foto" src="${l.foto}" alt="Fachada da loja Sermi em ${l.nome}" loading="lazy">
     <div class="loja-info">

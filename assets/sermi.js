@@ -211,6 +211,7 @@
           <li><a href="quem-somos.html">Quem somos</a></li>
           <li><a href="nossas-lojas.html">Nossas lojas</a></li>
           <li><a href="como-comprar.html">Como comprar</a></li>
+          <li><a href="oficinas-e-frotistas.html">Oficinas e frotistas</a></li>
           <li><a href="prazos-e-entregas.html">Prazos e entregas</a></li>
           <li><a href="trocas-e-devolucoes.html">Trocas e devoluções</a></li>
           <li><a href="suporte.html#duvidas">Dúvidas frequentes</a></li>

@@ -203,6 +203,10 @@
     /* o texto curto acompanha a largura, também ao girar o celular */
     const estreito = matchMedia('(max-width:40rem)'), dica = () => { document.getElementById('q').placeholder = estreito.matches ? 'Buscar' : 'Busque por peça, marca ou código'; };
     estreito.addEventListener('change', dica); dica();
+    /* celular: a busca abre e fecha ao ganhar foco. O toque na lupa não pode mudar o foco, senão ela sai do lugar e o clique se perde; sem texto, a lupa abre a busca */
+    const lupa = document.querySelector('.topo .busca button'), campo = document.getElementById('q');
+    lupa.addEventListener('mousedown', e => { if (estreito.matches) e.preventDefault(); });
+    lupa.addEventListener('click', e => { if (estreito.matches && !campo.value.trim()) { e.preventDefault(); campo.focus(); } });
   }
 
   function rodape() {

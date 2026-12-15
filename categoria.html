@@ -7,7 +7,7 @@
 <title>Peças automotivas | Sermi Auto Peças</title>
 <meta name="description" content="Peças para carro, van, picape e caminhão com filtro por montadora, modelo e ano. Retire em uma das 5 lojas Sermi ou receba em casa.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261215zg">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215zh">
 </head>
 <body data-pagina="categoria">
 <div id="topo"></div>
@@ -97,9 +97,9 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261215zg"></script>
-<script src="assets/vitrines.js?v=20261215zg"></script>
-<script src="assets/fichas.js?v=20261215zg"></script>
+<script src="assets/sermi.js?v=20261215zh"></script>
+<script src="assets/vitrines.js?v=20261215zh"></script>
+<script src="assets/fichas.js?v=20261215zh"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -108,20 +108,24 @@
 
   const norm = (t) => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const url = new URLSearchParams(location.search);
+  const TODOS = S.catalogo();
+  /* o endereço é texto de fora: só entra o que existe no catálogo, e a busca é escapada ao ir para a tela */
+  const esc = (t) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const daLista = (g) => url.getAll(g).filter((v) => TODOS.some((p) => p[g] === v));
   const estado = {
-    tipo: url.get('tipo') || '',
+    tipo: Object.hasOwn(S.VEICULOS, url.get('tipo') || '') ? url.get('tipo') : '',
     mont: url.get('montadora') || '',
     mod: url.get('modelo') || '',
     ano: url.get('ano') || '',
     q: url.get('q') || '',
-    cat: new Set(url.getAll('cat')), marca: new Set(url.getAll('marca')), disp: new Set(), pos: new Set(),
+    cat: new Set(daLista('cat')), marca: new Set(daLista('marca')), disp: new Set(), pos: new Set(),
     min: '', max: '', ordem: 'rel'
   };
   if (estado.q) $('#q').value = estado.q;
 
-  const TODOS = S.catalogo();
-
   /* ---------- Regras de compatibilidade ---------- */
+  /* mínimo maior que o máximo: inverte em vez de zerar a lista */
+  const faixa = () => estado.min !== '' && estado.max !== '' && +estado.min > +estado.max ? [estado.max, estado.min] : [estado.min, estado.max];
   const regras = {
     tipo: (p) => !estado.tipo || p.tipos.includes(estado.tipo),
     mont: (p) => !estado.mont || !p.mont.length || p.mont.includes(estado.mont),
@@ -132,13 +136,14 @@
     marca: (p) => !estado.marca.size || estado.marca.has(p.marca),
     disp: (p) => !estado.disp.size || [...estado.disp].every(d => d === 'estoque' ? p.est > 0 : d === 'pronta' ? p.est > 2 : true),
     pos: (p) => !estado.pos.size || p.pos.some(x => estado.pos.has(x)),
-    preco: (p) => (estado.min === '' || p.preco >= +estado.min) && (estado.max === '' || p.preco <= +estado.max)
+    preco: (p) => { const [a, z] = faixa(); return (a === '' || p.preco >= +a) && (z === '' || p.preco <= +z); }
   };
   const filtra = (excluir) => TODOS.filter(p => Object.entries(regras).every(([k, f]) => k === excluir || f(p)));
 
   /* ---------- Tipos de veículo (chips com contagem) ---------- */
   const tiposEl = $('#tipos');
-  const casc = S.cascata({ tipoInicial: estado.tipo, montSel: $('#v-mont'), modSel: $('#v-mod'), anoDe: $('#v-ano'), aoMudar: () => { estado.mont = $('#v-mont').value; estado.mod = $('#v-mod').value; estado.ano = $('#v-ano').value; render(); } });
+  let pronto = false; /* enquanto o veículo do endereço é preenchido, não redesenha nem apaga modelo e ano */
+  const casc = S.cascata({ tipoInicial: estado.tipo, montSel: $('#v-mont'), modSel: $('#v-mod'), anoDe: $('#v-ano'), aoMudar: () => { if (!pronto) return; estado.mont = $('#v-mont').value; estado.mod = $('#v-mod').value; estado.ano = $('#v-ano').value; render(); } });
   function preencheVeiculo() {
     if (estado.mont) { $('#v-mont').value = estado.mont; $('#v-mont').dispatchEvent(new Event('change')); }
     if (estado.mod) { $('#v-mod').value = estado.mod; }
@@ -146,6 +151,7 @@
     estado.mont = $('#v-mont').value; estado.mod = $('#v-mod').value; estado.ano = $('#v-ano').value;
   }
   preencheVeiculo();
+  pronto = true;
 
   function renderTipos() {
     const base = filtra('tipo');
@@ -212,12 +218,12 @@
   const X = '<span class="x"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>';
   function aplicados() {
     const c = [];
-    if (estado.q) c.push(['q', '', `Busca: “${estado.q}”`]);
+    if (estado.q) c.push(['q', '', `Busca: “${esc(estado.q)}”`]);
     if (estado.tipo) c.push(['tipo', '', S.VEICULOS[estado.tipo].nome]);
     if (estado.mont) c.push(['mont', '', estado.mont + (estado.mod ? ' ' + estado.mod : '')]);
     if (estado.ano) c.push(['ano', '', 'Ano ' + estado.ano]);
     ['cat', 'marca', 'disp', 'pos'].forEach(g => estado[g].forEach(v => c.push([g, v, rotulos[g]?.[v] || v])));
-    if (estado.min || estado.max) c.push(['preco', '', estado.min && estado.max ? `${S.brl(+estado.min)} a ${S.brl(+estado.max)}` : estado.min ? `A partir de ${S.brl(+estado.min)}` : `Até ${S.brl(+estado.max)}`]);
+    if (estado.min || estado.max) c.push(['preco', '', estado.min && estado.max ? faixa().map((v) => S.brl(+v)).join(' a ') : estado.min ? `A partir de ${S.brl(+estado.min)}` : `Até ${S.brl(+estado.max)}`]);
     $('#aplicados').innerHTML = c.map(([g, v, t]) => `<button class="aplicado" type="button" data-g="${g}" data-v="${v}" aria-label="Remover filtro ${t}">${t}${X}</button>`).join('');
     $('#limpar-tudo').disabled = !c.length;
     return c.length;

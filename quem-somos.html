@@ -7,7 +7,7 @@
 <title>Quem somos | Sermi Auto Peças</title>
 <meta name="description" content="Desde 1988 em Cravinhos (SP), a Sermi vende peças para carro, picape, van e caminhão. 5 lojas no interior de SP e entrega para todo o Brasil.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261215a">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215b">
 </head>
 <body data-pagina="institucional">
 <div id="topo"></div>
@@ -31,8 +31,8 @@
           </div>
         </div>
         <figure class="qs-hero-foto">
-          <img src="https://cdn.shoppub.io/cdn-cgi/image/w=1200,q=80,f=auto/sermi/media/filer_public/a6/9a/a69af938-b871-4bf2-9940-7ecc7a0e9236/sermi-pecas-loja-1-cravinhos.jpg" alt="Fachada da loja Sermi Auto Peças em Cravinhos" width="1200" height="800">
-          <figcaption>Loja de Cravinhos, onde tudo começou</figcaption>
+          <div><img src="https://cdn.shoppub.io/cdn-cgi/image/w=1200,q=85,f=auto/sermi/media/filer_public/38/c0/38c0c268-cd23-4cb7-b27d-205fa5d0b3c4/sermi_pecas_-_loja_2_-__rua_xv_de_novembro_1068.jpg" alt="Fachada da loja Sermi na esquina da Rua XV de Novembro, em Cravinhos" width="1200" height="675" fetchpriority="high"></div>
+          <figcaption>Loja da Rua XV de Novembro, em Cravinhos</figcaption>
         </figure>
       </div>
 
@@ -51,11 +51,12 @@
       <div class="secao-cabeca"><div><h2 id="t-historia">Nossa história</h2><p>De uma loja em Cravinhos a peças para o Brasil inteiro.</p></div><span class="qs-peca-titulo" data-peca="disco"></span></div>
       <ol class="qs-linha">
         <li><span class="qs-ano">1988</span><strong>Primeira loja</strong><p>A Sermi abre em Cravinhos, no interior de São Paulo.</p></li>
-        <li><span class="qs-ano qs-pendente">Ano a confirmar</span><strong>Cravinhos Centro</strong><p>Segunda loja, na Rua XV de Novembro.</p></li>
-        <li><span class="qs-ano qs-pendente">Ano a confirmar</span><strong>Tambaú</strong><p>Primeira loja fora de Cravinhos.</p></li>
-        <li><span class="qs-ano qs-pendente">Ano a confirmar</span><strong>Santa Rosa de Viterbo</strong><p>Mais uma loja na região.</p></li>
-        <li><span class="qs-ano qs-pendente">Ano a confirmar</span><strong>Araraquara</strong><p>A quinta loja.</p></li>
-        <li><span class="qs-ano">Hoje</span><strong>Loja online</strong><p>Site próprio e MercadoLíder Platinum, com entrega para todo o Brasil.</p></li>
+        <li><span class="qs-ano">1997</span><strong>Cravinhos Centro</strong><p>A segunda loja, na esquina da Rua XV de Novembro.</p></li>
+        <li><span class="qs-ano">2004</span><strong>Tambaú</strong><p>Primeira loja fora de Cravinhos.</p></li>
+        <li><span class="qs-ano">2008/09</span><strong>Santa Rosa de Viterbo</strong><p>Mais uma loja na região.</p></li>
+        <li><span class="qs-ano">2016</span><strong>Araraquara</strong><p>A quinta loja.</p></li>
+        <li><span class="qs-ano qs-pendente">Ano a confirmar</span><strong>Centro de Distribuição</strong><p>O estoque central, em Cravinhos.</p></li>
+        <li><span class="qs-ano">Hoje</span><strong>Loja online</strong><p>MercadoLíder Platinum e Loja Oficial na Shopee, com entrega para todo o Brasil.</p></li>
       </ol>
     </div>
   </section>
@@ -69,7 +70,6 @@
         <div class="qs-frase"><i class="qs-frase-peca" data-peca="farol"></i><div><span>Visão</span><p>Ser referência em negócios automotivos.</p></div></div>
       </div>
       <div class="qs-valores-bloco">
-        <p class="qs-valores-titulo">Nossos valores formam a palavra <strong>ética</strong>.</p>
         <ol class="qs-valores" aria-label="Nossos valores">
           <li><strong><span class="qs-inicial">E</span>nvolvimento</strong><span>gera resposta rápida e responsabilidade</span></li>
           <li><strong><span class="qs-inicial">T</span>rabalho</strong><span>gera motivação para vencer e progredir</span></li>
@@ -94,18 +94,18 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261215a"></script>
+<script src="assets/sermi.js?v=20261215b"></script>
 <script>
 (function () {
   const S = window.Sermi;
   document.querySelectorAll('[data-peca]').forEach(el => el.innerHTML = S.peca(el.dataset.peca));
   document.getElementById('lista-lojas').innerHTML = S.LOJAS.map(l => `<article class="loja">
-    <img class="loja-foto" src="${l.foto}" alt="Fachada da loja Sermi em ${l.nome}" loading="lazy">
+    <img class="loja-foto" src="${l.foto}" alt="${S.lojaAlt(l)}" loading="lazy">
     <div class="loja-info">
       <h3>${l.nome}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</h3>
       <p>${S.ic('pin')}<span>${l.end}</span></p>
       <p>${S.ic('fone')}<a href="tel:${l.fone.replace(/\D/g, '')}">${l.fone}</a></p>
-      <div class="loja-acoes"><a class="btn btn-contorno" href="${S.mapa(l.end)}" target="_blank" rel="noopener">${S.ic('pin')}Como chegar</a><a class="btn btn-zap" href="https://wa.me/${l.zap}?text=${encodeURIComponent('Olá! Vim pelo site e quero falar com a loja de ' + l.nome + '.')}" target="_blank" rel="noopener">${S.ic('conversa')}WhatsApp</a></div>
+      <div class="loja-acoes"><a class="btn btn-contorno" href="${S.mapa(l.end)}" target="_blank" rel="noopener">${S.ic('pin')}Como chegar</a><a class="btn btn-zap" href="${S.lojaZap(l)}" target="_blank" rel="noopener">${S.ic('conversa')}WhatsApp</a></div>
     </div>
   </article>`).join('') + `<article class="loja loja-cta">
     <div class="loja-info">

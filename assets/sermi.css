@@ -443,40 +443,11 @@ p{text-wrap:pretty}
 .lojas-mini div{display:flex;justify-content:space-between;gap:.6rem}
 .lojas-mini .ok{color:var(--verde);font-weight:600}
 
-.abas{position:sticky;top:120px;z-index:5;display:flex;gap:.2rem;margin-top:1rem;background:var(--branco);border-bottom:1px solid var(--linha);overflow-x:auto;scrollbar-width:none}
-.abas a{padding:1rem 1rem .9rem;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--tinta-2);border-bottom:2px solid transparent;white-space:nowrap}
-.abas a:hover,.abas a[aria-current="true"]{color:var(--tinta);border-color:var(--vermelho)}
 .ficha{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(1.5rem,4vw,3.5rem);padding-block:2rem 4rem}
 .ficha section{scroll-margin-top:190px;padding-bottom:2.4rem;margin-bottom:2.4rem;border-bottom:1px solid var(--linha)}
 .ficha section:last-child{border-bottom:0}
 .ficha h2{font-size:1.35rem;font-weight:750;margin-bottom:1rem}
 .ficha p{margin:0 0 .9rem;color:var(--tinta-2);max-width:70ch}
-.destaques-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1.2rem 0 0;padding:0;list-style:none}
-.destaques-lista li{display:flex;gap:.6rem;padding:.85rem;border-radius:var(--raio-p);background:var(--nevoa);font-size:.92rem}
-.destaques-lista .icone{color:var(--vermelho);width:20px;height:20px}
-.tabela{width:100%;border-collapse:collapse;font-size:.92rem}
-.tabela th,.tabela td{padding:.7rem .85rem;text-align:left;border-bottom:1px solid var(--linha);vertical-align:top}
-.tabela thead th{background:var(--nevoa);font-size:.85rem;font-weight:700;color:var(--tinta-2)}
-.tabela tbody tr:hover{background:var(--fundo-hover)}
-.tabela-specs th{width:42%;font-weight:600;color:var(--tinta-2)}
-.tabela-wrap{border:1px solid var(--linha);border-radius:var(--raio);overflow:auto}
-.tabela-wrap .tabela tr:last-child>*{border-bottom:0}
-.compat-filtro{display:flex;gap:.5rem;margin-bottom:.8rem}
-.compat-filtro .input{max-width:320px;height:42px}
-.codigos{display:flex;flex-wrap:wrap;gap:.5rem}
-.codigo{display:grid;padding:.6rem .9rem;border:1px solid var(--linha);border-radius:var(--raio-p);font-size:.8rem;color:var(--apoio)}
-.codigo strong{font-size:.98rem;color:var(--tinta);font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em}
-.na-caixa{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
-.na-caixa li{display:flex;gap:.6rem;align-items:center}
-.na-caixa .icone{color:var(--verde)}
-.aviso{display:flex;gap:.7rem;padding:.9rem 1rem;border-radius:var(--raio);background:var(--ambar-claro);color:var(--ambar-tinta);font-size:.9rem;border:1px solid var(--ambar-borda)}
-.aviso .icone{color:var(--ambar)}
-.faq details{border-bottom:1px solid var(--linha)}
-.faq summary{padding:1rem 0;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--vermelho)}
-.faq details[open] summary::after{content:"–"}
-.faq details p{margin:0 0 1rem}
 .lateral{position:sticky;top:190px;display:grid;gap:1rem;align-content:start}
 .lateral-card{display:grid;gap:.7rem;padding:1.1rem;border:1px solid var(--linha);border-radius:var(--raio)}
 .lateral-card h3{font-size:1rem;font-weight:700}
@@ -512,7 +483,6 @@ p{text-wrap:pretty}
   .rodape-topo{grid-template-columns:1fr;justify-items:start;gap:1rem}
   .rodape-links{justify-content:start}
   .rodape-contato{flex-wrap:wrap;white-space:normal}
-  .abas{top:150px}
 }
 @media (max-width:640px){
   .slide{grid-template-columns:minmax(0,1fr);min-height:0}
@@ -529,7 +499,6 @@ p{text-wrap:pretty}
   .vitrine-trilho{grid-template-columns:none;grid-auto-columns:72%}
   .entrar strong{display:none}
   .entrar{padding:.3rem;border-width:0}
-  .destaques-lista{grid-template-columns:1fr}
   .produto-preco{font-size:1.15rem}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -950,3 +919,7 @@ p{text-wrap:pretty}
   .com-js .td-painel h3{display:none}
   .td-contato a{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* Produto: descrição como vem da ShopPub */
+.descricao-loja{max-width:70ch;color:var(--tinta-2);line-height:1.6;overflow-wrap:anywhere}
+.descricao-loja b,.descricao-loja strong{color:var(--tinta)}

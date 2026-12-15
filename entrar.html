@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entrar | Sermi Auto Peças</title>
+<meta name="description" content="Entre na sua conta Sermi com e-mail, CPF ou CNPJ, ou receba um código de acesso por e-mail.">
+<link rel="icon" href="assets/logo-sermi.svg">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215o">
+</head>
+<body data-pagina="conta">
+<div id="topo"></div>
+
+<main class="ct">
+  <div class="container">
+    <ol class="trilha" aria-label="Você está em">
+      <li><a href="index.html">Início</a></li>
+      <li aria-current="page">Entrar</li>
+    </ol>
+    <div class="ct-entrar">
+      <section class="ct-cartao" aria-labelledby="t-entrar">
+        <h1 id="t-entrar">Entrar</h1>
+
+        <form data-tela="senha" data-conta="Tudo certo. Na loja, o cliente entraria na conta agora.">
+          <div class="campo"><label for="username">E-mail, CPF ou CNPJ</label><input class="input" id="username" name="username" type="text" autocomplete="username" data-vazio="Digite seu e-mail, CPF ou CNPJ." required></div>
+          <div class="campo"><label for="password">Senha</label><div class="ct-senha"><input class="input" id="password" name="password" type="password" autocomplete="current-password" data-vazio="Digite sua senha." required><button type="button" data-mostrar="password" aria-label="Mostrar senha">Mostrar</button></div></div>
+          <button class="ct-link" type="button" data-ir="esqueci">Esqueci a senha</button>
+          <button class="btn btn-primario btn-bloco" type="submit">Entrar</button>
+          <button class="btn btn-contorno btn-bloco" type="button" data-ir="codigo">Receber código por e-mail</button>
+          <p class="ct-retorno" role="status" hidden></p>
+        </form>
+
+        <form data-tela="codigo" data-conta="Código enviado. Na loja, o próximo passo é digitar o código." hidden>
+          <p>Entre sem senha. Enviamos um código de acesso para o e-mail do seu cadastro.</p>
+          <div class="campo"><label for="username-codigo">E-mail, CPF ou CNPJ</label><input class="input" id="username-codigo" name="username-codigo" type="text" autocomplete="username" data-vazio="Digite seu e-mail, CPF ou CNPJ." required></div>
+          <button class="btn btn-primario btn-bloco" type="submit">Enviar código</button>
+          <button class="ct-link" type="button" data-ir="senha">Voltar para a senha</button>
+          <p class="ct-retorno" role="status" hidden></p>
+        </form>
+
+        <form data-tela="esqueci" data-conta="Pedido recebido. Na loja, o e-mail para criar a senha nova sairia agora." hidden>
+          <p>Digite o e-mail do seu cadastro para criar uma senha nova.</p>
+          <div class="campo"><label for="email-senha">E-mail</label><input class="input" id="email-senha" name="email-senha" type="email" autocomplete="email" data-vazio="Digite seu e-mail." required></div>
+          <button class="btn btn-primario btn-bloco" type="submit">Recuperar senha</button>
+          <button class="ct-link" type="button" data-ir="senha">Voltar para a senha</button>
+          <p class="ct-retorno" role="status" hidden></p>
+        </form>
+        <p class="ct-teste">Layout de teste: nada é enviado. Não use sua senha de verdade.</p>
+      </section>
+
+      <section class="ct-novo" aria-labelledby="t-novo">
+        <h2 id="t-novo">Ainda não tem conta?</h2>
+        <p>Com ela você acompanha os pedidos, pede troca e guarda sua lista de peças.</p>
+        <a class="ct-opcao" href="cadastro.html"><span class="pe-icone" data-icone="usuario"></span><span><strong>Comprar para mim</strong><small>Cadastro com CPF</small></span><span class="ct-seta" data-icone="dir"></span></a>
+        <a class="ct-opcao" href="cadastro.html?tipo=empresa"><span class="pe-icone" data-icone="ferramenta"></span><span><strong>Comprar para oficina ou empresa</strong><small>Cadastro com CNPJ</small></span><span class="ct-seta" data-icone="dir"></span></a>
+        <p class="ct-ajuda">Não consegue entrar? <a id="zap-conta" target="_blank" rel="noopener">Fale no WhatsApp</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="rodape"></div>
+<script src="assets/sermi.js?v=20261215o"></script>
+<script src="assets/conta.js?v=20261215o"></script>
+<script>
+(function () {
+  const telas = [...document.querySelectorAll('[data-tela]')];
+  const TITULO = { senha: 'Entrar', codigo: 'Entrar com código', esqueci: 'Recuperar senha' };
+  document.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => {
+    telas.forEach(t => { t.hidden = t.dataset.tela !== b.dataset.ir; });
+    document.getElementById('t-entrar').textContent = TITULO[b.dataset.ir];
+    telas.find(t => !t.hidden).querySelector('.input').focus();
+  }));
+  document.getElementById('zap-conta').href = window.Sermi.ZAP + '?text=' + encodeURIComponent('Olá! Não consigo entrar na minha conta do site.');
+})();
+</script>
+</body>
+</html>

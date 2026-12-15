@@ -7,7 +7,7 @@
 <title>Peças automotivas | Sermi Auto Peças</title>
 <meta name="description" content="Peças para carro, van, picape e caminhão com filtro por montadora, modelo e ano. Retire em uma das 5 lojas Sermi ou receba em casa.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261215j">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215o">
 </head>
 <body data-pagina="categoria">
 <div id="topo"></div>
@@ -97,7 +97,9 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261215j"></script>
+<script src="assets/sermi.js?v=20261215o"></script>
+<script src="assets/vitrines.js?v=20261215o"></script>
+<script src="assets/fichas.js?v=20261215o"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -112,10 +114,12 @@
     mod: url.get('modelo') || '',
     ano: url.get('ano') || '',
     q: url.get('q') || '',
-    cat: new Set(), marca: new Set(), disp: new Set(), pos: new Set(),
+    cat: new Set(url.getAll('cat')), marca: new Set(url.getAll('marca')), disp: new Set(), pos: new Set(),
     min: '', max: '', ordem: 'rel'
   };
   if (estado.q) $('#q').value = estado.q;
+
+  const TODOS = S.catalogo();
 
   /* ---------- Regras de compatibilidade ---------- */
   const regras = {
@@ -123,14 +127,14 @@
     mont: (p) => !estado.mont || !p.mont.length || p.mont.includes(estado.mont),
     mod: (p) => { if (!estado.mod) return true; if (!p.mont.length) return true; const k = norm(estado.mod).split(' ').pop(); return norm(p.nome + ' ' + p.aplica).includes(k); },
     ano: (p) => !estado.ano || !p.anos.length || (+estado.ano >= p.anos[0] && +estado.ano <= p.anos[1]),
-    q: (p) => !estado.q || norm(`${p.nome} ${p.marca} ${p.sku} ${p.cat}`).includes(norm(estado.q)),
+    q: (p) => !estado.q || norm(estado.q).split(/\s+/).every(t => norm(`${p.nome} ${p.marca} ${p.sku} ${p.cat}`).includes(t)),
     cat: (p) => !estado.cat.size || estado.cat.has(p.cat),
     marca: (p) => !estado.marca.size || estado.marca.has(p.marca),
     disp: (p) => !estado.disp.size || [...estado.disp].every(d => d === 'estoque' ? p.est > 0 : d === 'pronta' ? p.est > 2 : true),
     pos: (p) => !estado.pos.size || p.pos.some(x => estado.pos.has(x)),
     preco: (p) => (estado.min === '' || p.preco >= +estado.min) && (estado.max === '' || p.preco <= +estado.max)
   };
-  const filtra = (excluir) => S.PRODUTOS.filter(p => Object.entries(regras).every(([k, f]) => k === excluir || f(p)));
+  const filtra = (excluir) => TODOS.filter(p => Object.entries(regras).every(([k, f]) => k === excluir || f(p)));
 
   /* ---------- Tipos de veículo (chips com contagem) ---------- */
   const tiposEl = $('#tipos');
@@ -177,7 +181,7 @@
     sum.querySelector('.conta')?.remove();
     if (estado[grupo].size) sum.insertAdjacentHTML('beforeend', `<span class="conta">${estado[grupo].size}</span>`);
   }
-  const unicos = (f) => [...new Set(S.PRODUTOS.flatMap(f))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const unicos = (f) => [...new Set(TODOS.flatMap(f))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   const CATS = unicos(p => [p.cat]), MARCAS = unicos(p => [p.marca]), POS = unicos(p => p.pos);
 
   document.querySelectorAll('.grupo').forEach(g => {
@@ -256,7 +260,7 @@
     document.querySelectorAll('[data-faixa]').forEach(b => { const [a, z] = b.dataset.faixa.split('-'); b.setAttribute('aria-pressed', estado.min === a && estado.max === z); });
     const n = aplicados();
 
-    const titulo = estado.tipo ? `Peças para ${S.VEICULOS[estado.tipo].nome.toLowerCase()}` : estado.q ? `Resultados para “${estado.q}”` : 'Todas as peças';
+    const titulo = estado.tipo ? `Peças para ${S.VEICULOS[estado.tipo].nome.toLowerCase()}` : estado.q ? `Resultados para “${estado.q}”` : estado.cat.size === 1 ? [...estado.cat][0] : estado.marca.size === 1 ? `Peças ${[...estado.marca][0]}` : 'Todas as peças';
     $('#titulo').textContent = titulo + (estado.mont ? ` ${estado.mont}${estado.mod ? ' ' + estado.mod : ''}${estado.ano ? ' ' + estado.ano : ''}` : '');
     $('#trilha-atual').textContent = titulo;
     $('#ver-resultados').textContent = `Ver ${res.length} ${res.length === 1 ? 'resultado' : 'resultados'}`;
@@ -264,15 +268,11 @@
     $('#abrir-filtros').lastChild.textContent = n ? `Filtros (${n})` : 'Filtros';
 
     const lista = $('#resultados');
-    lista.classList.add('atualizando');
-    requestAnimationFrame(() => {
-      lista.innerHTML = res.length ? res.map(p => S.card(p, !!(estado.mont && p.mont.length))).join('') : `<li style="grid-column:1/-1"><div class="vazio">${S.ic('busca')}<h3>Nenhuma peça com esses filtros</h3><p>Tire um filtro ou fale com a gente: um vendedor procura a peça certa pro seu veículo.</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center"><button class="btn btn-contorno" type="button" id="desfaz">Remover o último filtro</button><a class="btn btn-zap" href="${S.ZAP}">Pedir ajuda no WhatsApp</a></div></div></li>`;
-      lista.classList.remove('atualizando');
-      $('#desfaz')?.addEventListener('click', () => { const ult = [...document.querySelectorAll('.aplicado')].pop(); ult && ult.click(); });
-    });
+    lista.innerHTML = res.length ? res.map(p => S.card(p, !!(estado.mont && p.mont.length))).join('') : `<li style="grid-column:1/-1"><div class="vazio">${S.ic('busca')}<h3>Nenhuma peça com esses filtros</h3><p>Tire um filtro ou fale com a gente: um vendedor procura a peça certa pro seu veículo.</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center"><button class="btn btn-contorno" type="button" id="desfaz">Remover o último filtro</button><a class="btn btn-zap" href="${S.ZAP}">Pedir ajuda no WhatsApp</a></div></div></li>`;
+    $('#desfaz')?.addEventListener('click', () => { const ult = [...document.querySelectorAll('.aplicado')].pop(); ult && ult.click(); });
 
     const u = new URLSearchParams();
-    if (estado.tipo) u.set('tipo', estado.tipo); if (estado.mont) u.set('montadora', estado.mont); if (estado.mod) u.set('modelo', estado.mod); if (estado.ano) u.set('ano', estado.ano); if (estado.q) u.set('q', estado.q);
+    if (estado.tipo) u.set('tipo', estado.tipo); if (estado.mont) u.set('montadora', estado.mont); if (estado.mod) u.set('modelo', estado.mod); if (estado.ano) u.set('ano', estado.ano); if (estado.q) u.set('q', estado.q); ['cat', 'marca'].forEach(g => estado[g].forEach(v => u.append(g, v)));
     history.replaceState(null, '', u.toString() ? '?' + u : location.pathname);
   }
   render();

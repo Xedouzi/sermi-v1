@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Criar conta | Sermi Auto Peças</title>
+<meta name="description" content="Crie sua conta na Sermi para comprar com CPF ou com o CNPJ da sua oficina ou empresa.">
+<link rel="icon" href="assets/logo-sermi.svg">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215o">
+</head>
+<body data-pagina="conta">
+<div id="topo"></div>
+
+<main class="ct">
+  <div class="container">
+    <ol class="trilha" aria-label="Você está em">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="entrar.html">Entrar</a></li>
+      <li aria-current="page">Criar conta</li>
+    </ol>
+    <div class="ct-cadastro">
+      <div class="ct-cabeca">
+        <h1>Criar conta</h1>
+        <p>Já tem cadastro? <a href="entrar.html">Entrar</a></p>
+      </div>
+      <form class="ct-cartao" id="cadastro" data-conta="Tudo certo. Na loja, a conta seria criada agora.">
+        <fieldset class="ct-tipos">
+          <legend>Para quem é a conta?</legend>
+          <label class="ct-tipo"><input type="radio" name="tipo_pessoa" value="PF" checked><span class="pe-icone" data-icone="usuario"></span><span><strong>Para mim</strong><small>Com CPF</small></span></label>
+          <label class="ct-tipo"><input type="radio" name="tipo_pessoa" value="PJ"><span class="pe-icone" data-icone="ferramenta"></span><span><strong>Oficina ou empresa</strong><small>Com CNPJ</small></span></label>
+        </fieldset>
+
+        <fieldset data-tipo="PF">
+          <legend>Seus dados</legend>
+          <div class="ct-grade">
+            <div class="campo ct-inteiro"><label for="nome">Nome completo</label><input class="input" id="nome" name="nome" type="text" autocomplete="name" required></div>
+            <div class="campo"><label for="cpf">CPF</label><input class="input" id="cpf" name="cpf" type="text" inputmode="numeric" data-mascara="cpf" placeholder="000.000.000-00" required></div>
+            <div class="campo"><label for="telefone1">Celular ou telefone</label><input class="input" id="telefone1" name="telefone1" type="tel" inputmode="tel" autocomplete="tel-national" data-mascara="fone" placeholder="(00) 00000-0000" required></div>
+          </div>
+          <details class="ct-mais">
+            <summary>Adicionar mais dados (opcional)</summary>
+            <div class="ct-grade">
+              <div class="campo"><label for="nascimento">Data de nascimento <span>(opcional)</span></label><input class="input" id="nascimento" name="nascimento" type="text" inputmode="numeric" autocomplete="bday" data-mascara="data" placeholder="00/00/0000"></div>
+              <div class="campo"><label for="sexo">Gênero <span>(opcional)</span></label><select class="select" id="sexo" name="sexo"><option value="">Prefiro não informar</option><option value="1">Masculino</option><option value="2">Feminino</option></select></div>
+              <div class="campo"><label for="telefone2">Outro telefone <span>(opcional)</span></label><input class="input" id="telefone2" name="telefone2" type="tel" inputmode="tel" data-mascara="fone" placeholder="(00) 00000-0000"></div>
+            </div>
+          </details>
+        </fieldset>
+
+        <fieldset data-tipo="PJ" hidden disabled>
+          <legend>Dados da empresa</legend>
+          <div class="ct-grade">
+            <div class="campo"><label for="cnpj">CNPJ</label><input class="input" id="cnpj" name="cnpj" type="text" autocapitalize="characters" data-mascara="cnpj" placeholder="00.000.000/0000-00" required></div>
+            <div class="campo"><label for="razao">Razão social</label><input class="input" id="razao" name="razao" type="text" autocomplete="organization" required></div>
+            <div class="campo"><label for="inscricao_estadual">Inscrição estadual</label><input class="input" id="inscricao_estadual" name="inscricao_estadual" type="text" required><label class="ct-check"><input type="checkbox" id="isento" name="inscricao_estadual_isento"><span>Isento</span></label></div>
+            <div class="campo"><label for="telefone1-pj">Celular</label><input class="input" id="telefone1-pj" name="telefone1-pj" type="tel" inputmode="tel" autocomplete="tel-national" data-mascara="fone" placeholder="(00) 00000-0000" required></div>
+            <div class="campo"><label for="contato">Nome de quem compra</label><input class="input" id="contato" name="contato" type="text" autocomplete="name" required></div>
+            <div class="campo"><label for="cpf_contato">CPF de quem compra</label><input class="input" id="cpf_contato" name="cpf_contato" type="text" inputmode="numeric" data-mascara="cpf" placeholder="000.000.000-00" required></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Endereço de entrega</legend>
+          <div class="ct-grade ct-endereco">
+            <div class="campo ct-2"><label for="cep">CEP</label><input class="input" id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" data-mascara="cep" placeholder="00000-000" required><a class="ct-fora" href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener">Não sei meu CEP</a></div>
+            <div class="campo ct-4"><label for="logradouro">Endereço</label><input class="input" id="logradouro" name="logradouro" type="text" autocomplete="address-line1" required></div>
+            <div class="campo ct-2"><label for="numero">Número</label><input class="input" id="numero" name="numero" type="text" required></div>
+            <div class="campo ct-4"><label for="complemento">Complemento <span>(opcional)</span></label><input class="input" id="complemento" name="complemento" type="text" autocomplete="address-line2"></div>
+            <div class="campo ct-2"><label for="bairro">Bairro</label><input class="input" id="bairro" name="bairro" type="text" required></div>
+            <div class="campo ct-3"><label for="cidade">Cidade</label><input class="input" id="cidade" name="cidade" type="text" autocomplete="address-level2" required></div>
+            <div class="campo ct-1"><label for="estado">UF</label><select class="select" id="estado" name="estado" autocomplete="address-level1" data-vazio="Escolha." required><option value=""></option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Acesso à conta</legend>
+          <div class="ct-grade">
+            <div class="campo"><label for="email">E-mail</label><input class="input" id="email" name="email" type="email" autocomplete="email" data-vazio="Digite seu e-mail." required></div>
+            <div class="campo"><label for="senha">Crie uma senha</label><div class="ct-senha"><input class="input" id="senha" name="senha" type="password" autocomplete="new-password" data-vazio="Crie uma senha." required><button type="button" data-mostrar="senha" aria-label="Mostrar senha">Mostrar</button></div></div>
+          </div>
+          <label class="ct-check"><input type="checkbox" name="newsletter"><span>Quero receber ofertas por e-mail</span></label>
+        </fieldset>
+
+        <div class="ct-fim">
+          <button class="btn btn-primario" type="submit">Criar conta</button>
+          <p>Saiba como cuidamos dos seus dados na <a href="https://www.sermi.com.br/pagina/politica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</p>
+        </div>
+        <p class="ct-retorno" role="status" hidden></p>
+        <p class="ct-teste">Layout de teste: nada é enviado. Não use sua senha de verdade.</p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div id="rodape"></div>
+<script src="assets/sermi.js?v=20261215o"></script>
+<script src="assets/conta.js?v=20261215o"></script>
+<script>
+(function () {
+  const f = document.getElementById('cadastro');
+  function tipo(t) {
+    f.querySelectorAll('[data-tipo]').forEach(b => { b.hidden = b.disabled = b.dataset.tipo !== t; });
+  }
+  f.addEventListener('change', e => { if (e.target.name === 'tipo_pessoa') tipo(e.target.value); });
+  if (new URLSearchParams(location.search).get('tipo') === 'empresa') f.tipo_pessoa.value = 'PJ';
+  tipo(f.tipo_pessoa.value);
+  /* isento de inscrição estadual: trava o campo */
+  const isento = document.getElementById('isento'), ie = document.getElementById('inscricao_estadual');
+  isento.addEventListener('change', () => {
+    ie.disabled = isento.checked;
+    if (!isento.checked) return;
+    ie.value = '';
+    ie.removeAttribute('aria-invalid');
+    const p = document.getElementById('inscricao_estadual-erro');
+    if (p) p.textContent = '';
+  });
+})();
+</script>
+</body>
+</html>

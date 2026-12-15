@@ -14,6 +14,7 @@
     cartao: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
     conversa: '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>',
     pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7.500l8.500 6 8.500-6"/>',
     fone: '<path d="M5 4h3.5l1.5 4.5-2.3 1.4a11 11 0 0 0 6.4 6.4l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
     relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     escudo: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
@@ -169,7 +170,7 @@
         <div class="acoes">
           <a class="entrar" href="entrar.html"><span class="bola">${ic('usuario')}</span><span><small>Olá! Faça seu</small><strong>Entrar / Cadastrar</strong></span></a>
           <a class="carrinho" href="carrinho.html" aria-label="Carrinho">${ic('carrinho')}<span class="qtd" hidden></span></a>
-          <a class="suporte" href="${ZAP}?text=${encodeURIComponent('Olá! Vim pelo site e preciso de ajuda.')}" target="_blank" rel="noopener" aria-label="Suporte pelo WhatsApp" title="Suporte pelo WhatsApp">${ic('suporte')}</a>
+          <a class="suporte" href="suporte.html" aria-label="Suporte" title="Suporte">${ic('suporte')}</a>
         </div>
       </div>
       <nav class="menu" aria-label="Departamentos">
@@ -201,7 +202,8 @@
           <li><a href="como-comprar.html">Como comprar</a></li>
           <li><a href="prazos-e-entregas.html">Prazos e entregas</a></li>
           <li><a href="trocas-e-devolucoes.html">Trocas e devoluções</a></li>
-          <li><a href="https://www.sermi.com.br/duvidas-frequentes/">Dúvidas frequentes</a></li>
+          <li><a href="suporte.html#duvidas">Dúvidas frequentes</a></li>
+          <li><a href="suporte.html">Suporte</a></li>
           <li><a href="https://www.sermi.com.br/pagina/politica-de-privacidade/">Privacidade</a></li>
         </ul>
         <div class="rodape-contato">

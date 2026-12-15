@@ -7,7 +7,7 @@
 <title>Entrar | Sermi Auto Peças</title>
 <meta name="description" content="Entre na sua conta Sermi com e-mail, CPF ou CNPJ, ou receba um código de acesso por e-mail.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261215z">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215za">
 </head>
 <body data-pagina="conta">
 <div id="topo"></div>
@@ -22,7 +22,7 @@
       <section class="ct-cartao" aria-labelledby="t-entrar">
         <h1 id="t-entrar">Entrar</h1>
 
-        <form data-tela="senha" data-conta="Tudo certo. Na loja, o cliente entraria na conta agora.">
+        <form data-tela="senha" data-conta="Tudo certo. Abrindo sua conta.">
           <div class="campo"><label for="username">E-mail, CPF ou CNPJ</label><input class="input" id="username" name="username" type="text" autocomplete="username" data-vazio="Digite seu e-mail, CPF ou CNPJ." required></div>
           <div class="campo"><label for="password">Senha</label><div class="ct-senha"><input class="input" id="password" name="password" type="password" autocomplete="current-password" data-vazio="Digite sua senha." required><button type="button" data-mostrar="password" aria-label="Mostrar senha">Mostrar</button></div></div>
           <button class="ct-link" type="button" data-ir="esqueci">Esqueci a senha</button>
@@ -46,7 +46,7 @@
           <button class="ct-link" type="button" data-ir="senha">Voltar para a senha</button>
           <p class="ct-retorno" role="status" hidden></p>
         </form>
-        <p class="ct-teste">Layout de teste: nada é enviado. Não use sua senha de verdade.</p>
+        <p class="ct-teste">Layout de teste: qualquer e-mail e senha entram, e nada é enviado. Não use sua senha de verdade.</p>
       </section>
 
       <section class="ct-novo" aria-labelledby="t-novo">
@@ -61,8 +61,8 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261215z"></script>
-<script src="assets/conta.js?v=20261215z"></script>
+<script src="assets/sermi.js?v=20261215za"></script>
+<script src="assets/conta.js?v=20261215za"></script>
 <script>
 (function () {
   const telas = [...document.querySelectorAll('[data-tela]')];
@@ -72,6 +72,13 @@
     document.getElementById('t-entrar').textContent = TITULO[b.dataset.ir];
     telas.find(t => !t.hidden).querySelector('.input').focus();
   }));
+  /* roda depois da conferência dos campos, em conta.js; só volta para páginas da própria conta */
+  telas.find(t => t.dataset.tela === 'senha').addEventListener('submit', e => {
+    if (e.target.querySelector('.ct-retorno').hidden) return;
+    const volta = new URLSearchParams(location.search).get('volta') || '';
+    window.Sermi.conta.entra();
+    location.href = /^(conta|pedido)\.html([?#]|$)/.test(volta) ? volta : 'conta.html';
+  });
   document.getElementById('zap-conta').href = window.Sermi.ZAP + '?text=' + encodeURIComponent('Olá! Não consigo entrar na minha conta do site.');
 })();
 </script>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Minha conta | Sermi Auto Peças</title>
+<meta name="description" content="Acompanhe seus pedidos, atualize seus dados e seus endereços de entrega.">
+<link rel="icon" href="assets/logo-sermi.svg">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215za">
+<script>document.documentElement.className = 'abrindo'</script>
+</head>
+<body data-pagina="conta" data-privada>
+<div id="topo"></div>
+
+<main class="ct cl">
+  <div class="container">
+    <ol class="trilha" aria-label="Você está em">
+      <li><a href="index.html">Início</a></li>
+      <li aria-current="page">Minha conta</li>
+    </ol>
+    <div class="cl-cabeca">
+      <h1>Minha conta</h1>
+      <p>Layout de teste: cliente, endereço e pedidos são de exemplo.</p>
+    </div>
+
+    <div class="cl-grade">
+      <nav class="cl-menu" aria-label="Minha conta">
+        <a href="#pedidos"><span data-icone="caixa"></span>Pedidos</a>
+        <a href="#dados"><span data-icone="usuario"></span>Meus dados</a>
+        <a href="#enderecos"><span data-icone="pin"></span>Endereços</a>
+        <a href="entrar.html" id="sair"><span data-icone="sair"></span>Sair</a>
+      </nav>
+
+      <div class="cl-corpo">
+        <section data-secao="pedidos" aria-labelledby="t-pedidos">
+          <h2 id="t-pedidos" tabindex="-1">Pedidos</h2>
+          <div id="pedidos-lista"></div>
+        </section>
+
+        <section data-secao="dados" aria-labelledby="t-dados" hidden>
+          <h2 id="t-dados" tabindex="-1">Meus dados</h2>
+          <form data-conta="Tudo certo. Na loja, os dados seriam salvos agora.">
+            <div class="ct-grade">
+              <div class="campo"><label for="nome">Nome completo</label><input class="input" id="nome" name="nome" type="text" autocomplete="name" data-vazio="Digite seu nome." required></div>
+              <div class="campo"><label for="cpf">CPF <span>(para corrigir, fale com a loja)</span></label><input class="input" id="cpf" name="cpf" type="text" disabled></div>
+              <div class="campo"><label for="email">E-mail</label><input class="input" id="email" name="email" type="email" autocomplete="email" data-vazio="Digite seu e-mail." required></div>
+              <div class="campo"><label for="telefone1">Celular ou telefone</label><input class="input" id="telefone1" name="telefone1" type="tel" inputmode="tel" autocomplete="tel-national" data-mascara="fone" data-vazio="Digite seu telefone." required></div>
+            </div>
+            <button class="btn btn-primario" type="submit">Salvar dados</button>
+            <p class="ct-retorno" role="status" hidden></p>
+          </form>
+
+          <h3>Trocar senha</h3>
+          <form data-conta="Tudo certo. Na loja, a senha seria trocada agora.">
+            <div class="ct-grade">
+              <div class="campo"><label for="senha-atual">Senha atual</label><div class="ct-senha"><input class="input" id="senha-atual" name="senha-atual" type="password" autocomplete="current-password" data-vazio="Digite a senha atual." required><button type="button" data-mostrar="senha-atual" aria-label="Mostrar senha">Mostrar</button></div></div>
+              <div class="campo"><label for="senha-nova">Senha nova</label><div class="ct-senha"><input class="input" id="senha-nova" name="senha-nova" type="password" autocomplete="new-password" data-vazio="Digite a senha nova." required><button type="button" data-mostrar="senha-nova" aria-label="Mostrar senha">Mostrar</button></div></div>
+            </div>
+            <button class="btn btn-contorno" type="submit">Trocar senha</button>
+            <p class="ct-retorno" role="status" hidden></p>
+          </form>
+        </section>
+
+        <section data-secao="enderecos" aria-labelledby="t-enderecos" hidden>
+          <h2 id="t-enderecos" tabindex="-1">Endereços</h2>
+          <ul class="cl-enderecos" id="enderecos-lista"></ul>
+          <p class="cl-desfazer" id="desfazer" role="status"></p>
+          <button class="btn btn-contorno" id="novo-endereco" type="button">Adicionar endereço</button>
+          <form id="form-endereco" data-conta="ok" hidden>
+            <h3 id="t-form">Endereço novo</h3>
+            <div class="ct-grade ct-endereco">
+              <div class="campo ct-4"><label for="apelido">Nome do endereço</label><input class="input" id="apelido" name="nome" type="text" placeholder="Casa, oficina" data-vazio="Dê um nome, como Casa." required></div>
+              <div class="campo ct-2"><label for="cep">CEP</label><input class="input" id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" data-mascara="cep" placeholder="00000-000" required></div>
+              <div class="campo ct-4"><label for="logradouro">Endereço</label><input class="input" id="logradouro" name="logradouro" type="text" autocomplete="address-line1" required></div>
+              <div class="campo ct-2"><label for="numero">Número</label><input class="input" id="numero" name="numero" type="text" required></div>
+              <div class="campo ct-3"><label for="complemento">Complemento <span>(opcional)</span></label><input class="input" id="complemento" name="complemento" type="text" autocomplete="address-line2"></div>
+              <div class="campo ct-3"><label for="bairro">Bairro</label><input class="input" id="bairro" name="bairro" type="text" required></div>
+              <div class="campo ct-4"><label for="cidade">Cidade</label><input class="input" id="cidade" name="cidade" type="text" autocomplete="address-level2" required></div>
+              <div class="campo ct-2"><label for="estado">UF</label><select class="select" id="estado" name="estado" autocomplete="address-level1" data-vazio="Escolha." required><option value=""></option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
+            </div>
+            <div class="cl-botoes"><button class="btn btn-primario" type="submit">Salvar endereço</button><button class="btn btn-contorno" id="cancela-endereco" type="button">Cancelar</button></div>
+            <p class="ct-retorno" role="status" hidden></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="rodape"></div>
+<script src="assets/sermi.js?v=20261215za"></script>
+<script src="assets/vitrines.js?v=20261215za"></script>
+<script src="assets/fichas.js?v=20261215za"></script>
+<script src="assets/pedidos.js?v=20261215za"></script>
+<script src="assets/conta.js?v=20261215za"></script>
+<script>
+(function () {
+  const S = window.Sermi, P = window.SermiPedidos, $ = id => document.getElementById(id);
+  if (!P) return; /* sem login: pedidos.js já mandou para Entrar */
+  const texto = v => { const d = document.createElement('div'); d.textContent = v; return d.innerHTML.replace(/"/g, '&quot;'); };
+
+  /* ---- Seções ---- */
+  const secoes = [...document.querySelectorAll('[data-secao]')];
+  function abre(foca) {
+    const nome = secoes.some(s => '#' + s.dataset.secao === location.hash) ? location.hash.slice(1) : 'pedidos';
+    secoes.forEach(s => { s.hidden = s.dataset.secao !== nome; });
+    document.querySelectorAll('.cl-menu a').forEach(a => { if (a.hash === '#' + nome) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (foca) $('t-' + nome).focus({ preventScroll: true });
+  }
+  addEventListener('hashchange', () => abre(true));
+  $('sair').addEventListener('click', () => S.conta.sai());
+
+  /* ---- Pedidos (conta.html?vazio mostra a conta sem pedidos) ---- */
+  const pedidos = new URLSearchParams(location.search).has('vazio') ? [] : P.lista();
+  const linha = p => {
+    const n = p.itens.reduce((t, i) => t + i.qtd, 0), mais = p.itens.length - 1;
+    return `<li><a class="cl-pedido" href="pedido.html?n=${p.n}">
+      <img src="${p.itens[0].p.img}" alt="" width="72" height="72">
+      <span class="cl-pedido-info">${P.etiqueta(p)}<strong>${p.itens[0].p.nome}</strong>${mais ? `<small>e mais ${mais} ${mais === 1 ? 'produto' : 'produtos'}</small>` : ''}${p.andando ? `<span class="cl-recado">${P.recado(p)}</span>` : ''}</span>
+      <span class="cl-pedido-fim"><small>Pedido ${p.n}, ${P.curta(p.data)}</small><strong>${S.brl(p.total)}</strong><small>${n} ${n === 1 ? 'item' : 'itens'}${p.frete === null ? ', sem o frete' : ''}</small></span>
+      ${S.ic('dir', 'icone cl-seta')}
+    </a></li>`;
+  };
+  const grupo = (t, l) => l.length ? `<h3>${t}</h3><ul class="cl-pedidos">${l.map(linha).join('')}</ul>` : '';
+  $('pedidos-lista').innerHTML = pedidos.length
+    ? grupo('Em andamento', pedidos.filter(p => p.andando)) + grupo('Anteriores', pedidos.filter(p => !p.andando))
+    : `<div class="vazio">${S.ic('caixa')}<h3>Você ainda não tem pedidos</h3><p>Quando comprar, você acompanha cada etapa por aqui.</p><a class="btn btn-primario" href="categoria.html">Ver peças</a></div>`;
+
+  /* ---- Dados ---- */
+  $('nome').value = S.CLIENTE.nome; $('cpf').value = S.CLIENTE.cpf; $('email').value = S.CLIENTE.email; $('telefone1').value = S.CLIENTE.fone;
+
+  /* ---- Endereços: ficam só na memória da página ---- */
+  let enderecos = [{ ...P.ENDERECO }], editando = -1;
+  const form = $('form-endereco');
+  function desenha() {
+    $('enderecos-lista').innerHTML = enderecos.map((e, i) => `<li class="cl-endereco">
+      <p><strong>${texto(e.nome)}</strong>${i === 0 ? '<span class="cl-principal">Principal</span>' : ''}</p>
+      <address>${texto(e.logradouro)}, ${texto(e.numero)}${e.complemento ? ', ' + texto(e.complemento) : ''}<br>${texto(e.bairro)}, ${texto(e.cidade)} - ${texto(e.estado)}<br>CEP ${texto(e.cep)}</address>
+      <div>${['Editar', 'Excluir', ...(i ? ['Usar como principal'] : [])].map(a => `<button class="ct-link" type="button" data-acao="${a}" data-i="${i}" aria-label="${a}: ${texto(e.nome)}">${a}</button>`).join('')}</div>
+    </li>`).join('') || '<li class="cl-sem">Nenhum endereço salvo.</li>';
+  }
+  function abreForm(i) {
+    editando = i;
+    const e = enderecos[i] || {};
+    form.reset();
+    form.querySelectorAll('.ct-erro').forEach(x => { x.textContent = ''; });
+    form.querySelectorAll('.input,.select').forEach(c => { c.value = e[c.name] || ''; c.removeAttribute('aria-invalid'); });
+    $('t-form').textContent = i < 0 ? 'Endereço novo' : 'Editar endereço';
+    form.hidden = false; $('novo-endereco').hidden = true;
+    $('desfazer').textContent = '';
+    $('apelido').focus();
+  }
+  function fechaForm() { form.hidden = true; $('novo-endereco').hidden = false; $('novo-endereco').focus(); }
+  $('novo-endereco').addEventListener('click', () => abreForm(-1));
+  $('cancela-endereco').addEventListener('click', fechaForm);
+  $('enderecos-lista').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-acao]'); if (!b) return;
+    const i = Number(b.dataset.i);
+    if (b.dataset.acao === 'Editar') return abreForm(i);
+    if (!form.hidden) fechaForm(); /* a posição em edição pode mudar */
+    const antes = enderecos, e = enderecos[i], resto = enderecos.filter((_, k) => k !== i), aviso = $('desfazer');
+    const excluiu = b.dataset.acao === 'Excluir';
+    enderecos = excluiu ? resto : [e, ...resto];
+    desenha();
+    aviso.textContent = excluiu ? `${e.nome} foi excluído. ` : `${e.nome} agora é o principal.`;
+    if (!excluiu) return $('novo-endereco').focus();
+    const d = document.createElement('button');
+    d.type = 'button'; d.className = 'ct-link'; d.textContent = 'Desfazer';
+    d.addEventListener('click', () => { enderecos = antes; aviso.textContent = ''; desenha(); $('novo-endereco').focus(); });
+    aviso.append(d); d.focus();
+  });
+  /* roda depois da conferência dos campos, em conta.js */
+  form.addEventListener('submit', () => {
+    const r = form.querySelector('.ct-retorno');
+    if (r.hidden) return;
+    r.hidden = true;
+    const e = Object.fromEntries(new FormData(form));
+    enderecos = editando < 0 ? [...enderecos, e] : enderecos.map((x, i) => i === editando ? e : x);
+    desenha(); fechaForm();
+    $('desfazer').textContent = `${e.nome} foi salvo nesta página de teste.`;
+  });
+  desenha();
+  abre();
+  document.documentElement.className = '';
+})();
+</script>
+</body>
+</html>

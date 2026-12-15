@@ -7,7 +7,7 @@
 <title>Suporte | Sermi Auto Peças</title>
 <meta name="description" content="Fale com a Sermi por WhatsApp, telefone ou e-mail, veja as dúvidas mais comuns ou mande uma mensagem.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261215z">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215za">
 </head>
 <body data-pagina="institucional">
 <div id="topo"></div>
@@ -40,7 +40,7 @@
       </div>
       <nav class="su-atalhos" aria-label="Resolver agora">
         <h2>Resolva agora</h2>
-        <a href="https://www.sermi.com.br/clientes/minha-conta/meus-pedidos/"><span class="td-icone" data-icone="caixa"></span><span><strong>Acompanhar meu pedido</strong><small>Entre na conta e veja onde está</small></span></a>
+        <a href="conta.html"><span class="td-icone" data-icone="caixa"></span><span><strong>Acompanhar meu pedido</strong><small>Entre na conta e veja onde está</small></span></a>
         <a href="trocas-e-devolucoes.html"><span class="td-icone" data-icone="trocar"></span><span><strong>Trocar ou devolver</strong><small>Prazo e regra de cada caso</small></span></a>
         <a href="prazos-e-entregas.html"><span class="td-icone" data-icone="entrega"></span><span><strong>Prazo, frete e retirada</strong><small>Receba em casa ou busque na loja</small></span></a>
         <a href="como-comprar.html"><span class="td-icone" data-icone="carrinho"></span><span><strong>Como comprar</strong><small>O passo a passo, da busca à entrega</small></span></a>
@@ -94,8 +94,8 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261215z"></script>
-<script src="assets/conta.js?v=20261215z"></script>
+<script src="assets/sermi.js?v=20261215za"></script>
+<script src="assets/conta.js?v=20261215za"></script>
 <script>
 (function () {
   const zap = window.Sermi.ZAP + '?text=';
@@ -103,7 +103,7 @@
   /* a loja atual também mostra uma resposta pronta conforme o assunto */
   const DICAS = {
     3: ['Pelo WhatsApp, um vendedor confere o estoque com você.', 'Perguntar no WhatsApp', zap + encodeURIComponent('Olá! Quero saber se esta peça está disponível: ')],
-    4: ['Você acompanha o pedido pela sua conta.', 'Ver meus pedidos', 'https://www.sermi.com.br/clientes/minha-conta/meus-pedidos/'],
+    4: ['Você acompanha o pedido pela sua conta.', 'Ver meus pedidos', 'conta.html'],
     5: ['O prazo depende do caso.', 'Ver trocas e devoluções', 'trocas-e-devolucoes.html'],
     6: ['A garantia segue o fabricante.', 'Ver a regra de defeito', 'trocas-e-devolucoes.html#defeito'],
     7: ['No site, Pix, boleto e cartão de crédito.', 'Ver como comprar', 'como-comprar.html'],
@@ -118,6 +118,10 @@
     if (d[2].startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
     p.append(a);
   });
+  /* vindo da página do pedido: assunto e número já preenchidos */
+  const q = new URLSearchParams(location.search), assunto = document.getElementById('assunto');
+  if (/^\d{1,12}$/.test(q.get('pedido') || '')) document.getElementById('num_pedido').value = q.get('pedido');
+  if (DICAS[q.get('assunto')]) { assunto.value = q.get('assunto'); assunto.dispatchEvent(new Event('change')); }
 })();
 </script>
 </body>

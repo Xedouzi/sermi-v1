@@ -24,6 +24,7 @@
     dir: '<path d="M9 5l7 7-7 7"/>',
     filtro: '<path d="M4 6h16M7 12h10M10 18h4"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    sair: '<path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/><path d="M10 12h11M17 8l4 4-4 4"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
     caixa: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',
     chave: '<path d="M14.5 4a5.5 5.5 0 0 0-5.2 7.3L3 17.6V21h3.4l.8-.8V18h2.2v-2.2h2.2l1.6-1.6A5.5 5.5 0 1 0 14.5 4z"/><circle cx="16" cy="8" r="1"/>',
@@ -129,6 +130,13 @@
       a.setAttribute('aria-label', n ? `Carrinho, ${n} ${n === 1 ? 'item' : 'itens'}` : 'Carrinho vazio');
     }
   };
+  /* ---------------- Login de teste: guarda só "entrou", nenhum dado da pessoa ---------------- */
+  const CLIENTE = { nome: 'Cliente Exemplo', email: 'cliente@exemplo.com.br', cpf: '***.456.789-**', fone: '(16) 99999-0000' };
+  const conta = {
+    ativa() { try { return localStorage.getItem('sermi-conta') === '1'; } catch { return false; } },
+    entra() { try { localStorage.setItem('sermi-conta', '1'); } catch { /* navegador sem armazenamento */ } },
+    sai() { try { localStorage.removeItem('sermi-conta'); } catch { /* navegador sem armazenamento */ } }
+  };
   let tAviso;
   function aviso(texto) {
     let a = document.querySelector('.aviso-carrinho');
@@ -169,7 +177,9 @@
           <button type="submit" aria-label="Buscar">${ic('busca')}</button>
         </form>
         <div class="acoes">
-          <a class="entrar" href="entrar.html"><span class="bola">${ic('usuario')}</span><span><small>Olá! Faça seu</small><strong>Entrar / Cadastrar</strong></span></a>
+          ${conta.ativa()
+            ? `<a class="entrar" href="conta.html" aria-label="Minha conta"><span class="bola">${ic('usuario')}</span><span><small>Olá, ${CLIENTE.nome.split(' ')[0]}</small><strong>Minha conta</strong></span></a>`
+            : `<a class="entrar" href="entrar.html" aria-label="Entrar ou cadastrar"><span class="bola">${ic('usuario')}</span><span><small>Olá! Faça seu</small><strong>Entrar / Cadastrar</strong></span></a>`}
           <a class="carrinho" href="carrinho.html" aria-label="Carrinho">${ic('carrinho')}<span class="qtd" hidden></span></a>
           <a class="suporte" href="suporte.html" aria-label="Suporte" title="Suporte">${ic('suporte')}</a>
         </div>
@@ -302,7 +312,7 @@
     return { setTipo(t) { tipo = t; preencheMont(); }, get tipo() { return tipo; } };
   }
 
-  window.Sermi = { catalogo, carrinho, peca, I, ic, veic, PRODUTOS, VEICULOS, LOJAS, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata, estoqueTxt };
+  window.Sermi = { catalogo, carrinho, conta, CLIENTE, peca, I, ic, veic, PRODUTOS, VEICULOS, LOJAS, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata, estoqueTxt };
   cabecalho();
   carrinho.conta();
   rodape();

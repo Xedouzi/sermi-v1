@@ -134,6 +134,9 @@ p{text-wrap:pretty}
 .entrar strong{font-size:.92rem}
 .carrinho{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:var(--tinta)}
 .carrinho:hover{background:var(--nevoa)}
+.suporte{display:flex;align-items:center;gap:.45rem;min-height:44px;padding:.45rem .7rem;border-radius:999px;color:var(--tinta);font-size:.92rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.suporte:hover{background:var(--nevoa)}
+.suporte .icone{width:24px;height:24px}
 .carrinho .icone{width:24px;height:24px}
 .carrinho .qtd{position:absolute;top:4px;right:2px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--vermelho);color:var(--branco);font-size:.72rem;font-weight:700;display:grid;place-items:center;border:2px solid var(--branco)}
 .menu{background:var(--vermelho)}
@@ -867,3 +870,4 @@ p{text-wrap:pretty}
 }
 .loja-cta:last-child:nth-child(odd){grid-column:1/-1}
 @media (max-width:40rem){.qs-fatos dd{font-size:1.3rem}}
+@media (max-width:40rem){.suporte{display:none}} /* no celular, o botão flutuante do WhatsApp já faz esse papel */

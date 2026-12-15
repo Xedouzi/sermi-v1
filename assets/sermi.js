@@ -7,6 +7,7 @@
     busca: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
     usuario: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
     carrinho: '<path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/>',
+    suporte: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5.500A1.500 1.500 0 0 1 4 17.500zM20 14h-3v5h1.500a1.500 1.500 0 0 0 1.500-1.500z"/><path d="M18.500 19c0 1.400-1.600 2-3.500 2h-2"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     entrega: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
     loja: '<path d="M4 10v10h16V10M3 6l1.5-3h15L21 6v1.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0V6"/><path d="M10 20v-5h4v5"/>',
@@ -124,6 +125,7 @@
         <div class="acoes">
           <a class="entrar" href="#entrar"><span class="bola">${ic('usuario')}</span><span><small>Olá! Faça seu</small><strong>Entrar / Cadastrar</strong></span></a>
           <a class="carrinho" href="#carrinho" aria-label="Carrinho, 2 itens">${ic('carrinho')}<span class="qtd">2</span></a>
+          <a class="suporte" href="${ZAP}?text=${encodeURIComponent('Olá! Vim pelo site e preciso de ajuda.')}" target="_blank" rel="noopener" aria-label="Suporte pelo WhatsApp">${ic('suporte')}Suporte</a>
         </div>
       </div>
       <nav class="menu" aria-label="Departamentos">

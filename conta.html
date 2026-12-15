@@ -7,7 +7,7 @@
 <title>Minha conta | Sermi Auto Peças</title>
 <meta name="description" content="Acompanhe seus pedidos, atualize seus dados e seus endereços de entrega.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261215za">
+<link rel="stylesheet" href="assets/sermi.css?v=20261215zb">
 <script>document.documentElement.className = 'abrindo'</script>
 </head>
 <body data-pagina="conta" data-privada>
@@ -88,12 +88,18 @@
   </div>
 </main>
 
+<dialog class="cl-sair" id="sair-popup" aria-labelledby="t-sair" aria-describedby="d-sair">
+  <h2 id="t-sair">Sair da conta?</h2>
+  <p id="d-sair">Para ver seus pedidos, você vai precisar entrar de novo.</p>
+  <form method="dialog" class="cl-botoes"><button class="btn btn-contorno" value="">Continuar na conta</button><button class="btn btn-primario" value="sair">Sair</button></form>
+</dialog>
+
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261215za"></script>
-<script src="assets/vitrines.js?v=20261215za"></script>
-<script src="assets/fichas.js?v=20261215za"></script>
-<script src="assets/pedidos.js?v=20261215za"></script>
-<script src="assets/conta.js?v=20261215za"></script>
+<script src="assets/sermi.js?v=20261215zb"></script>
+<script src="assets/vitrines.js?v=20261215zb"></script>
+<script src="assets/fichas.js?v=20261215zb"></script>
+<script src="assets/pedidos.js?v=20261215zb"></script>
+<script src="assets/conta.js?v=20261215zb"></script>
 <script>
 (function () {
   const S = window.Sermi, P = window.SermiPedidos, $ = id => document.getElementById(id);
@@ -109,7 +115,10 @@
     if (foca) $('t-' + nome).focus({ preventScroll: true });
   }
   addEventListener('hashchange', () => abre(true));
-  $('sair').addEventListener('click', () => S.conta.sai());
+  const popup = $('sair-popup');
+  $('sair').addEventListener('click', e => { e.preventDefault(); popup.returnValue = ''; popup.showModal(); });
+  popup.addEventListener('click', e => { if (e.target === popup) popup.close(); }); /* clique fora */
+  popup.addEventListener('close', () => { if (popup.returnValue === 'sair') { S.conta.sai(); location.href = 'entrar.html'; } });
 
   /* ---- Pedidos (conta.html?vazio mostra a conta sem pedidos) ---- */
   const pedidos = new URLSearchParams(location.search).has('vazio') ? [] : P.lista();

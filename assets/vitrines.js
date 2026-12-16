@@ -8,7 +8,7 @@ window.SERMI_VITRINES = {
    "preco": 514.61,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/aoefbvyd/71595-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-diesel-lubrax-top-turbo-essencial-15w40-balde-20-litros-71595/",
-   "est": 48,
+   "est": 43,
    "tipos": [
     "caminhao"
    ],
@@ -31,7 +31,7 @@ window.SERMI_VITRINES = {
    "preco": 52.55,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/sgkuhpep/63714-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-mobil-5w30-api-sm-sn-alta-performance-1-litro/",
-   "est": 213,
+   "est": 203,
    "tipos": [
     "carro"
    ],
@@ -82,7 +82,7 @@ window.SERMI_VITRINES = {
    "preco": 45.09,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
    "href": "https://www.sermi.com.br/produto/oleo-motor-5w30-mobil-super-sintetico-api-sp-multimarcas-76139/",
-   "est": 271,
+   "est": 267,
    "tipos": [
     "carro",
     "van",
@@ -102,7 +102,7 @@ window.SERMI_VITRINES = {
    "preco": 394.74,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/lxlfxsdb/file.png",
    "href": "https://www.sermi.com.br/produto/oleo-hidraulico-ectron-iso-68-vr-lub-balde-20-litros/",
-   "est": 24,
+   "est": 0,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -239,10 +239,10 @@ window.SERMI_VITRINES = {
    "id": 76762,
    "nome": "Kit 4 Aditivos Bardahl Combustível Flex 200ML",
    "marca": "Bardahl",
-   "preco": 111.82,
+   "preco": 107.87,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/ec771d0947a074fe2aceea6da5479333b6cf0552/65df84de5d2fc.jpg",
    "href": "https://www.sermi.com.br/produto/kit-4-aditivos-bardahl-flex-combustivel-limpa-bico-motor-200ml-76762/",
-   "est": 2,
+   "est": 8,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -323,7 +323,7 @@ window.SERMI_VITRINES = {
    "preco": 36.85,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/znkoiiud/file.png",
    "href": "https://www.sermi.com.br/produto/limpa-freios-desengraxante-sc107-500ml-53490/",
-   "est": 37,
+   "est": 27,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -493,7 +493,7 @@ window.SERMI_VITRINES = {
    "preco": 236.06,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/gzryfiqo/file.png",
    "href": "https://www.sermi.com.br/produto/bomba-dagua-motor-mwm-d225-d226-d229-ford-cargo-f4000/",
-   "est": 1,
+   "est": 0,
    "tipos": [
     "caminhao"
    ],
@@ -868,10 +868,10 @@ window.SERMI_VITRINES = {
    "id": 70570,
    "nome": "Roda de Aço Disco Aro 17,5 Pneu 215/75R s/ Câmara 6 Furos",
    "marca": "Roadline",
-   "preco": 498.99,
+   "preco": 508.06,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/5bf39638a24abd54ae8071c7c8e5dd6194b65946/6336f1efe1210.jpg",
    "href": "https://www.sermi.com.br/produto/roda-de-aco-disco-aro-17-5-pneu-215-75r-sem-camara-6-furos/",
-   "est": 1,
+   "est": 7,
    "tipos": [
     "caminhao"
    ],
@@ -954,7 +954,7 @@ window.SERMI_VITRINES = {
    "preco": 1175.33,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/vcahozad/file.jpeg",
    "href": "https://www.sermi.com.br/produto/tanque-plastico-mercedes-benz-1634-1938-s-ls-atego-2425-2426-300-litros/",
-   "est": 2,
+   "est": 1,
    "tipos": [
     "caminhao"
    ],

@@ -7,7 +7,7 @@
 <title>Peças automotivas | Sermi Auto Peças</title>
 <meta name="description" content="Peças para carro, van, picape e caminhão com filtro por montadora, modelo e ano. Retire em uma das 5 lojas Sermi ou receba em casa.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=202612161147">
+<link rel="stylesheet" href="assets/sermi.css?v=202612161446">
 </head>
 <body data-pagina="categoria">
 <div id="topo"></div>
@@ -20,6 +20,7 @@
 
   <div class="lista-cabeca">
     <h1 id="titulo">Todas as peças</h1>
+    <p id="corrigida" aria-live="polite" hidden></p>
     <p>Filtre pelo seu veículo para ver só o que é compatível. Ficou em dúvida? Chame no WhatsApp e um vendedor confere pra você.</p>
   </div>
 
@@ -103,11 +104,12 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=202612161147"></script>
-<script src="assets/sermi.js?v=202612161147"></script>
-<script src="assets/vitrines.js?v=202612161147"></script>
-<script src="assets/fichas.js?v=202612161147"></script>
-<script src="assets/catalogo.js?v=202612161147"></script>
+<script src="assets/vendidos.js?v=202612161446"></script>
+<script src="assets/sermi.js?v=202612161446"></script>
+<script src="assets/vitrines.js?v=202612161446"></script>
+<script src="assets/fichas.js?v=202612161446"></script>
+<script src="assets/buscador.js?v=202612161446"></script>
+<script src="assets/catalogo.js?v=202612161446"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -163,34 +165,10 @@
     }
     return n;
   }
-  const textos = new Map();
-  const texto = (p) => { if (!textos.has(p)) textos.set(p, norm(`${p.nome} ${p.marca} ${p.sku} ${p.cats.join(' ')} ${p.subs.join(' ')} ${p.veic.map(v => v.mont + ' ' + v.mod).join(' ')}`)); return textos.get(p); };
-
-  /* ---------- Busca ----------
-     Nome de carro ou montadora vale só como palavra inteira ("gol" não traz Golf). O resto vale em qualquer parte do nome,
-     do código ou da descrição (assets/busca.js). Ano junto de um carro ("gol 2012") confere a faixa de anos daquele carro. */
-  const APELIDO = { vw: 'volkswagen', volks: 'volkswagen', gm: 'chevrolet', mb: 'mercedes', mercedez: 'mercedes' };
-  const CARROS = new Set(((window.SERMI_CATALOGO || {}).modelos || []).flatMap(([mt, md]) => norm(`${mt} ${md}`).match(/[a-z]{2,}/g) || []));
-  const inteira = (t) => new RegExp(`(?<![a-z])${t}(?![a-z])`);
-  const termos = norm(estado.q).split(/\s+/).filter(Boolean).map((t) => {
-    const a = APELIDO[t] || t, carro = /^[a-z]+$/.test(a) && CARROS.has(a);
-    return { t, ano: /^(19|20)\d\d$/.test(t) ? +t : 0, carro, rx: carro ? [inteira(a), ...(a === t ? [] : [inteira(t)])] : null, partes: t.match(/[a-z0-9]+/g) || [] };
-  });
-  const dosCarros = termos.filter((x) => x.carro);
-  const desc = (p) => ` ${(window.SERMI_BUSCA || {})[p.id] || ''}`;
-  /* 2 = achou no nome, código, categoria ou veículo; 1 = só na descrição; 0 = não achou */
-  function acerta(p, x) {
-    const t = texto(p), d = desc(p);
-    if (x.ano && dosCarros.length) {
-      const v = p.veic.filter((y) => { const s = norm(`${y.mont} ${y.mod}`); return dosCarros.every((c) => c.rx.some((r) => r.test(s))); });
-      if (v.length) return v.some((y) => !y.anos.length || noAno(y, x.ano)) ? 2 : 0;
-    }
-    if (x.carro) return x.rx.some((r) => r.test(t)) ? 2 : x.rx.some((r) => r.test(d)) ? 1 : 0;
-    if (t.includes(x.t)) return 2;
-    return x.partes.length && x.partes.every((s) => d.includes(/^[a-z]+$/.test(s) ? ' ' + s : s)) ? 1 : 0;
-  }
-  const notas = new Map();
-  const nota = (p) => { if (!notas.has(p)) notas.set(p, Math.min(2, ...termos.map((x) => acerta(p, x)))); return notas.get(p); };
+  /* ---------- Busca (assets/buscador.js) ---------- */
+  let achador;
+  const busca = () => achador = achador || window.SermiBusca(TODOS, (window.SERMI_CATALOGO || {}).modelos || [], window.SERMI_BUSCA || {})(estado.q);
+  const nota = (p) => busca().nota(p);
   const regras = {
     veic: (p) => serve(p, estado.tipo) > 0,
     q: (p) => !estado.q || nota(p) > 0,
@@ -330,7 +308,7 @@
   document.addEventListener('keydown', (e) => e.key === 'Escape' && gaveta(false));
 
   /* ---------- Render ---------- */
-  const peso = (p) => (estado.mont || estado.ano ? serve(p, estado.tipo) * 1e6 : 0) + (estado.q ? nota(p) * 1e5 : 0) + (p.est > 0 ? 1e4 : 0) + p.vendas;
+  const peso = (p) => (estado.mont || estado.ano ? serve(p, estado.tipo) * 1e6 : 0) + (estado.q && nota(p) ? busca().ordem(p) * 1e3 : 0) + (p.est > 0 ? 1e4 : 0) + p.vendas;
   const selo = (p) => {
     if (!estado.mont && !estado.ano) return null;
     const n = serve(p, estado.tipo);
@@ -364,6 +342,9 @@
     const titulo = estado.tipo ? `Peças para ${S.VEICULOS[estado.tipo].nome.toLowerCase()}` : estado.q ? `Resultados para “${estado.q}”` : estado.sub.size === 1 ? [...estado.sub][0] : estado.cat.size === 1 ? [...estado.cat][0] : estado.marca.size === 1 ? `Peças ${[...estado.marca][0]}` : 'Todas as peças';
     $('#titulo').textContent = titulo + (estado.mont ? ` ${estado.mont}${estado.mod ? ' ' + estado.mod : ''}${estado.ano ? ' ' + estado.ano : ''}` : '');
     $('#trilha-atual').textContent = titulo;
+    const certa = estado.q && busca().corrigida;
+    $('#corrigida').hidden = !certa;
+    $('#corrigida').textContent = certa ? `Você digitou “${estado.q}”. Mostrando resultados para “${certa}”.` : '';
     $('#ver-resultados').textContent = `Ver ${res.length} ${res.length === 1 ? 'resultado' : 'resultados'}`;
     $('#contagem').innerHTML = nUni ? `<strong>${nCerto}</strong> ${nCerto === 1 ? 'produto' : 'produtos'} para o veículo e <strong>${nUni}</strong> ${nUni === 1 ? 'compatível' : 'compatíveis'}` : `<strong>${res.length}</strong> ${res.length === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
     $('#abrir-filtros').lastChild.textContent = n ? `Filtros (${n})` : 'Filtros';
@@ -383,7 +364,7 @@
   $('#contagem').textContent = 'Buscando...';
   const s = document.createElement('script');
   s.src = 'assets/busca.js' + (($('script[src*="catalogo.js"]') || {}).src || '').replace(/^[^?]*/, '');
-  s.onload = s.onerror = render;
+  s.onload = s.onerror = () => { achador = null; render(); };
   document.head.append(s);
 })();
 </script>

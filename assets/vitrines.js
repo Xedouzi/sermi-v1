@@ -82,7 +82,7 @@ window.SERMI_VITRINES = {
    "preco": 45.09,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
    "href": "https://www.sermi.com.br/produto/oleo-motor-5w30-mobil-super-sintetico-api-sp-multimarcas-76139/",
-   "est": 267,
+   "est": 264,
    "tipos": [
     "carro",
     "van",
@@ -306,7 +306,7 @@ window.SERMI_VITRINES = {
    "preco": 110.34,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/87d6a4fcf88e8db91a794eeff927a74bfaa1b8f8/64b836bb86dc5.jpg",
    "href": "https://www.sermi.com.br/produto/pacote-de-rebite-aluminio-10x14-para-lona-de-freio-linha-pesada-caminhoes-71623/",
-   "est": 4,
+   "est": 3,
    "tipos": [
     "caminhao"
    ],
@@ -657,7 +657,7 @@ window.SERMI_VITRINES = {
    "preco": 76.77,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/xmmqradg/file.png",
    "href": "https://www.sermi.com.br/produto/par-terminal-direcao-corsa-classic-celta-prisma-2001-em-diante-14mm/",
-   "est": 4,
+   "est": 2,
    "tipos": [
     "carro"
    ],

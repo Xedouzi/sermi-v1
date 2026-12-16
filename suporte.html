@@ -7,7 +7,7 @@
 <title>Suporte | Sermi Auto Peças</title>
 <meta name="description" content="Fale com a Sermi por WhatsApp, telefone ou e-mail, veja as dúvidas mais comuns ou mande uma mensagem.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261215zh">
+<link rel="stylesheet" href="assets/sermi.css?v=20261216p">
 </head>
 <body data-pagina="institucional">
 <div id="topo"></div>
@@ -21,7 +21,7 @@
     <div class="nl-cabeca">
       <div>
         <h1>Suporte</h1>
-        <p>Segunda a sexta, das 8h às 18h. Sábado, das 8h às 12h.</p>
+        <p>Segunda a sexta, das 8h às 18h.</p>
       </div>
     </div>
   </div>
@@ -56,7 +56,7 @@
           <h3>Sobre a peça</h3>
           <details><summary>Como sei se a peça serve no meu veículo?</summary><p>Mande a marca, o modelo e o ano pelo WhatsApp, ou passe em uma das lojas. Um consultor identifica a peça certa com você.</p></details>
           <details><summary>A peça é original ou de reposição?</summary><p>Trabalhamos com os dois: peças originais e peças de reposição de alta qualidade, sempre com garantia e procedência.</p></details>
-          <details><summary>As peças têm garantia?</summary><p>Sim. Todas têm garantia contra defeitos de fabricação, conforme o fabricante. Veja <a href="trocas-e-devolucoes.html#defeito">o que fazer se der defeito</a>.</p></details>
+          <details><summary>As peças têm garantia?</summary><p>Sim. Todas têm garantia de 90 dias contra defeito de fabricação, contados do recebimento. Veja <a href="trocas-e-devolucoes.html#defeito">o que fazer se der defeito</a>.</p></details>
           <details><summary>Vocês instalam a peça?</summary><p>Não. A Sermi é especializada na venda de peças e acessórios. Procure seu mecânico ou oficina de confiança para instalar.</p></details>
         </div>
         <div class="su-grupo">
@@ -64,7 +64,6 @@
           <details><summary>Tem pronta entrega?</summary><p>Sim, temos grande variedade nas lojas físicas. Antes de sair de casa, confirme pelo WhatsApp se a peça está disponível.</p></details>
           <details><summary>Entrega na minha casa ou empresa?</summary><p>Sim. Você também pode reservar pelo WhatsApp e retirar na loja. Veja <a href="prazos-e-entregas.html">prazos e entregas</a>.</p></details>
           <details><summary>Quais são as formas de pagamento?</summary><p>No site, Pix, boleto e cartão de crédito. Nas lojas, dinheiro, débito, Pix e cartão de crédito parcelado.</p></details>
-          <details><summary>Tem desconto para oficina?</summary><p>Sim. Oficinas e profissionais têm condições especiais e descontos progressivos em maior quantidade. <a href="oficinas-e-frotistas.html">Monte sua lista e peça a cotação</a>.</p></details>
         </div>
       </div>
     </div>
@@ -94,8 +93,8 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261215zh"></script>
-<script src="assets/conta.js?v=20261215zh"></script>
+<script src="assets/sermi.js?v=20261216p"></script>
+<script src="assets/conta.js?v=20261215zi"></script>
 <script>
 (function () {
   const zap = window.Sermi.ZAP + '?text=';
@@ -105,9 +104,9 @@
     3: ['Pelo WhatsApp, um vendedor confere o estoque com você.', 'Perguntar no WhatsApp', zap + encodeURIComponent('Olá! Quero saber se esta peça está disponível: ')],
     4: ['Você acompanha o pedido pela sua conta.', 'Ver meus pedidos', 'conta.html'],
     5: ['O prazo depende do caso.', 'Ver trocas e devoluções', 'trocas-e-devolucoes.html'],
-    6: ['A garantia segue o fabricante.', 'Ver a regra de defeito', 'trocas-e-devolucoes.html#defeito'],
+    6: ['A garantia é de 90 dias contra defeito de fabricação.', 'Ver a regra de defeito', 'trocas-e-devolucoes.html#defeito'],
     7: ['No site, Pix, boleto e cartão de crédito.', 'Ver como comprar', 'como-comprar.html'],
-    8: ['Oficina tem condição especial em volume.', 'Montar a lista de peças', 'oficinas-e-frotistas.html']
+    8: ['Mande a lista inteira de uma vez.', 'Montar a lista de peças', 'oficinas-e-frotistas.html']
   };
   document.getElementById('assunto').addEventListener('change', e => {
     const d = DICAS[e.target.value], p = document.getElementById('dica');

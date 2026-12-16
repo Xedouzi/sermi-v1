@@ -8,7 +8,7 @@
 <meta name="description" content="Kit coxim dianteiro do motor, superior e inferior, Suporte Rei R9024 para Ford Cargo 1722 a 3132. R$ 119,62 na Sermi Auto Peças.">
 <link rel="icon" href="assets/logo-sermi.svg">
 <script>document.documentElement.className = 'abrindo'</script>
-<link rel="stylesheet" href="assets/sermi.css?v=20261215zh">
+<link rel="stylesheet" href="assets/sermi.css?v=20261216p">
 </head>
 <body data-pagina="produto">
 <div id="topo"></div>
@@ -98,9 +98,10 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261215zh"></script>
-<script src="assets/vitrines.js?v=20261215zh"></script>
-<script src="assets/fichas.js?v=20261215zh"></script>
+<script src="assets/sermi.js?v=20261216p"></script>
+<script src="assets/vitrines.js?v=20261216p"></script>
+<script src="assets/fichas.js?v=20261216p"></script>
+<script src="assets/catalogo.js?v=20261216p"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -138,14 +139,21 @@
   $('p-comprar').disabled = !est;
   if (!est) { $('p-retira').textContent = 'Consulte no WhatsApp'; $('p-retira').className = ''; }
   $('p-zap').href = S.ZAP + '?text=' + encodeURIComponent(`Olá! Quero confirmar se esta peça serve no meu veículo: ${p.nome} (cód. ${ficha.sku}).`);
-  $('p-desc').innerHTML = ficha.desc || 'Este produto ainda não tem descrição. Fale com um vendedor no WhatsApp para confirmar a aplicação.';
+  const semDesc = 'Este produto ainda não tem descrição. Fale com um vendedor no WhatsApp para confirmar a aplicação.';
+  $('p-desc').innerHTML = ficha.desc || (ficha.parte === undefined ? semDesc : 'Carregando a descrição...');
 
   // galeria
   const foto = $('foto'), mini = $('miniaturas');
   const fotos = ficha.fotos.length ? ficha.fotos : [p.img];
-  foto.src = fotos[0];
   foto.alt = p.nome;
-  if (fotos.length > 1) mini.innerHTML = fotos.map((f, i) => `<button class="miniatura" type="button" aria-label="Foto ${i + 1}" aria-current="${i === 0}"><img src="${f.replace('w=1000,h=1000', 'w=160,h=160')}" alt="" data-grande="${f}"></button>`).join('');
+  const galeria = (fotos) => { foto.src = fotos[0]; if (fotos.length > 1) mini.innerHTML = fotos.map((f, i) => `<button class="miniatura" type="button" aria-label="Foto ${i + 1}" aria-current="${i === 0}"><img src="${f.replace('w=1000,h=1000', 'w=160,h=160')}" alt="" data-grande="${f}"></button>`).join(''); };
+  galeria(fotos);
+  // descrição e fotos do catálogo completo: um arquivo pequeno por grupo de produtos
+  if (ficha.parte !== undefined) fetch(`assets/fichas/${ficha.parte}.json`).then(r => r.ok ? r.json() : Promise.reject()).then(t => {
+    const [f, desc] = t[p.id];
+    $('p-desc').innerHTML = desc || semDesc;
+    if (f.length) galeria(f.map(x => window.SERMI_CATALOGO.cdn + x));
+  }).catch(() => { $('p-desc').textContent = 'Não deu para carregar a descrição. Atualize a página ou fale com um vendedor no WhatsApp.'; });
   mini.addEventListener('click', e => { const b = e.target.closest('.miniatura'); if (!b) return; mini.querySelectorAll('.miniatura').forEach(x => x.setAttribute('aria-current', x === b)); foto.src = b.querySelector('img').dataset.grande; });
 
   // quantidade
@@ -168,7 +176,7 @@
   const j = por(p.id === 72069 ? 70425 : 72069);
   $('junto').innerHTML = `<a class="junto" href="produto.html?id=${j.id}"><img src="${j.img}" alt=""><span><span>${j.nome}</span><strong>${S.brl(j.preco)}</strong></span></a><button class="btn btn-contorno btn-bloco" type="button" data-comprar="${j.id}">Adicionar junto</button>`;
   $('p-todas').href = $('p-cat').href;
-  const outros = [...new Set([...todos.filter(x => x.cat === p.cat), ...todos])].filter(x => x !== p);
+  const outros = [...new Set([...todos.filter(x => x.cat === p.cat && x.subs?.[0] === p.subs?.[0]), ...todos.filter(x => x.cat === p.cat), ...todos])].filter(x => x !== p && x.est > 0);
   $('relacionados').innerHTML = outros.slice(0, 8).map(x => S.card(x)).join('');
 })();
 </script>

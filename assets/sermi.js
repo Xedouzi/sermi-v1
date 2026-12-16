@@ -43,7 +43,10 @@
     carro: '<path d="M4 28v-5.6c0-1 .7-1.8 1.6-2l7.6-1.6 6.6-6.4c.7-.6 1.6-1 2.6-1h15.3c1 0 2 .4 2.7 1.1l6.4 6.4 8.2 1.6c1 .2 1.7 1 1.7 2V28"/><path d="M4 28h9M24 28h16M51 28h9"/><circle cx="18.5" cy="28" r="5"/><circle cx="45.5" cy="28" r="5"/><path d="M20 18.4h25M31 11.4v7"/>',
     van: '<path d="M4 28V12.5C4 11.1 5.1 10 6.5 10H44c1 0 1.9.5 2.4 1.3l7.2 9.2 4.9 1.6c1 .3 1.5 1.1 1.5 2.1V28"/><path d="M45 11.5V21h9"/><path d="M28 10v18"/><circle cx="16" cy="29" r="5"/><circle cx="48" cy="29" r="5"/>',
     picape: '<path d="M4 28v-6.4c0-.9.6-1.6 1.4-1.8l8.6-2.2 6.4-6.8c.6-.5 1.3-.8 2.1-.8H33c.8 0 1.5.7 1.5 1.5V19H58c1.1 0 2 .9 2 2v7"/><path d="M4 28h7.5M22.5 28h18M51.5 28H60"/><circle cx="17" cy="28" r="5"/><circle cx="46" cy="28" r="5"/><path d="M34.5 19H19.5"/>',
-    caminhao: '<path d="M22 28V8.5C22 7.7 22.7 7 23.5 7h34c.8 0 1.5.7 1.5 1.5V28"/><path d="M22 12h-8.3c-.5 0-1 .2-1.3.6L5.7 20.4c-.5.6-.7 1.3-.7 2V28h3.3"/><path d="M5 21h17"/><path d="M15.7 28h22.6M56.3 28H59"/><circle cx="12" cy="28" r="3.8"/><circle cx="42" cy="28" r="3.8"/><circle cx="52.5" cy="28" r="3.8"/>'
+    caminhao: '<path d="M22 28V8.5C22 7.7 22.7 7 23.5 7h34c.8 0 1.5.7 1.5 1.5V28"/><path d="M22 12h-8.3c-.5 0-1 .2-1.3.6L5.7 20.4c-.5.6-.7 1.3-.7 2V28h3.3"/><path d="M5 21h17"/><path d="M15.7 28h22.6M56.3 28H59"/><circle cx="12" cy="28" r="3.8"/><circle cx="42" cy="28" r="3.8"/><circle cx="52.5" cy="28" r="3.8"/>',
+    onibus: '<path d="M4 28V10.5C4 9.1 5.1 8 6.500 8h49c1.500 0 2.700 1 2.900 2.500L60 21v7"/><path d="M4 28h6.500M20.500 28h22M52.500 28H60"/><path d="M4 19h55.500M15 8v11M26 8v11M37 8v11M48 8v11"/><circle cx="15.500" cy="28.500" r="4.600"/><circle cx="47.500" cy="28.500" r="4.600"/>',
+    carreta: '<path d="M4 7h56v16H4z"/><path d="M15 7v16M26 7v16M37 7v16M48 7v16"/><path d="M14 23v5M52 23v3"/><circle cx="34" cy="29" r="3.800"/><circle cx="43.500" cy="29" r="3.800"/><circle cx="53" cy="29" r="3.800"/><path d="M11 32h6"/>',
+    moto: '<circle cx="14" cy="27" r="7"/><circle cx="50" cy="27" r="7"/><path d="M14 27l9-11h14l5 11H26l-6-7"/><path d="M50 27L41 9h-6M37 16l6-3M17 14h9"/>'
   };
   const veic = (t, cls = '') => `<svg class="${cls}" viewBox="0 0 64 40" aria-hidden="true">${V[t]}</svg>`;
 
@@ -80,7 +83,10 @@
     carro: { nome: 'Carro', mont: { Chevrolet: ['Onix', 'Prisma', 'Celta', 'Corsa', 'Chevette', 'Cruze'], Fiat: ['Uno', 'Palio', 'Argo', 'Mobi', 'Siena'], Ford: ['Ka', 'Fiesta', 'Focus', 'EcoSport'], Volkswagen: ['Gol', 'Polo', 'Golf', 'Jetta', 'Voyage', 'Fox'], Audi: ['A1', 'A3', 'A4'], Toyota: ['Corolla', 'Etios', 'Yaris'], Honda: ['Civic', 'City', 'Fit', 'HR-V'], Hyundai: ['HB20', 'Creta'] } },
     van: { nome: 'Van', mont: { 'Mercedes-Benz': ['Sprinter 313', 'Sprinter 415', 'Sprinter 515'], Renault: ['Master'], Fiat: ['Ducato'], Iveco: ['Daily'], Peugeot: ['Boxer'] } },
     picape: { nome: 'Picape', mont: { Toyota: ['Hilux'], Chevrolet: ['S10', 'Montana'], Ford: ['Ranger', 'F-250'], Volkswagen: ['Amarok', 'Saveiro'], Mitsubishi: ['L200 Triton'], Fiat: ['Toro', 'Strada'] } },
-    caminhao: { nome: 'Caminhão', mont: { 'Mercedes-Benz': ['Accelo', 'Atego', 'Axor', 'Actros', '709', '912', '1620', '1634'], Volvo: ['FH', 'FM', 'VM'], Scania: ['R 450', 'G 420', 'P 310'], Ford: ['Cargo 1722', 'Cargo 2428', 'Cargo 2429', 'Cargo 2622', 'Cargo 3132'], Volkswagen: ['Constellation', 'Delivery', 'Worker'], Iveco: ['Tector', 'Daily', 'Stralis'], DAF: ['XF', 'CF'] } }
+    caminhao: { nome: 'Caminhão', mont: { 'Mercedes-Benz': ['Accelo', 'Atego', 'Axor', 'Actros', '709', '912', '1620', '1634'], Volvo: ['FH', 'FM', 'VM'], Scania: ['R 450', 'G 420', 'P 310'], Ford: ['Cargo 1722', 'Cargo 2428', 'Cargo 2429', 'Cargo 2622', 'Cargo 3132'], Volkswagen: ['Constellation', 'Delivery', 'Worker'], Iveco: ['Tector', 'Daily', 'Stralis'], DAF: ['XF', 'CF'] } },
+    onibus: { nome: 'Ônibus', mont: {} },
+    carreta: { nome: 'Carreta', mont: {} },
+    moto: { nome: 'Moto', mont: {} }
   };
 
   const LOJAS = [
@@ -99,13 +105,32 @@
   const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const estoqueTxt = (n) => n <= 0 ? '<span class="estoque sem">Sem estoque</span>' : n <= 2 ? `<span class="estoque baixo">${n === 1 ? "Última unidade" : "Últimas " + n + " unidades"}</span>` : '<span class="estoque">Em estoque</span>';
 
-  /* Todos os produtos do mock, sem repetir (o id é o código Sermi) */
+  /* Catálogo completo (assets/catalogo.js): monta os produtos e troca as montadoras e modelos do seletor pelos que existem de verdade */
+  const ordem = (a, b) => a.localeCompare(b, 'pt-BR', { numeric: true });
+  function completo(m) {
+    const K = window.SERMI_CATALOGO;
+    if (!K) return;
+    const F = window.SERMI_FICHAS = window.SERMI_FICHAS || {}, mini = K.cdn.replace('w=1000,h=1000', 'w=400,h=400');
+    K.p.forEach(([id, sku, nome, marca, preco, cheio, est, cats, subs, foto, tipos, pos, uni, veic]) => {
+      const v = veic.map(([i, ...a]) => ({ mont: K.modelos[i][0], mod: K.modelos[i][1], tipo: K.modelos[i][2], anos: a }));
+      const p = { vendas: 0, aplica: '', nome, marca, img: foto ? mini + foto : 'assets/logo-sermi.svg', ...m.get(id), id, sku, preco, est, cat: cats[0], cats, subs, tipos, pos, uni: !!uni, veic: v };
+      p.mont = [...new Set(v.map(x => x.mont))];
+      m.set(id, p);
+      if (!F[id]) F[id] = { sku, est, cheio, fotos: foto ? [K.cdn + foto] : [], desc: '', parte: id % K.partes };
+    });
+    Object.values(VEICULOS).forEach(v => { v.mont = {}; });
+    K.modelos.forEach(([mt, md, t]) => { if (!VEICULOS[t]) return; const l = VEICULOS[t].mont[mt] = VEICULOS[t].mont[mt] || []; if (md) l.push(md); });
+    Object.values(VEICULOS).forEach(v => { v.mont = Object.fromEntries(Object.keys(v.mont).sort(ordem).map(k => [k, v.mont[k].sort(ordem)])); });
+  }
+
+  /* Todos os produtos, sem repetir (o id é o código Sermi). Sem o catálogo completo na página, fica só a amostra */
   let lista;
   function catalogo() {
     if (lista) return lista;
     const m = new Map();
     const vitrines = Object.entries(window.SERMI_VITRINES || {}).flatMap(([cat, l]) => l.map(p => ({ ...p, cat })));
     [...PRODUTOS, ...vitrines, ...(window.SERMI_EXTRAS || [])].forEach(p => { if (!m.has(p.id)) m.set(p.id, { tipos: [], mont: [], anos: [], pos: [], vendas: 0, aplica: '', ...p }); });
+    completo(m);
     return (lista = [...m.values()]);
   }
 
@@ -150,9 +175,9 @@
 
   function card(p, compat) {
     const etq = [];
-    if (compat === true) etq.push('<span class="etiqueta etiqueta-verde">Serve no seu veículo</span>');
+    if (compat) etq.push(`<span class="etiqueta ${compat.ok ? 'etiqueta-verde' : 'etiqueta-clara'}">${compat.texto}</span>`);
     if (p.vendas >= 70) etq.push('<span class="etiqueta etiqueta-vermelha">Mais vendido</span>');
-    if (p.tipos.length === 1) etq.push(`<span class="etiqueta etiqueta-clara">${VEICULOS[p.tipos[0]].nome}</span>`);
+    if (p.tipos.length === 1 && !compat) etq.push(`<span class="etiqueta etiqueta-clara">${VEICULOS[p.tipos[0]].nome}</span>`);
     return `<li><article class="produto">
       <a class="produto-foto" href="produto.html?id=${p.id}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="300" height="300"><span class="etiquetas">${etq.join('')}</span></a>
       <div class="produto-info">
@@ -232,7 +257,7 @@
         </div>
       </div>
       <div class="container rodape-base">
-        <span>Seg. a sex., 8h às 18h. Sáb., 8h às 12h.<br>contato@sermi.com.br</span>
+        <span>Seg. a sex., 8h às 18h.<br>contato@sermi.com.br</span>
         <span class="selos"><span class="selo-seg">${ic('cadeado')}Site seguro</span><span class="selo-seg">${ic('escudo')}Compra protegida</span></span>
         <span>Sermi Auto Peças LTDA, desde 1988<br>CNPJ 58.419.227/0001-56, Cravinhos - SP</span>
       </div>
@@ -275,7 +300,7 @@
     const trilho = raiz.querySelector('.trilho');
     const slides = [...trilho.children];
     const pontos = raiz.querySelector('.pontos');
-    let atual = 0, timer;
+    let atual = 0, alvo = null, timer;
     slides.forEach((s, i) => {
       const b = document.createElement('button');
       b.className = 'ponto'; b.type = 'button'; b.setAttribute('aria-label', `Ir para o destaque ${i + 1}`);
@@ -286,10 +311,15 @@
       [...pontos.children].forEach((b, i) => b.setAttribute('aria-current', i === atual));
       raiz.classList.toggle('claro', slides[atual].classList.contains('slide-claro'));
     }
-    function ir(i) { atual = (i + slides.length) % slides.length; trilho.scrollTo({ left: trilho.clientWidth * atual }); marca(); }
+    function ir(i) { atual = (i + slides.length) % slides.length; alvo = atual; trilho.scrollTo({ left: trilho.clientWidth * atual }); marca(); }
     raiz.querySelector('[data-ant]').addEventListener('click', () => { ir(atual - 1); reinicia(); });
     raiz.querySelector('[data-prox]').addEventListener('click', () => { ir(atual + 1); reinicia(); });
-    trilho.addEventListener('scroll', () => { const i = Math.round(trilho.scrollLeft / trilho.clientWidth); if (i !== atual) { atual = i; marca(); } }, { passive: true });
+    // alvo: slide pedido por botão. Até chegar nele a posição não é relida, senão o meio da animação conta como slide errado
+    trilho.addEventListener('scroll', () => {
+      if (alvo !== null) { if (Math.abs(trilho.scrollLeft - alvo * trilho.clientWidth) < 2) alvo = null; return; }
+      const i = Math.round(trilho.scrollLeft / trilho.clientWidth); if (i !== atual) { atual = i; marca(); }
+    }, { passive: true });
+    ['pointerdown', 'touchstart', 'wheel'].forEach((e) => trilho.addEventListener(e, () => { alvo = null; }, { passive: true }));
     function reinicia() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => ir(atual + 1), 6500); }
     raiz.addEventListener('mouseenter', () => clearInterval(timer));
     raiz.addEventListener('mouseleave', reinicia);
@@ -302,15 +332,15 @@
   function cascata({ tipoInicial, montSel, modSel, anoDe, anoAte, aoMudar }) {
     let tipo = tipoInicial || '';
     const opc = (arr, ph) => `<option value="">${ph}</option>` + arr.map((v) => `<option>${v}</option>`).join('');
-    function anos(sel, ph) { const a = []; for (let y = 2026; y >= 1976; y--) a.push(y); sel.innerHTML = opc(a, ph); }
+    function anos(sel, ph) { const a = []; for (let y = 2026; y >= 1960; y--) a.push(y); sel.innerHTML = opc(a, ph); }
     function preencheMont() {
-      const m = tipo ? Object.keys(VEICULOS[tipo].mont) : [...new Set(Object.values(VEICULOS).flatMap((v) => Object.keys(v.mont)))].sort();
+      const m = tipo ? Object.keys(VEICULOS[tipo].mont) : [...new Set(Object.values(VEICULOS).flatMap((v) => Object.keys(v.mont)))].sort(ordem);
       montSel.innerHTML = opc(m, 'Montadora');
       modSel.innerHTML = opc([], 'Modelo'); modSel.disabled = true;
     }
     montSel.addEventListener('change', () => {
       const m = montSel.value;
-      const mods = m ? (tipo ? VEICULOS[tipo].mont[m] || [] : Object.values(VEICULOS).flatMap((v) => v.mont[m] || [])) : [];
+      const mods = m ? (tipo ? VEICULOS[tipo].mont[m] || [] : [...new Set(Object.values(VEICULOS).flatMap((v) => v.mont[m] || []))].sort(ordem)) : [];
       modSel.innerHTML = opc(mods, 'Modelo'); modSel.disabled = !m;
       aoMudar && aoMudar();
     });

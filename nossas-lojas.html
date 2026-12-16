@@ -7,7 +7,7 @@
 <title>Nossas lojas | Sermi Auto Peças</title>
 <meta name="description" content="Endereço, telefone, WhatsApp e mapa das 5 lojas Sermi Auto Peças em Cravinhos, Tambaú, Santa Rosa de Viterbo e Araraquara (SP). Compre no site e retire na loja.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=202612161452">
+<link rel="stylesheet" href="assets/sermi.css?v=202612161612">
 </head>
 <body data-pagina="institucional">
 <div id="topo"></div>
@@ -39,7 +39,7 @@
       <div class="secao-cabeca"><div><h2 id="t-retira">Compre no site, retire na loja</h2><p>Sem frete e sem esperar a transportadora.</p></div></div>
       <div class="nl-retira-grade">
         <ol class="nl-passos" role="list">
-          <li><span class="nl-passo-icone"><span data-icone="carrinho"></span></span><div><span class="nl-passo-n">Passo 1</span><strong>Escolha “Retirar na loja”</strong><p>No carrinho, na hora de calcular o frete.</p></div></li>
+          <li><span class="nl-passo-icone"><span data-icone="carrinho"></span></span><div><span class="nl-passo-n">Passo 1</span><strong>Escolha “Retirar na loja”</strong><p>Ao finalizar a compra, no passo Entrega.</p></div></li>
           <li><span class="nl-passo-icone"><span data-icone="conversa"></span></span><div><span class="nl-passo-n">Passo 2</span><strong>Espere o aviso</strong><p>A loja avisa quando o pedido estiver separado.</p></div></li>
           <li><span class="nl-passo-icone"><span data-icone="loja"></span></span><div><span class="nl-passo-n">Passo 3</span><strong>Passe para buscar</strong><p>Leve um documento com foto e o número do pedido.</p></div></li>
         </ol>
@@ -58,7 +58,7 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=202612161452"></script>
+<script src="assets/sermi.js?v=202612161612"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -83,7 +83,7 @@
         <h2>${l.nome}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</h2>
         ${distancias ? `<p class="nl-dist">A cerca de ${Math.round(distancias[l.nome])} km de você</p>` : ''}
         <p>${S.ic('pin')}<span>${l.end}</span></p>
-        <p>${S.ic('fone')}<a href="tel:${l.fone.replace(/\D/g, '')}">${l.fone}</a></p>
+        <p>${S.ic('fone')}<a href="tel:+55${l.fone.replace(/\D/g, '')}">${l.fone}</a></p>
         <div class="loja-acoes">
           <a class="btn btn-contorno" href="${S.mapa(l.end)}" target="_blank" rel="noopener">${S.ic('pin')}Como chegar</a>
           <a class="btn btn-zap" href="${S.lojaZap(l)}" target="_blank" rel="noopener">${S.ic('conversa')}WhatsApp</a>

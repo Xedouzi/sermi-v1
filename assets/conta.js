@@ -26,12 +26,19 @@
   }));
 
   const TAMANHO = { cpf: [14, 'O CPF tem 11 números.'], cnpj: [18, 'O CNPJ tem 14 caracteres.'], cep: [9, 'O CEP tem 8 números.'], fone: [14, 'Digite o telefone com DDD.'] };
+  /* dígitos verificadores: pega número inventado ou digitado errado */
+  const digito = (v, pesos) => { const r = pesos.reduce((t, p, i) => t + p * (v.charCodeAt(i) - 48), 0) % 11; return r < 2 ? 0 : 11 - r; };
+  const CONFERE = {
+    cpf: t => { const v = so(t), p = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2]; return !/^(\d)\1+$/.test(v) && digito(v, p.slice(1)) === +v[9] && digito(v, p) === +v[10]; },
+    cnpj: t => { const v = t.toUpperCase().replace(/[^0-9A-Z]/g, ''), p = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; return !/^(.)\1+$/.test(v) && digito(v, p.slice(1)) === +v[12] && digito(v, p) === +v[13]; }
+  };
   function erroDe(c) {
     const v = c.value.trim();
     if (!v) return c.required ? c.dataset.vazio || 'Preencha este campo.' : '';
     if (c.type === 'email' && !c.validity.valid) return 'Confira o e-mail. Exemplo: nome@email.com';
     const m = c.dataset.mascara, t = TAMANHO[m];
     if (t && MASCARAS[m](v).length < t[0]) return t[1];
+    if (CONFERE[m] && !CONFERE[m](v)) return `Confira o ${m.toUpperCase()}. Algum número está errado.`;
     return '';
   }
   function marca(c) {

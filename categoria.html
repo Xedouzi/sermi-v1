@@ -7,7 +7,7 @@
 <title>Peças automotivas | Sermi Auto Peças</title>
 <meta name="description" content="Peças para carro, van, picape e caminhão com filtro por montadora, modelo e ano. Retire em uma das 5 lojas Sermi ou receba em casa.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=202612161452">
+<link rel="stylesheet" href="assets/sermi.css?v=202612161612">
 </head>
 <body data-pagina="categoria">
 <div id="topo"></div>
@@ -104,12 +104,12 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=202612161452"></script>
-<script src="assets/sermi.js?v=202612161452"></script>
-<script src="assets/vitrines.js?v=202612161452"></script>
-<script src="assets/fichas.js?v=202612161452"></script>
-<script src="assets/buscador.js?v=202612161452"></script>
-<script src="assets/catalogo.js?v=202612161452"></script>
+<script src="assets/vendidos.js?v=202612161612"></script>
+<script src="assets/sermi.js?v=202612161612"></script>
+<script src="assets/vitrines.js?v=202612161612"></script>
+<script src="assets/fichas.js?v=202612161612"></script>
+<script src="assets/buscador.js?v=202612161612"></script>
+<script src="assets/catalogo.js?v=202612161612"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -148,17 +148,14 @@
   /* O modelo e o ano são conferidos juntos, no mesmo veículo da peça: Gol 2009 a 2013 e Fox 2003 em diante não se misturam.
      4 = modelo e ano certos; 3 = a loja não informa o ano; 2 = a loja só informa a montadora; 1 = universal; 0 = não serve */
   const noAno = (v, ano) => { for (let i = 0; i < v.anos.length; i += 2) if (ano >= v.anos[i] && (!v.anos[i + 1] || ano <= v.anos[i + 1])) return true; return false; };
-  /* óleo e graxa de moto são universais só entre as motos */
-  const soMoto = (p) => p.tipos.length === 1 && p.tipos[0] === 'moto';
-  const modeloDeMoto = () => !!estado.mod && (S.VEICULOS.moto.mont[estado.mont] || []).includes(estado.mod);
   function serve(p, tipo) {
     if (!estado.mont && !estado.ano) return !tipo || p.tipos.includes(tipo) ? 4 : 0;
-    let n = p.uni && estado.uni && (tipo ? p.tipos.includes(tipo) : !soMoto(p) || modeloDeMoto()) ? 1 : 0;
+    let n = p.uni && estado.uni && S.universalServe(p, { tipo, mont: estado.mont, mod: estado.mod }) ? 1 : 0;
     for (const v of p.veic) {
       if (estado.mont && v.mont !== estado.mont) continue;
       if (tipo && v.tipo !== tipo && (v.tipo || !p.tipos.includes(tipo))) continue;
       if (estado.mod && v.mod && v.mod !== estado.mod) continue;
-      if (estado.mod && !v.mod) { n = Math.max(n, 2); continue; }
+      if (estado.mod && !v.mod) { if (S.mesmoPorte(p.tipos, estado.mont, estado.mod)) n = Math.max(n, 2); continue; }
       if (!estado.ano) return 4;
       if (!v.anos.length) { n = Math.max(n, 3); continue; }
       if (noAno(v, +estado.ano)) return 4;
@@ -341,6 +338,7 @@
 
     const titulo = estado.tipo ? `Peças para ${S.VEICULOS[estado.tipo].nome.toLowerCase()}` : estado.q ? `Resultados para “${estado.q}”` : estado.sub.size === 1 ? [...estado.sub][0] : estado.cat.size === 1 ? [...estado.cat][0] : estado.marca.size === 1 ? `Peças ${[...estado.marca][0]}` : 'Todas as peças';
     $('#titulo').textContent = titulo + (estado.mont ? ` ${estado.mont}${estado.mod ? ' ' + estado.mod : ''}${estado.ano ? ' ' + estado.ano : ''}` : '');
+    document.title = $('#titulo').textContent + ' | Sermi Auto Peças';
     $('#trilha-atual').textContent = titulo;
     const certa = estado.q && busca().corrigida;
     $('#corrigida').hidden = !certa;

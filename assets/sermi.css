@@ -409,7 +409,7 @@ p{text-wrap:pretty}
 .opcao-uni{min-height:44px}
 .opcao-uni:hover{background:none}
 .mais-produtos{display:block;margin:1.5rem auto 0}
-.mais-produtos[hidden],.grupo[hidden]{display:none}
+.mais-produtos[hidden],.grupo[hidden],.lateral-card[hidden]{display:none}
 .ver-mais{justify-self:start;margin-top:.3rem;min-height:44px;border:0;background:none;color:var(--vermelho-forte);font-weight:600;font-size:.85rem;cursor:pointer;padding:.2rem .25rem}
 .faixa-preco{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:center}
 .faixa-preco span{color:var(--apoio);font-size:.85rem}

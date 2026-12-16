@@ -123,6 +123,33 @@
     Object.values(VEICULOS).forEach(v => { v.mont = Object.fromEntries(Object.keys(v.mont).sort(ordem).map(k => [k, v.mont[k].sort(ordem)])); });
   }
 
+  /* ---------------- Compatibilidade ----------------
+     Regra única do site. "Universal" vale só entre veículos do mesmo tipo e do mesmo combustível: roda de caminhão não serve em carro. */
+  const tiposDe = (mont, mod) => Object.keys(VEICULOS).filter((t) => VEICULOS[t].mont[mont] && (!mod || VEICULOS[t].mont[mont].includes(mod)));
+  const porte = (t) => t === 'moto' ? 'moto' : ['caminhao', 'onibus', 'carreta'].includes(t) ? 'pesado' : 'leve';
+  /* van e picape que usam mecânica de caminhão */
+  const LEVE_COM_PECA_PESADA = ['Sprinter', 'MB 180D', 'Daily', 'F-250', 'F-350', 'F-1000', 'Marruá', 'D10', 'D20', 'Silverado'];
+  /* carro a diesel é exceção no Brasil; estas picapes e vans pequenas só existem a gasolina, etanol ou flex. Na dúvida, o modelo fica de fora e a peça aparece */
+  const CARRO_DIESEL = ['Compass', 'Renegade', 'Cherokee', 'Pajero', 'Sorento', 'Sportage', 'Carnival', 'Santa Fe', 'TrailBlazer', 'Blazer', 'Veraneio', 'Bonanza', 'Land Cruiser Prado', 'X-Terra', 'Vitara'];
+  const SO_FLEX = ['Strada', 'Saveiro', 'Montana', 'Courier', 'Pampa', 'Hoggar', 'Oroch', 'Corsa Pick-up', 'Chevy 500', 'Doblò', 'Space Van'];
+  const combustivel = (nome) => /diesel|\bs-?10\b|\bdpf\b|\bd600\b|delvac|brutus|top turbo|max turbo|\bc[ik]-?4\b/i.test(nome) ? 'diesel' : /gasolina|etanol|[aá]lcool|\balc\b|\bflex\b|clean gas|fuel special/i.test(nome) ? 'flex' : '';
+  function universalServe(p, { tipo, mont, mod }) {
+    const soMoto = p.tipos.length === 1 && p.tipos[0] === 'moto';
+    if (!tipo && !mont) return !soMoto;
+    let ts = tipo ? [tipo] : tiposDe(mont, mod);
+    if (!tipo && !mod && ts.some((t) => t !== 'moto')) ts = ts.filter((t) => t !== 'moto'); /* Honda sem modelo: carro */
+    if (mod) {
+      const c = combustivel(p.nome);
+      if (c === 'diesel' && (ts.every((t) => t === 'carro') && !CARRO_DIESEL.includes(mod) || SO_FLEX.includes(mod))) return false;
+      if (c === 'flex' && ts.every((t) => porte(t) === 'pesado') && mod !== 'C60') return false;
+      if (ts.some((t) => t === 'picape' || t === 'van')) ts = [...ts, 'carro']; /* óleo e limpeza de carro também são de picape e van */
+    }
+    return p.tipos.some((t) => ts.includes(t));
+  }
+  /* peça que só informa a montadora: de caminhão VW não vai para Gol */
+  const mesmoPorte = (tipos, mont, mod) => !tipos.length || LEVE_COM_PECA_PESADA.includes(mod) || tiposDe(mont, mod).some((t) => tipos.some((x) => porte(x) === porte(t)));
+  const mesmoTipo = (a, b) => a.tipos.some((t) => b.tipos.includes(t));
+
   /* Mais vendidos de verdade (assets/vendidos.js): a ordem vem do ERP. O selo fica nos 20 primeiros */
   const VENDIDOS = () => (window.SERMI_VENDIDOS || {}).ordem || [];
 
@@ -147,6 +174,7 @@
     soma(id, n = 1) {
       const p = catalogo().find(x => x.id === id);
       if (!p) return;
+      if (p.est < 1) return aviso(`${p.nome} está sem estoque.`);
       const l = carrinho.itens(), i = l.find(x => x.id === id);
       if (i) i.qtd = Math.min(p.est, i.qtd + n); else l.push({ id, qtd: Math.min(p.est, n) });
       carrinho.grava(l);
@@ -355,7 +383,7 @@
     return { setTipo(t) { tipo = t; preencheMont(); }, get tipo() { return tipo; } };
   }
 
-  window.Sermi = { catalogo, carrinho, conta, CLIENTE, peca, I, ic, veic, PRODUTOS, VEICULOS, LOJAS, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata, estoqueTxt };
+  window.Sermi = { universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, peca, I, ic, veic, PRODUTOS, VEICULOS, LOJAS, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata, estoqueTxt };
   cabecalho();
   carrinho.conta();
   rodape();

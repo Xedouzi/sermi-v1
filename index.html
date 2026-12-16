@@ -7,7 +7,7 @@
 <title>Sermi Auto Peças | Peças para carro, picape e caminhão</title>
 <meta name="description" content="Peças automotivas, óleos e aditivos para carro, van, picape e caminhão. 5 lojas no interior de SP e entrega para todo o Brasil.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=202612161452">
+<link rel="stylesheet" href="assets/sermi.css?v=202612161612">
 </head>
 <body data-pagina="home">
 <div id="topo"></div>
@@ -146,10 +146,10 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=202612161452"></script>
-<script src="assets/sermi.js?v=202612161452"></script>
-<script src="assets/vitrines.js?v=202612161452"></script>
-<script src="assets/fichas.js?v=202612161452"></script>
+<script src="assets/vendidos.js?v=202612161612"></script>
+<script src="assets/sermi.js?v=202612161612"></script>
+<script src="assets/vitrines.js?v=202612161612"></script>
+<script src="assets/fichas.js?v=202612161612"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -198,7 +198,7 @@
     <div class="loja-info">
       <h3>${l.nome}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</h3>
       <p>${S.ic('pin')}<span>${l.end}</span></p>
-      <p>${S.ic('fone')}<a href="tel:${l.fone.replace(/\D/g, '')}">${l.fone}</a></p>
+      <p>${S.ic('fone')}<a href="tel:+55${l.fone.replace(/\D/g, '')}">${l.fone}</a></p>
       <div class="loja-acoes"><a class="btn btn-contorno" href="${S.mapa(l.end)}" target="_blank" rel="noopener">${S.ic('pin')}Como chegar</a><a class="btn btn-zap" href="${S.lojaZap(l)}" target="_blank" rel="noopener">${S.ic('conversa')}WhatsApp</a></div>
     </div>
   </article>`).join('') + `<article class="loja loja-cta">

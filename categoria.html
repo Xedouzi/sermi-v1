@@ -7,7 +7,7 @@
 <title>Peças automotivas | Sermi Auto Peças</title>
 <meta name="description" content="Peças para carro, van, picape e caminhão com filtro por montadora, modelo e ano. Retire em uma das 5 lojas Sermi ou receba em casa.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261216r">
+<link rel="stylesheet" href="assets/sermi.css?v=20261216s">
 </head>
 <body data-pagina="categoria">
 <div id="topo"></div>
@@ -103,11 +103,11 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=20261216r"></script>
-<script src="assets/sermi.js?v=20261216r"></script>
-<script src="assets/vitrines.js?v=20261216r"></script>
-<script src="assets/fichas.js?v=20261216r"></script>
-<script src="assets/catalogo.js?v=20261216r"></script>
+<script src="assets/vendidos.js?v=20261216s"></script>
+<script src="assets/sermi.js?v=20261216s"></script>
+<script src="assets/vitrines.js?v=20261216s"></script>
+<script src="assets/fichas.js?v=20261216s"></script>
+<script src="assets/catalogo.js?v=20261216s"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -146,9 +146,12 @@
   /* O modelo e o ano são conferidos juntos, no mesmo veículo da peça: Gol 2009 a 2013 e Fox 2003 em diante não se misturam.
      4 = modelo e ano certos; 3 = a loja não informa o ano; 2 = a loja só informa a montadora; 1 = universal; 0 = não serve */
   const noAno = (v, ano) => { for (let i = 0; i < v.anos.length; i += 2) if (ano >= v.anos[i] && (!v.anos[i + 1] || ano <= v.anos[i + 1])) return true; return false; };
+  /* óleo e graxa de moto são universais só entre as motos */
+  const soMoto = (p) => p.tipos.length === 1 && p.tipos[0] === 'moto';
+  const modeloDeMoto = () => !!estado.mod && (S.VEICULOS.moto.mont[estado.mont] || []).includes(estado.mod);
   function serve(p, tipo) {
     if (!estado.mont && !estado.ano) return !tipo || p.tipos.includes(tipo) ? 4 : 0;
-    let n = p.uni && estado.uni && (!tipo || p.tipos.includes(tipo)) ? 1 : 0;
+    let n = p.uni && estado.uni && (tipo ? p.tipos.includes(tipo) : !soMoto(p) || modeloDeMoto()) ? 1 : 0;
     for (const v of p.veic) {
       if (estado.mont && v.mont !== estado.mont) continue;
       if (tipo && v.tipo !== tipo && (v.tipo || !p.tipos.includes(tipo))) continue;

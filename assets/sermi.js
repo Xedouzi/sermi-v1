@@ -65,18 +65,18 @@
   /* ---------------- Dados reais (base 14/12/2026) ---------------- */
   const CDN = 'https://cdn.shoppub.io/cdn-cgi/image/w=600,h=600,q=80,f=auto/sermi/media/';
   const PRODUTOS = [
-    { id: 82798, sku: '82798', nome: 'Kit Coxim Dianteiro Motor Sup/Inf Ford Novo Cargo 1722 2428 2429 2622 3132 R9024', marca: 'Suporte Rei', preco: 119.62, est: 9, cat: 'Motor', tipos: ['caminhao'], mont: ['Ford'], anos: [2012, 2026], aplica: 'Ford Cargo 1722 a 3132', img: CDN + 'migration/4c1853d52dadd6a8ea6f1484a4d280ba69a84d20/68442d62386cc.jpg', pos: ['Dianteiro'], vendas: 1 },
-    { id: 72069, sku: '72069', nome: 'Aditivo Bardahl Combustível Max S10 Diesel 500ml', marca: 'Bardahl', preco: 50.98, est: 899, cat: 'Aditivos', tipos: ['caminhao', 'picape', 'carro', 'van'], mont: [], anos: [], aplica: 'Motores a diesel S10', img: CDN + 'migration/e69535d699671893ee01fb98df0428edd6a48b51/667962673c003.jpg', pos: [], vendas: 93 },
-    { id: 71911, sku: '71911', nome: 'Óleo Motor Mobil Delvac MX Power CI4 15W40 4L', marca: 'Mobil', preco: 189.06, est: 37, cat: 'Lubrificantes', tipos: ['picape', 'caminhao', 'van'], mont: [], anos: [], aplica: 'Diesel leve e pesado', img: CDN + 'uploads/produtos/foto/trcmxtjl/71911-1.png', pos: [], vendas: 80 },
-    { id: 75371, sku: '75371', nome: 'Óleo Motor Lubrax Top Turbo Essencial 15W40 CI4 1L', marca: 'Lubrax', preco: 45.71, est: 17, cat: 'Lubrificantes', tipos: ['picape', 'caminhao', 'van'], mont: [], anos: [], aplica: 'Diesel turbo', img: CDN + 'uploads/produtos/foto/noejmvcl/75371-1.png', pos: [], vendas: 70 },
-    { id: 78809, sku: '78809', nome: 'Roda Alumínio 22.5 Forjada Alto Brilho 10 Furos Polida Ext/Int', marca: 'Roadline', preco: 1529.5, est: 8, cat: 'Rodas de Caminhão', tipos: ['caminhao'], mont: ['Mercedes-Benz', 'Volvo', 'Scania', 'Volkswagen'], anos: [2000, 2026], aplica: 'Cubo 10 furos', img: CDN + 'migration/c826f30d2876fb6c440756ec6c8de84154971bc9/663b80c728269.jpg', pos: [], vendas: 40 },
-    { id: 82730, sku: '82730', nome: 'Espelho Retrovisor Completo Lado Esquerdo Ford Cargo 1215 a 4030 98/08', marca: 'Bepo', preco: 442.12, est: 1, cat: 'Cabine', tipos: ['caminhao'], mont: ['Ford'], anos: [1998, 2008], aplica: 'Ford Cargo 1998 a 2008', img: CDN + 'migration/6707357e4ef9046db9d65583042144960e2f9e08/6856a54d0b311.jpg', pos: ['Esquerdo'], vendas: 12 },
-    { id: 70425, sku: '70425', nome: 'Graxa Rolamento Evora Lith Blue 1kg', marca: 'Evora', preco: 55.39, est: 20, cat: 'Lubrificantes', tipos: ['carro', 'picape', 'caminhao', 'van'], mont: [], anos: [], aplica: 'Rolamentos e chassi', img: CDN + 'migration/c3e19ffb2b44c7ae72c51118c074920d2deefa79/608c3416011dc.jpg', pos: [], vendas: 35 },
-    { id: 83062, sku: '83062', nome: 'Placa Painel Comando Climatizador Bepo Revolution 12v/24v', marca: 'Bepo', preco: 180.6, est: 6, cat: 'Climatização', tipos: ['caminhao'], mont: ['Mercedes-Benz', 'Scania', 'Volvo', 'Volkswagen'], anos: [2010, 2026], aplica: 'Climatizador Bepo Revolution', img: CDN + 'uploads/produtos/foto/ondqsoqk/file.png', pos: [], vendas: 18 },
-    { id: 1460, sku: '01460', nome: 'Pastilha de Freio Dianteira Mercedes-Benz 709 912', marca: 'Sermi', preco: 75.48, est: 2, cat: 'Freios', tipos: ['caminhao'], mont: ['Mercedes-Benz'], anos: [1987, 2012], aplica: 'Mercedes-Benz 709 e 912', img: CDN + 'migration/d37eb2e6a8d8a5c64834505e6bb73ae5113d0586/611ac672a56bb.jpg', pos: ['Dianteiro'], vendas: 10 },
-    { id: 57230, sku: '57230', nome: 'Bomba d’Água Chevrolet Chevette Marajó Chevy 1976 em diante', marca: 'Indisa', preco: 156.87, est: 1, cat: 'Arrefecimento', tipos: ['carro', 'picape'], mont: ['Chevrolet'], anos: [1976, 1994], aplica: 'Chevette, Marajó e Chevy 500', img: CDN + 'migration/16bfb19d8c66643bf6b0610f33ebfdd215e53025/67addc69ef818.jpg', pos: [], vendas: 22 },
-    { id: 71362, sku: '71362', nome: 'Kit Embreagem Dupla DSG Audi A1 A3 Golf Jetta 1.4 TFSI', marca: 'LuK', preco: 4444.74, est: 1, cat: 'Embreagem', tipos: ['carro'], mont: ['Audi', 'Volkswagen'], anos: [2010, 2020], aplica: 'Audi A1/A3, VW Golf e Jetta 1.4 TFSI', img: CDN + 'migration/8545e4bf143a36f347bd91790f318a57d2f9cf5e/656723697b178.jpg', pos: [], vendas: 50 },
-    { id: 74740, sku: '74740', nome: 'Suporte Tanque Combustível 300L Mercedes-Benz Axor/Ônibus Esquerdo com Cinta', marca: 'Bepo', preco: 487.41, est: 1, cat: 'Tanques', tipos: ['caminhao'], mont: ['Mercedes-Benz'], anos: [2005, 2026], aplica: 'Mercedes-Benz Axor e ônibus', img: CDN + 'migration/aaf78cc14d3470e5ab41f7ae52c60d31806ae25c/63b889e735040.jpg', pos: ['Esquerdo'], vendas: 15 }
+    { id: 82798, sku: '82798', nome: 'Kit Coxim Dianteiro Motor Sup/Inf Ford Novo Cargo 1722 2428 2429 2622 3132 R9024', marca: 'Suporte Rei', preco: 119.62, est: 9, cat: 'Motor', tipos: ['caminhao'], mont: ['Ford'], anos: [2012, 2026], aplica: 'Ford Cargo 1722 a 3132', img: CDN + 'migration/4c1853d52dadd6a8ea6f1484a4d280ba69a84d20/68442d62386cc.jpg', pos: ['Dianteiro'], vendas: 0 },
+    { id: 72069, sku: '72069', nome: 'Aditivo Bardahl Combustível Max S10 Diesel 500ml', marca: 'Bardahl', preco: 50.98, est: 899, cat: 'Aditivos', tipos: ['caminhao', 'picape', 'carro', 'van'], mont: [], anos: [], aplica: 'Motores a diesel S10', img: CDN + 'migration/e69535d699671893ee01fb98df0428edd6a48b51/667962673c003.jpg', pos: [], vendas: 0 },
+    { id: 71911, sku: '71911', nome: 'Óleo Motor Mobil Delvac MX Power CI4 15W40 4L', marca: 'Mobil', preco: 189.06, est: 37, cat: 'Lubrificantes', tipos: ['picape', 'caminhao', 'van'], mont: [], anos: [], aplica: 'Diesel leve e pesado', img: CDN + 'uploads/produtos/foto/trcmxtjl/71911-1.png', pos: [], vendas: 0 },
+    { id: 75371, sku: '75371', nome: 'Óleo Motor Lubrax Top Turbo Essencial 15W40 CI4 1L', marca: 'Lubrax', preco: 45.71, est: 17, cat: 'Lubrificantes', tipos: ['picape', 'caminhao', 'van'], mont: [], anos: [], aplica: 'Diesel turbo', img: CDN + 'uploads/produtos/foto/noejmvcl/75371-1.png', pos: [], vendas: 0 },
+    { id: 78809, sku: '78809', nome: 'Roda Alumínio 22.5 Forjada Alto Brilho 10 Furos Polida Ext/Int', marca: 'Roadline', preco: 1529.5, est: 8, cat: 'Rodas de Caminhão', tipos: ['caminhao'], mont: ['Mercedes-Benz', 'Volvo', 'Scania', 'Volkswagen'], anos: [2000, 2026], aplica: 'Cubo 10 furos', img: CDN + 'migration/c826f30d2876fb6c440756ec6c8de84154971bc9/663b80c728269.jpg', pos: [], vendas: 0 },
+    { id: 82730, sku: '82730', nome: 'Espelho Retrovisor Completo Lado Esquerdo Ford Cargo 1215 a 4030 98/08', marca: 'Bepo', preco: 442.12, est: 1, cat: 'Cabine', tipos: ['caminhao'], mont: ['Ford'], anos: [1998, 2008], aplica: 'Ford Cargo 1998 a 2008', img: CDN + 'migration/6707357e4ef9046db9d65583042144960e2f9e08/6856a54d0b311.jpg', pos: ['Esquerdo'], vendas: 0 },
+    { id: 70425, sku: '70425', nome: 'Graxa Rolamento Evora Lith Blue 1kg', marca: 'Evora', preco: 55.39, est: 20, cat: 'Lubrificantes', tipos: ['carro', 'picape', 'caminhao', 'van'], mont: [], anos: [], aplica: 'Rolamentos e chassi', img: CDN + 'migration/c3e19ffb2b44c7ae72c51118c074920d2deefa79/608c3416011dc.jpg', pos: [], vendas: 0 },
+    { id: 83062, sku: '83062', nome: 'Placa Painel Comando Climatizador Bepo Revolution 12v/24v', marca: 'Bepo', preco: 180.6, est: 6, cat: 'Climatização', tipos: ['caminhao'], mont: ['Mercedes-Benz', 'Scania', 'Volvo', 'Volkswagen'], anos: [2010, 2026], aplica: 'Climatizador Bepo Revolution', img: CDN + 'uploads/produtos/foto/ondqsoqk/file.png', pos: [], vendas: 0 },
+    { id: 1460, sku: '01460', nome: 'Pastilha de Freio Dianteira Mercedes-Benz 709 912', marca: 'Sermi', preco: 75.48, est: 2, cat: 'Freios', tipos: ['caminhao'], mont: ['Mercedes-Benz'], anos: [1987, 2012], aplica: 'Mercedes-Benz 709 e 912', img: CDN + 'migration/d37eb2e6a8d8a5c64834505e6bb73ae5113d0586/611ac672a56bb.jpg', pos: ['Dianteiro'], vendas: 0 },
+    { id: 57230, sku: '57230', nome: 'Bomba d’Água Chevrolet Chevette Marajó Chevy 1976 em diante', marca: 'Indisa', preco: 156.87, est: 1, cat: 'Arrefecimento', tipos: ['carro', 'picape'], mont: ['Chevrolet'], anos: [1976, 1994], aplica: 'Chevette, Marajó e Chevy 500', img: CDN + 'migration/16bfb19d8c66643bf6b0610f33ebfdd215e53025/67addc69ef818.jpg', pos: [], vendas: 0 },
+    { id: 71362, sku: '71362', nome: 'Kit Embreagem Dupla DSG Audi A1 A3 Golf Jetta 1.4 TFSI', marca: 'LuK', preco: 4444.74, est: 1, cat: 'Embreagem', tipos: ['carro'], mont: ['Audi', 'Volkswagen'], anos: [2010, 2020], aplica: 'Audi A1/A3, VW Golf e Jetta 1.4 TFSI', img: CDN + 'migration/8545e4bf143a36f347bd91790f318a57d2f9cf5e/656723697b178.jpg', pos: [], vendas: 0 },
+    { id: 74740, sku: '74740', nome: 'Suporte Tanque Combustível 300L Mercedes-Benz Axor/Ônibus Esquerdo com Cinta', marca: 'Bepo', preco: 487.41, est: 1, cat: 'Tanques', tipos: ['caminhao'], mont: ['Mercedes-Benz'], anos: [2005, 2026], aplica: 'Mercedes-Benz Axor e ônibus', img: CDN + 'migration/aaf78cc14d3470e5ab41f7ae52c60d31806ae25c/63b889e735040.jpg', pos: ['Esquerdo'], vendas: 0 }
   ];
 
   const VEICULOS = {
@@ -123,6 +123,9 @@
     Object.values(VEICULOS).forEach(v => { v.mont = Object.fromEntries(Object.keys(v.mont).sort(ordem).map(k => [k, v.mont[k].sort(ordem)])); });
   }
 
+  /* Mais vendidos de verdade (assets/vendidos.js): a ordem vem do ERP. O selo fica nos 20 primeiros */
+  const VENDIDOS = () => (window.SERMI_VENDIDOS || {}).ordem || [];
+
   /* Todos os produtos, sem repetir (o id é o código Sermi). Sem o catálogo completo na página, fica só a amostra */
   let lista;
   function catalogo() {
@@ -131,6 +134,7 @@
     const vitrines = Object.entries(window.SERMI_VITRINES || {}).flatMap(([cat, l]) => l.map(p => ({ ...p, cat })));
     [...PRODUTOS, ...vitrines, ...(window.SERMI_EXTRAS || [])].forEach(p => { if (!m.has(p.id)) m.set(p.id, { tipos: [], mont: [], anos: [], pos: [], vendas: 0, aplica: '', ...p }); });
     completo(m);
+    VENDIDOS().forEach((id, i, l) => { if (m.has(id)) m.get(id).vendas = l.length - i; });
     return (lista = [...m.values()]);
   }
 
@@ -176,7 +180,7 @@
   function card(p, compat) {
     const etq = [];
     if (compat) etq.push(`<span class="etiqueta ${compat.ok ? 'etiqueta-verde' : 'etiqueta-clara'}">${compat.texto}</span>`);
-    if (p.vendas >= 70) etq.push('<span class="etiqueta etiqueta-vermelha">Mais vendido</span>');
+    if (VENDIDOS().slice(0, 20).includes(p.id)) etq.push('<span class="etiqueta etiqueta-vermelha">Mais vendido</span>');
     if (p.tipos.length === 1 && !compat) etq.push(`<span class="etiqueta etiqueta-clara">${VEICULOS[p.tipos[0]].nome}</span>`);
     return `<li><article class="produto">
       <a class="produto-foto" href="produto.html?id=${p.id}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="300" height="300"><span class="etiquetas">${etq.join('')}</span></a>

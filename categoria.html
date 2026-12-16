@@ -7,7 +7,7 @@
 <title>Peças automotivas | Sermi Auto Peças</title>
 <meta name="description" content="Peças para carro, van, picape e caminhão com filtro por montadora, modelo e ano. Retire em uma das 5 lojas Sermi ou receba em casa.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=20261216q">
+<link rel="stylesheet" href="assets/sermi.css?v=20261216r">
 </head>
 <body data-pagina="categoria">
 <div id="topo"></div>
@@ -39,7 +39,7 @@
           <div class="campo"><label for="v-mod">Modelo</label><select class="select" id="v-mod" disabled></select></div>
           <div class="campo"><label for="v-ano">Ano</label><select class="select" id="v-ano"></select></div>
         </div>
-        <label class="opcao opcao-uni"><input type="checkbox" id="v-uni"><span>Mostrar também os universais</span></label>
+        <label class="opcao opcao-uni"><input type="checkbox" id="v-uni"><span>Mostrar os universais no fim da lista</span></label>
       </div>
 
       <details class="grupo" open data-grupo="cat">
@@ -103,10 +103,11 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=20261216q"></script>
-<script src="assets/vitrines.js?v=20261216q"></script>
-<script src="assets/fichas.js?v=20261216q"></script>
-<script src="assets/catalogo.js?v=20261216q"></script>
+<script src="assets/vendidos.js?v=20261216r"></script>
+<script src="assets/sermi.js?v=20261216r"></script>
+<script src="assets/vitrines.js?v=20261216r"></script>
+<script src="assets/fichas.js?v=20261216r"></script>
+<script src="assets/catalogo.js?v=20261216r"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -134,7 +135,7 @@
     mod: url.get('modelo') || '',
     ano: url.get('ano') || '',
     q: url.get('q') || '',
-    cat: catsUrl, sub: subsUrl, marca: new Set(marcasUrl), uni: url.get('universais') === '1', disp: new Set(), pos: new Set(),
+    cat: catsUrl, sub: subsUrl, marca: new Set(marcasUrl), uni: url.get('universais') !== '0', disp: new Set(), pos: new Set(),
     min: '', max: '', ordem: 'rel'
   };
   if (estado.q) $('#q').value = estado.q;
@@ -144,10 +145,10 @@
   const faixa = () => estado.min !== '' && estado.max !== '' && +estado.min > +estado.max ? [estado.max, estado.min] : [estado.min, estado.max];
   /* O modelo e o ano são conferidos juntos, no mesmo veículo da peça: Gol 2009 a 2013 e Fox 2003 em diante não se misturam.
      4 = modelo e ano certos; 3 = a loja não informa o ano; 2 = a loja só informa a montadora; 1 = universal; 0 = não serve */
+  const noAno = (v, ano) => { for (let i = 0; i < v.anos.length; i += 2) if (ano >= v.anos[i] && (!v.anos[i + 1] || ano <= v.anos[i + 1])) return true; return false; };
   function serve(p, tipo) {
     if (!estado.mont && !estado.ano) return !tipo || p.tipos.includes(tipo) ? 4 : 0;
-    if (p.uni) return estado.uni && (!tipo || p.tipos.includes(tipo)) ? 1 : 0;
-    let n = 0;
+    let n = p.uni && estado.uni && (!tipo || p.tipos.includes(tipo)) ? 1 : 0;
     for (const v of p.veic) {
       if (estado.mont && v.mont !== estado.mont) continue;
       if (tipo && v.tipo !== tipo && (v.tipo || !p.tipos.includes(tipo))) continue;
@@ -155,15 +156,41 @@
       if (estado.mod && !v.mod) { n = Math.max(n, 2); continue; }
       if (!estado.ano) return 4;
       if (!v.anos.length) { n = Math.max(n, 3); continue; }
-      for (let i = 0; i < v.anos.length; i += 2) if (+estado.ano >= v.anos[i] && (!v.anos[i + 1] || +estado.ano <= v.anos[i + 1])) return 4;
+      if (noAno(v, +estado.ano)) return 4;
     }
     return n;
   }
   const textos = new Map();
   const texto = (p) => { if (!textos.has(p)) textos.set(p, norm(`${p.nome} ${p.marca} ${p.sku} ${p.cats.join(' ')} ${p.subs.join(' ')} ${p.veic.map(v => v.mont + ' ' + v.mod).join(' ')}`)); return textos.get(p); };
+
+  /* ---------- Busca ----------
+     Nome de carro ou montadora vale só como palavra inteira ("gol" não traz Golf). O resto vale em qualquer parte do nome,
+     do código ou da descrição (assets/busca.js). Ano junto de um carro ("gol 2012") confere a faixa de anos daquele carro. */
+  const APELIDO = { vw: 'volkswagen', volks: 'volkswagen', gm: 'chevrolet', mb: 'mercedes', mercedez: 'mercedes' };
+  const CARROS = new Set(((window.SERMI_CATALOGO || {}).modelos || []).flatMap(([mt, md]) => norm(`${mt} ${md}`).match(/[a-z]{2,}/g) || []));
+  const inteira = (t) => new RegExp(`(?<![a-z])${t}(?![a-z])`);
+  const termos = norm(estado.q).split(/\s+/).filter(Boolean).map((t) => {
+    const a = APELIDO[t] || t, carro = /^[a-z]+$/.test(a) && CARROS.has(a);
+    return { t, ano: /^(19|20)\d\d$/.test(t) ? +t : 0, carro, rx: carro ? [inteira(a), ...(a === t ? [] : [inteira(t)])] : null, partes: t.match(/[a-z0-9]+/g) || [] };
+  });
+  const dosCarros = termos.filter((x) => x.carro);
+  const desc = (p) => ` ${(window.SERMI_BUSCA || {})[p.id] || ''}`;
+  /* 2 = achou no nome, código, categoria ou veículo; 1 = só na descrição; 0 = não achou */
+  function acerta(p, x) {
+    const t = texto(p), d = desc(p);
+    if (x.ano && dosCarros.length) {
+      const v = p.veic.filter((y) => { const s = norm(`${y.mont} ${y.mod}`); return dosCarros.every((c) => c.rx.some((r) => r.test(s))); });
+      if (v.length) return v.some((y) => !y.anos.length || noAno(y, x.ano)) ? 2 : 0;
+    }
+    if (x.carro) return x.rx.some((r) => r.test(t)) ? 2 : x.rx.some((r) => r.test(d)) ? 1 : 0;
+    if (t.includes(x.t)) return 2;
+    return x.partes.length && x.partes.every((s) => d.includes(/^[a-z]+$/.test(s) ? ' ' + s : s)) ? 1 : 0;
+  }
+  const notas = new Map();
+  const nota = (p) => { if (!notas.has(p)) notas.set(p, Math.min(2, ...termos.map((x) => acerta(p, x)))); return notas.get(p); };
   const regras = {
     veic: (p) => serve(p, estado.tipo) > 0,
-    q: (p) => !estado.q || norm(estado.q).split(/\s+/).every(t => texto(p).includes(t)),
+    q: (p) => !estado.q || nota(p) > 0,
     cat: (p) => !estado.cat.size || p.cats.some(c => estado.cat.has(c)),
     /* a subcategoria só aperta o departamento dela; os outros departamentos marcados continuam inteiros */
     sub: (p) => !estado.sub.size || p.subs.some(s => estado.sub.has(s)) || p.cats.some(c => estado.cat.has(c) && !(ARVORE[c] || []).some(s => estado.sub.has(s))),
@@ -190,7 +217,7 @@
   function renderTipos() {
     const base = filtra('veic');
     tiposEl.innerHTML = Object.entries(S.VEICULOS).map(([k, v]) => {
-      const n = base.filter(p => serve(p, k)).length;
+      const n = base.filter(p => serve(p, k) > 1).length;
       return `<button class="tipo-chip" type="button" data-tipo="${k}" aria-pressed="${estado.tipo === k}">${S.veic(k)}${v.nome}<span class="n">${n}</span></button>`;
     }).join('');
   }
@@ -284,8 +311,8 @@
   }
   $('#aplicados').addEventListener('click', (e) => { const b = e.target.closest('.aplicado'); if (b) remove(b.dataset.g, b.dataset.v); });
   $('#limpar-tudo').addEventListener('click', () => {
-    Object.assign(estado, { tipo: '', mont: '', mod: '', ano: '', q: '', min: '', max: '', uni: false });
-    $('#v-uni').checked = false;
+    Object.assign(estado, { tipo: '', mont: '', mod: '', ano: '', q: '', min: '', max: '', uni: true });
+    $('#v-uni').checked = true;
     ['cat', 'sub', 'marca', 'disp', 'pos'].forEach(g => estado[g].clear());
     $('#q').value = ''; pMin.value = pMax.value = ''; $('#v-ano').value = ''; casc.setTipo(''); render();
   });
@@ -300,7 +327,7 @@
   document.addEventListener('keydown', (e) => e.key === 'Escape' && gaveta(false));
 
   /* ---------- Render ---------- */
-  const peso = (p) => (estado.mont || estado.ano ? serve(p, estado.tipo) * 1e6 : 0) + (p.est > 0 ? 1e4 : 0) + p.vendas;
+  const peso = (p) => (estado.mont || estado.ano ? serve(p, estado.tipo) * 1e6 : 0) + (estado.q ? nota(p) * 1e5 : 0) + (p.est > 0 ? 1e4 : 0) + p.vendas;
   const selo = (p) => {
     if (!estado.mont && !estado.ano) return null;
     const n = serve(p, estado.tipo);
@@ -316,7 +343,10 @@
   function render() {
     const chave = JSON.stringify(estado, (k, v) => v instanceof Set ? [...v] : v);
     if (chave !== anterior) { anterior = chave; mostra = PAGINA; }
-    const res = filtra().sort(ordenar[estado.ordem]);
+    /* universal vai sempre para o fim, em qualquer ordenação */
+    const porVeiculo = estado.mont || estado.ano, uni = new Set(porVeiculo ? TODOS.filter((p) => serve(p, estado.tipo) === 1) : []);
+    const res = filtra().sort((a, b) => uni.has(a) - uni.has(b) || ordenar[estado.ordem](a, b));
+    const nUni = res.filter((p) => uni.has(p)).length, nCerto = res.length - nUni;
     renderTipos();
     opcoes('cat', CATS, p => p.cats);
     const subs = [...estado.cat].flatMap(c => ARVORE[c] || []);
@@ -332,7 +362,7 @@
     $('#titulo').textContent = titulo + (estado.mont ? ` ${estado.mont}${estado.mod ? ' ' + estado.mod : ''}${estado.ano ? ' ' + estado.ano : ''}` : '');
     $('#trilha-atual').textContent = titulo;
     $('#ver-resultados').textContent = `Ver ${res.length} ${res.length === 1 ? 'resultado' : 'resultados'}`;
-    $('#contagem').innerHTML =`<strong>${res.length}</strong> ${res.length === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
+    $('#contagem').innerHTML = nUni ? `<strong>${nCerto}</strong> ${nCerto === 1 ? 'produto' : 'produtos'} para o veículo e <strong>${nUni}</strong> ${nUni === 1 ? 'universal' : 'universais'}` : `<strong>${res.length}</strong> ${res.length === 1 ? 'produto encontrado' : 'produtos encontrados'}`;
     $('#abrir-filtros').lastChild.textContent = n ? `Filtros (${n})` : 'Filtros';
 
     const lista = $('#resultados');
@@ -342,10 +372,16 @@
     $('#desfaz')?.addEventListener('click', () => { const ult = [...document.querySelectorAll('.aplicado')].pop(); ult && ult.click(); });
 
     const u = new URLSearchParams();
-    if (estado.tipo) u.set('tipo', estado.tipo); if (estado.mont) u.set('montadora', estado.mont); if (estado.mod) u.set('modelo', estado.mod); if (estado.ano) u.set('ano', estado.ano); if (estado.q) u.set('q', estado.q); if (estado.uni) u.set('universais', '1'); ['cat', 'sub', 'marca'].forEach(g => estado[g].forEach(v => u.append(g, v)));
+    if (estado.tipo) u.set('tipo', estado.tipo); if (estado.mont) u.set('montadora', estado.mont); if (estado.mod) u.set('modelo', estado.mod); if (estado.ano) u.set('ano', estado.ano); if (estado.q) u.set('q', estado.q); if (!estado.uni) u.set('universais', '0'); ['cat', 'sub', 'marca'].forEach(g => estado[g].forEach(v => u.append(g, v)));
     history.replaceState(null, '', u.toString() ? '?' + u : location.pathname);
   }
-  render();
+  /* a descrição só é baixada quando há busca; se falhar, a busca segue pelo nome, código e veículo */
+  if (!estado.q) return render();
+  $('#contagem').textContent = 'Buscando...';
+  const s = document.createElement('script');
+  s.src = 'assets/busca.js' + (($('script[src*="catalogo.js"]') || {}).src || '').replace(/^[^?]*/, '');
+  s.onload = s.onerror = render;
+  document.head.append(s);
 })();
 </script>
 </body>

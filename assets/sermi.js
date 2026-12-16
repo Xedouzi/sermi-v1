@@ -117,6 +117,7 @@
       p.mont = [...new Set(v.map(x => x.mont))];
       m.set(id, p);
       if (!F[id]) F[id] = { sku, est, cheio, fotos: foto ? [K.cdn + foto] : [], desc: '', parte: id % K.partes };
+      else if (!F[id].desc) F[id].parte = id % K.partes; /* ficha fixa sem texto: a descrição vem do catálogo */
     });
     Object.values(VEICULOS).forEach(v => { v.mont = {}; });
     K.modelos.forEach(([mt, md, t]) => { if (!VEICULOS[t]) return; const l = VEICULOS[t].mont[mt] = VEICULOS[t].mont[mt] || []; if (md) l.push(md); });

@@ -8,7 +8,7 @@ window.SERMI_VITRINES = {
    "preco": 514.61,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/aoefbvyd/71595-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-diesel-lubrax-top-turbo-essencial-15w40-balde-20-litros-71595/",
-   "est": 43,
+   "est": 38,
    "tipos": [
     "caminhao"
    ],
@@ -31,7 +31,7 @@ window.SERMI_VITRINES = {
    "preco": 52.55,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/sgkuhpep/63714-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-mobil-5w30-api-sm-sn-alta-performance-1-litro/",
-   "est": 203,
+   "est": 165,
    "tipos": [
     "carro"
    ],
@@ -82,7 +82,7 @@ window.SERMI_VITRINES = {
    "preco": 45.09,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
    "href": "https://www.sermi.com.br/produto/oleo-motor-5w30-mobil-super-sintetico-api-sp-multimarcas-76139/",
-   "est": 264,
+   "est": 144,
    "tipos": [
     "carro",
     "van",
@@ -99,10 +99,10 @@ window.SERMI_VITRINES = {
    "id": 9781,
    "nome": "Óleo Hidráulico 68 Vr Ectron 20L",
    "marca": "Ectron",
-   "preco": 394.74,
+   "preco": 391.69,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/lxlfxsdb/file.png",
    "href": "https://www.sermi.com.br/produto/oleo-hidraulico-ectron-iso-68-vr-lub-balde-20-litros/",
-   "est": 0,
+   "est": 56,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -272,7 +272,7 @@ window.SERMI_VITRINES = {
    "preco": 30.17,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/329df0ece6186e394d2c5ad792d72d6df1366682/667590051467b.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-bardahl-proal-combustivel-alcool-etanol-limpa-bico-motor-200ml-78209/",
-   "est": 5,
+   "est": 4,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -306,7 +306,7 @@ window.SERMI_VITRINES = {
    "preco": 110.34,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/87d6a4fcf88e8db91a794eeff927a74bfaa1b8f8/64b836bb86dc5.jpg",
    "href": "https://www.sermi.com.br/produto/pacote-de-rebite-aluminio-10x14-para-lona-de-freio-linha-pesada-caminhoes-71623/",
-   "est": 3,
+   "est": 2,
    "tipos": [
     "caminhao"
    ],
@@ -871,7 +871,7 @@ window.SERMI_VITRINES = {
    "preco": 508.06,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/5bf39638a24abd54ae8071c7c8e5dd6194b65946/6336f1efe1210.jpg",
    "href": "https://www.sermi.com.br/produto/roda-de-aco-disco-aro-17-5-pneu-215-75r-sem-camara-6-furos/",
-   "est": 7,
+   "est": 6,
    "tipos": [
     "caminhao"
    ],

@@ -251,7 +251,7 @@
           </div></li>`).join('')}</ul>
         <div class="gc-fim">
           <p class="gc-total"><span>Total no Pix</span><strong>${brl(pix)}</strong></p>
-          <p class="gc-cartao">No cartão, ${brl(cheio)} em até 6x sem juros. Frete calculado na entrega.</p>
+          <p class="gc-cartao">No cartão, ${brl(cheio)} em até 6x sem juros. Frete calculado pelo CEP.</p>
           <a class="btn btn-primario" href="finalizar.html">Finalizar compra</a>
           <div class="gc-outros"><a class="btn btn-contorno" href="carrinho.html">Ver carrinho</a><button class="btn btn-contorno gc-segue" type="button">Continuar comprando</button></div>
         </div>`;

@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/logo-sermi.svg">
 <link rel="preconnect" href="https://cdn.shoppub.io">
 <link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/sermi.css?v=202612171740">
+<link rel="stylesheet" href="assets/sermi.css?v=202612171825">
 </head>
 <body data-pagina="carrinho">
 <div id="topo"></div>
@@ -26,10 +26,10 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=202612171740"></script>
-<script src="assets/vitrines.js?v=202612171740"></script>
-<script src="assets/fichas.js?v=202612171740"></script>
-<script src="assets/catalogo.js?v=202612171740"></script>
+<script src="assets/sermi.js?v=202612171825"></script>
+<script src="assets/vitrines.js?v=202612171825"></script>
+<script src="assets/fichas.js?v=202612171825"></script>
+<script src="assets/catalogo.js?v=202612171825"></script>
 <script>
 (function () {
   const S = window.Sermi, F = window.SERMI_FICHAS, alvo = document.getElementById('carrinho');
@@ -54,7 +54,7 @@
         <dl>
           <div><dt>${n} ${n === 1 ? 'item' : 'itens'}</dt><dd>${S.brl(cheio)}</dd></div>
           <div><dt>Desconto no Pix</dt><dd>- ${S.brl(cheio - pix)}</dd></div>
-          <div><dt>Frete</dt><dd>Calculado na entrega</dd></div>
+          <div><dt>Frete</dt><dd>Calculado pelo CEP</dd></div>
           <div class="ca-soma"><dt>Total no Pix</dt><dd>${S.brl(pix)}</dd></div>
         </dl>
         <p>No cartão, ${S.brl(cheio)} em até 6x sem juros.</p>

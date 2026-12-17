@@ -7,7 +7,7 @@
 <title>Quem somos | Sermi Auto Peças</title>
 <meta name="description" content="Desde 1988 em Cravinhos (SP), a Sermi vende peças para carro, picape, van e caminhão. 5 lojas no interior de SP e entrega para todo o Brasil.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=202612170810">
+<link rel="stylesheet" href="assets/sermi.css?v=202612171605">
 </head>
 <body data-pagina="institucional">
 <div id="topo"></div>
@@ -22,7 +22,6 @@
       </ol>
       <div class="qs-hero">
         <div class="qs-hero-texto">
-          <div class="qs-pecas" aria-hidden="true"><span data-peca="engrenagem"></span><span data-peca="vela"></span><span data-peca="engrenagem"></span></div>
           <h1 id="t-quem">Peças para quem roda, desde 1988</h1>
           <p>Cinco lojas no interior de SP e entrega para todo o Brasil.</p>
           <div class="qs-acoes">
@@ -48,8 +47,8 @@
   <!-- Linha do tempo -->
   <section class="secao secao-nevoa" aria-labelledby="t-historia">
     <div class="container">
-      <div class="secao-cabeca"><div><h2 id="t-historia">Nossa história</h2><p>De uma loja em Cravinhos a peças para o Brasil inteiro.</p></div><span class="qs-peca-titulo" data-peca="disco"></span></div>
-      <ol class="qs-linha">
+      <div class="secao-cabeca"><div><h2 id="t-historia">Nossa história</h2><p>De uma loja em Cravinhos a peças para o Brasil inteiro.</p></div></div>
+      <ol class="qs-linha" data-swiper>
         <li><span class="qs-ano">1988</span><strong>Primeira loja</strong><p>A Sermi abre em Cravinhos, no interior de São Paulo.</p></li>
         <li><span class="qs-ano">1997</span><strong>Cravinhos Centro</strong><p>A segunda loja, na esquina da Rua XV de Novembro.</p></li>
         <li><span class="qs-ano">2004</span><strong>Tambaú</strong><p>Primeira loja fora de Cravinhos.</p></li>
@@ -66,8 +65,8 @@
     <div class="container qs-proposito">
       <div class="qs-proposito-frases">
         <h2 id="t-proposito">No que a gente acredita</h2>
-        <div class="qs-frase"><i class="qs-frase-peca" data-peca="pistao"></i><div><span>Missão</span><p>Satisfazer as necessidades de reposição de peças automotivas dos nossos clientes.</p></div></div>
-        <div class="qs-frase"><i class="qs-frase-peca" data-peca="farol"></i><div><span>Visão</span><p>Ser referência em negócios automotivos.</p></div></div>
+        <div class="qs-frase"><div><span>Missão</span><p>Satisfazer as necessidades de reposição de peças automotivas dos nossos clientes.</p></div></div>
+        <div class="qs-frase"><div><span>Visão</span><p>Ser referência em negócios automotivos.</p></div></div>
       </div>
       <div class="qs-valores-bloco">
         <ol class="qs-valores" aria-label="Nossos valores">
@@ -88,17 +87,16 @@
   <section class="secao" id="lojas" aria-labelledby="t-lojas">
     <div class="container">
       <div class="secao-cabeca"><div><h2 id="t-lojas">Venha nos conhecer</h2><p>Compre no site e retire sem pagar frete, ou passe para falar com quem entende.</p></div></div>
-      <div class="lojas" id="lista-lojas"></div>
+      <div class="lojas" id="lista-lojas" data-swiper></div>
     </div>
   </section>
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=202612170810"></script>
+<script src="assets/sermi.js?v=202612171605"></script>
 <script>
 (function () {
   const S = window.Sermi;
-  document.querySelectorAll('[data-peca]').forEach(el => el.innerHTML = S.peca(el.dataset.peca));
   document.getElementById('lista-lojas').innerHTML = S.LOJAS.map(l => `<article class="loja">
     <img class="loja-foto" src="${l.foto}" alt="${S.lojaAlt(l)}" loading="lazy">
     <div class="loja-info">
@@ -115,7 +113,6 @@
     </div>
     <img class="cta-foto" src="https://images.pexels.com/photos/6720541/pexels-photo-6720541.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Mecânico mostrando uma lista de peças a um cliente, com um caminhão ao fundo" width="1260" height="840" loading="lazy">
   </article>`;
-  document.querySelector('.rodape-base').insertAdjacentHTML('beforeend', '<span class="creditos">Foto do atendimento: <a href="https://www.pexels.com/photo/man-in-plaid-shirt-and-man-in-working-clothes-looking-at-the-papers-6720541/">Gustavo Fring, Pexels</a>.</span>');
 })();
 </script>
 </body>

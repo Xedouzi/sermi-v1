@@ -7,7 +7,7 @@
 <title>Peças automotivas | Sermi Auto Peças</title>
 <meta name="description" content="Peças para carro, van, picape e caminhão com filtro por montadora, modelo e ano. Retire em uma das 5 lojas Sermi ou receba em casa.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=202612170810">
+<link rel="stylesheet" href="assets/sermi.css?v=202612171605">
 </head>
 <body data-pagina="categoria">
 <div id="topo"></div>
@@ -21,10 +21,13 @@
   <div class="lista-cabeca">
     <h1 id="titulo">Todas as peças</h1>
     <p id="corrigida" aria-live="polite" hidden></p>
-    <p>Filtre pelo seu veículo para ver só o que é compatível. Ficou em dúvida? Chame no WhatsApp e um vendedor confere pra você.</p>
+    <p class="lista-dica">Filtre pelo seu veículo para ver só o que é compatível. Ficou em dúvida? Chame no WhatsApp e um vendedor confere pra você.</p>
   </div>
 
   <div class="tipos-faixa" role="group" aria-label="Tipo de veículo" id="tipos"></div>
+
+  <!-- celular e tablet: o "Meu veículo" sai da gaveta e fica aqui, sempre à vista -->
+  <div id="veiculo-pagina"></div>
 
   <div class="lista">
     <aside class="filtros" id="filtros" aria-label="Filtros">
@@ -33,7 +36,7 @@
         <button class="limpar" type="button" id="limpar-tudo">Limpar tudo</button>
       </div>
 
-      <div class="meu-veiculo">
+      <div class="meu-veiculo" id="meu-veiculo">
         <h3><span data-icone="carroIcone"></span>Meu veículo</h3>
         <div class="campo"><label for="v-mont">Montadora</label><select class="select" id="v-mont"></select></div>
         <div class="linha2">
@@ -86,7 +89,7 @@
       <div class="resultados-barra">
         <button class="btn btn-contorno btn-filtros" type="button" id="abrir-filtros"><span data-icone="filtro"></span>Filtros</button>
         <p class="contagem" id="contagem" aria-live="polite"></p>
-        <label class="ordenar">Ordenar por
+        <label class="ordenar"><span>Ordenar por</span>
           <select class="select" id="ordem">
             <option value="rel">Mais relevantes</option>
             <option value="vendas">Mais vendidos</option>
@@ -104,12 +107,12 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=202612170810"></script>
-<script src="assets/sermi.js?v=202612170810"></script>
-<script src="assets/vitrines.js?v=202612170810"></script>
-<script src="assets/fichas.js?v=202612170810"></script>
-<script src="assets/buscador.js?v=202612170810"></script>
-<script src="assets/catalogo.js?v=202612170810"></script>
+<script src="assets/vendidos.js?v=202612171605"></script>
+<script src="assets/sermi.js?v=202612171605"></script>
+<script src="assets/vitrines.js?v=202612171605"></script>
+<script src="assets/fichas.js?v=202612171605"></script>
+<script src="assets/buscador.js?v=202612171605"></script>
+<script src="assets/catalogo.js?v=202612171605"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -141,6 +144,11 @@
     min: '', max: '', ordem: 'rel'
   };
   if (estado.q) $('#q').value = estado.q;
+
+  /* o seletor é o mesmo elemento nos dois lugares: muda de casa conforme a largura e guarda o que foi escolhido */
+  const estreito = matchMedia('(max-width:1080px)'), veiculo = $('#meu-veiculo');
+  const acomoda = () => estreito.matches ? $('#veiculo-pagina').append(veiculo) : $('.filtros-topo').after(veiculo);
+  estreito.addEventListener('change', acomoda); acomoda();
 
   /* ---------- Regras de compatibilidade ---------- */
   /* mínimo maior que o máximo: inverte em vez de zerar a lista */
@@ -265,7 +273,7 @@
   }));
 
   /* ---------- Chips aplicados ---------- */
-  const X = '<span class="x"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>';
+  const X = `<span class="x">${S.ic('x', '')}</span>`;
   function aplicados() {
     const c = [];
     if (estado.q) c.push(['q', '', `Busca: “${esc(estado.q)}”`]);
@@ -335,6 +343,7 @@
     opcoes('pos', POS, p => p.pos);
     document.querySelectorAll('[data-faixa]').forEach(b => { const [a, z] = b.dataset.faixa.split('-'); b.setAttribute('aria-pressed', estado.min === a && estado.max === z); });
     const n = aplicados();
+    veiculo.classList.toggle('escolhido', !!(estado.mont || estado.ano));
 
     const titulo = estado.tipo ? `Peças para ${S.VEICULOS[estado.tipo].nome.toLowerCase()}` : estado.q ? `Resultados para “${estado.q}”` : estado.sub.size === 1 ? [...estado.sub][0] : estado.cat.size === 1 ? [...estado.cat][0] : estado.marca.size === 1 ? `Peças ${[...estado.marca][0]}` : 'Todas as peças';
     $('#titulo').textContent = titulo + (estado.mont ? ` ${estado.mont}${estado.mod ? ' ' + estado.mod : ''}${estado.ano ? ' ' + estado.ano : ''}` : '');
@@ -357,12 +366,13 @@
     if (estado.tipo) u.set('tipo', estado.tipo); if (estado.mont) u.set('montadora', estado.mont); if (estado.mod) u.set('modelo', estado.mod); if (estado.ano) u.set('ano', estado.ano); if (estado.q) u.set('q', estado.q); if (!estado.uni) u.set('compativeis', '0'); ['cat', 'sub', 'marca'].forEach(g => estado[g].forEach(v => u.append(g, v)));
     history.replaceState(null, '', u.toString() ? '?' + u : location.pathname);
   }
+  const centra = () => { const b = tiposEl.querySelector('[aria-pressed="true"]'); if (b) tiposEl.scrollLeft = b.offsetLeft - tiposEl.offsetLeft - (tiposEl.clientWidth - b.offsetWidth) / 2; };
   /* a descrição só é baixada quando há busca; se falhar, a busca segue pelo nome, código e veículo */
-  if (!estado.q) return render();
+  if (!estado.q) { render(); centra(); return; }
   $('#contagem').textContent = 'Buscando...';
   const s = document.createElement('script');
   s.src = 'assets/busca.js' + (($('script[src*="catalogo.js"]') || {}).src || '').replace(/^[^?]*/, '');
-  s.onload = s.onerror = () => { achador = null; render(); };
+  s.onload = s.onerror = () => { achador = null; render(); centra(); };
   document.head.append(s);
 })();
 </script>

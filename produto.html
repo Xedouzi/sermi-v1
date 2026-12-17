@@ -8,7 +8,7 @@
 <meta name="description" content="Kit coxim dianteiro do motor, superior e inferior, Suporte Rei R9024 para Ford Cargo 1722 a 3132. R$ 119,62 na Sermi Auto Peças.">
 <link rel="icon" href="assets/logo-sermi.svg">
 <script>document.documentElement.className = 'abrindo'</script>
-<link rel="stylesheet" href="assets/sermi.css?v=202612170810">
+<link rel="stylesheet" href="assets/sermi.css?v=202612171605">
 </head>
 <body data-pagina="produto">
 <div id="topo"></div>
@@ -98,11 +98,11 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=202612170810"></script>
-<script src="assets/sermi.js?v=202612170810"></script>
-<script src="assets/vitrines.js?v=202612170810"></script>
-<script src="assets/fichas.js?v=202612170810"></script>
-<script src="assets/catalogo.js?v=202612170810"></script>
+<script src="assets/vendidos.js?v=202612171605"></script>
+<script src="assets/sermi.js?v=202612171605"></script>
+<script src="assets/vitrines.js?v=202612171605"></script>
+<script src="assets/fichas.js?v=202612171605"></script>
+<script src="assets/catalogo.js?v=202612171605"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -161,7 +161,7 @@
   const q = document.getElementById('qtd');
   document.querySelectorAll('[data-qtd]').forEach(b => b.addEventListener('click', () => { q.value = Math.min(Math.max(1, est), Math.max(1, (+q.value || 1) + +b.dataset.qtd)); }));
 
-  $('p-comprar').addEventListener('click', () => { S.carrinho.soma(p.id, Math.max(1, parseInt(q.value, 10) || 1)); location.href = 'carrinho.html'; });
+  $('p-comprar').addEventListener('click', () => { S.carrinho.soma(p.id, Math.max(1, parseInt(q.value, 10) || 1)); });
 
   // frete (simulação: o valor real vem da ShopPub)
   const cep = document.getElementById('cep');

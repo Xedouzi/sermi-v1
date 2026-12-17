@@ -1,66 +1,56 @@
 /* Sermi: novo layout (mock). Cabeçalho, rodapé, dados e interações compartilhados. */
 (function () {
   'use strict';
+  const AQUI = (document.currentScript || {}).src;
 
-  /* ---------------- Ícones (traço único, 24px) ---------------- */
+  /* ---------------- Ícones sólidos, 24px: Material Design Icons (Pictogrammers, Apache 2.0) ---------------- */
   const I = {
-    busca: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
-    usuario: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
-    carrinho: '<path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/>',
-    suporte: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5.500A1.500 1.500 0 0 1 4 17.500zM20 14h-3v5h1.500a1.500 1.500 0 0 0 1.500-1.500z"/><path d="M18.500 19c0 1.400-1.600 2-3.500 2h-2"/>',
-    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
-    entrega: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
-    loja: '<path d="M4 10v10h16V10M3 6l1.5-3h15L21 6v1.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0V6"/><path d="M10 20v-5h4v5"/>',
-    cartao: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
-    conversa: '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/>',
-    pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-    email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7.500l8.500 6 8.500-6"/>',
-    fone: '<path d="M5 4h3.5l1.5 4.5-2.3 1.4a11 11 0 0 0 6.4 6.4l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
-    relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    escudo: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-    cadeado: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
-    check: '<path d="M5 12l5 5 9-10"/>',
-    esq: '<path d="M15 5l-7 7 7 7"/>',
-    dir: '<path d="M9 5l7 7-7 7"/>',
-    filtro: '<path d="M4 6h16M7 12h10M10 18h4"/>',
-    x: '<path d="M6 6l12 12M18 6L6 18"/>',
-    sair: '<path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/><path d="M10 12h11M17 8l4 4-4 4"/>',
-    cookie: '<path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4.500-4.500A4.500 4.500 0 0 1 12 3z"/><path d="M8.500 10h.01M8 15h.01M12.500 13h.01M15.500 16.500h.01"/>',
-    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
-    caixa: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',
-    chave: '<path d="M14.5 4a5.5 5.5 0 0 0-5.2 7.3L3 17.6V21h3.4l.8-.8V18h2.2v-2.2h2.2l1.6-1.6A5.5 5.5 0 1 0 14.5 4z"/><circle cx="16" cy="8" r="1"/>',
-    carroIcone: '<path d="M3 16v-3.5l2-1 2.5-4.2a2 2 0 0 1 1.7-1h5.6a2 2 0 0 1 1.7 1l2.5 4.2 2 1V16"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/>',
-    garantia: '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.8L7 21l5-2.5 5 2.5-1.5-7.2"/>',
-    voltar: '<path d="M8 5L4 9l4 4"/><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H8"/>',
-    ferramenta: '<path d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940l-3.760 3.760z"/>',
-    trocar: '<path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>',
-    alerta: '<path d="M12 4l9.5 16h-19z"/><path d="M12 10v4M12 17h.01"/>'
+    busca: 'M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z',
+    usuario: 'M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z',
+    carrinho: 'M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z',
+    suporte: 'M12,1C7,1 3,5 3,10V17A3,3 0 0,0 6,20H9V12H5V10A7,7 0 0,1 12,3A7,7 0 0,1 19,10V12H15V20H19V21H12V23H18A3,3 0 0,0 21,20V10C21,5 16.97,1 12,1Z',
+    menu: 'M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z',
+    entrega: 'M3,13.5L2.25,12H7.5L6.9,10.5H2L1.25,9H9.05L8.45,7.5H1.11L0.25,6H4A2,2 0 0,1 6,4H18V8H21L24,12V17H22A3,3 0 0,1 19,20A3,3 0 0,1 16,17H12A3,3 0 0,1 9,20A3,3 0 0,1 6,17H4V13.5H3M19,18.5A1.5,1.5 0 0,0 20.5,17A1.5,1.5 0 0,0 19,15.5A1.5,1.5 0 0,0 17.5,17A1.5,1.5 0 0,0 19,18.5M20.5,9.5H18V12H22.46L20.5,9.5M9,18.5A1.5,1.5 0 0,0 10.5,17A1.5,1.5 0 0,0 9,15.5A1.5,1.5 0 0,0 7.5,17A1.5,1.5 0 0,0 9,18.5Z',
+    loja: 'M12,18H6V14H12M21,14V12L20,7H4L3,12V14H4V20H14V14H18V20H20V14M20,4H4V6H20V4Z',
+    cartao: 'M20 4H4A2 2 0 0 0 2 6V18A2 2 0 0 0 4 20H20A2 2 0 0 0 22 18V6A2 2 0 0 0 20 4M20 11H4V8H20Z',
+    conversa: 'M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z',
+    mensagem: 'M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M6,9H18V11H6M14,14H6V12H14M18,8H6V6H18',
+    pin: 'M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z',
+    email: 'M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z',
+    fone: 'M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z',
+    relogio: 'M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z',
+    escudo: 'M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1Z',
+    cadeado: 'M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15A2,2 0 0,0 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z',
+    check: 'M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z',
+    esq: 'M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z',
+    dir: 'M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z',
+    filtro: 'M8 13C6.14 13 4.59 14.28 4.14 16H2V18H4.14C4.59 19.72 6.14 21 8 21S11.41 19.72 11.86 18H22V16H11.86C11.41 14.28 9.86 13 8 13M8 19C6.9 19 6 18.1 6 17C6 15.9 6.9 15 8 15S10 15.9 10 17C10 18.1 9.1 19 8 19M19.86 6C19.41 4.28 17.86 3 16 3S12.59 4.28 12.14 6H2V8H12.14C12.59 9.72 14.14 11 16 11S19.41 9.72 19.86 8H22V6H19.86M16 9C14.9 9 14 8.1 14 7C14 5.9 14.9 5 16 5S18 5.9 18 7C18 8.1 17.1 9 16 9Z',
+    x: 'M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z',
+    lixo: 'M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z',
+    sair: 'M17 7L15.59 8.41L18.17 11H8V13H18.17L15.59 15.58L17 17L22 12M4 5H12V3H4C2.9 3 2 3.9 2 5V19C2 20.1 2.9 21 4 21H12V19H4V5Z',
+    cookie: 'M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A9,9 0 0,0 21,12C21,11.5 20.96,11 20.87,10.5C20.6,10 20,10 20,10H18V9C18,8 17,8 17,8H15V7C15,6 14,6 14,6H13V4C13,3 12,3 12,3M9.5,6A1.5,1.5 0 0,1 11,7.5A1.5,1.5 0 0,1 9.5,9A1.5,1.5 0 0,1 8,7.5A1.5,1.5 0 0,1 9.5,6M6.5,10A1.5,1.5 0 0,1 8,11.5A1.5,1.5 0 0,1 6.5,13A1.5,1.5 0 0,1 5,11.5A1.5,1.5 0 0,1 6.5,10M11.5,11A1.5,1.5 0 0,1 13,12.5A1.5,1.5 0 0,1 11.5,14A1.5,1.5 0 0,1 10,12.5A1.5,1.5 0 0,1 11.5,11M16.5,13A1.5,1.5 0 0,1 18,14.5A1.5,1.5 0 0,1 16.5,16H16.5A1.5,1.5 0 0,1 15,14.5H15A1.5,1.5 0 0,1 16.5,13M11,16A1.5,1.5 0 0,1 12.5,17.5A1.5,1.5 0 0,1 11,19A1.5,1.5 0 0,1 9.5,17.5A1.5,1.5 0 0,1 11,16Z',
+    info: 'M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z',
+    caixa: 'M21,16.5C21,16.88 20.79,17.21 20.47,17.38L12.57,21.82C12.41,21.94 12.21,22 12,22C11.79,22 11.59,21.94 11.43,21.82L3.53,17.38C3.21,17.21 3,16.88 3,16.5V7.5C3,7.12 3.21,6.79 3.53,6.62L11.43,2.18C11.59,2.06 11.79,2 12,2C12.21,2 12.41,2.06 12.57,2.18L20.47,6.62C20.79,6.79 21,7.12 21,7.5V16.5M12,4.15L10.11,5.22L16,8.61L17.96,7.5L12,4.15M6.04,7.5L12,10.85L13.96,9.75L8.08,6.35L6.04,7.5M5,15.91L11,19.29V12.58L5,9.21V15.91M19,15.91V9.21L13,12.58V19.29L19,15.91Z',
+    carroIcone: 'M16,6L19,10H21C22.11,10 23,10.89 23,12V15H21A3,3 0 0,1 18,18A3,3 0 0,1 15,15H9A3,3 0 0,1 6,18A3,3 0 0,1 3,15H1V12C1,10.89 1.89,10 3,10L6,6H16M10.5,7.5H6.75L4.86,10H10.5V7.5M12,7.5V10H17.14L15.25,7.5H12M6,13.5A1.5,1.5 0 0,0 4.5,15A1.5,1.5 0 0,0 6,16.5A1.5,1.5 0 0,0 7.5,15A1.5,1.5 0 0,0 6,13.5M18,13.5A1.5,1.5 0 0,0 16.5,15A1.5,1.5 0 0,0 18,16.5A1.5,1.5 0 0,0 19.5,15A1.5,1.5 0 0,0 18,13.5Z',
+    voltar: 'M13.5,7A6.5,6.5 0 0,1 20,13.5A6.5,6.5 0 0,1 13.5,20H10V18H13.5C16,18 18,16 18,13.5C18,11 16,9 13.5,9H7.83L10.91,12.09L9.5,13.5L4,8L9.5,2.5L10.92,3.91L7.83,7H13.5M6,18H8V20H6V18Z',
+    ferramenta: 'M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z',
+    trocar: 'M8,10V13H14V18H8V21L2,15.5L8,10M22,8.5L16,3V6H10V11H16V14L22,8.5Z',
+    alerta: 'M13 14H11V9H13M13 18H11V16H13M1 21H23L12 2L1 21Z',
+    grade: 'M3,11H11V3H3M3,21H11V13H3M13,21H21V13H13M13,3V11H21V3'
   };
-  const ic = (n, cls = 'icone') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+  const ic = (n, cls = 'icone') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 
-  /* Silhuetas de veículo (64x40, mesmo traço) */
+  /* Tipos de veículo, da mesma biblioteca */
   const V = {
-    carro: '<path d="M4 28v-5.6c0-1 .7-1.8 1.6-2l7.6-1.6 6.6-6.4c.7-.6 1.6-1 2.6-1h15.3c1 0 2 .4 2.7 1.1l6.4 6.4 8.2 1.6c1 .2 1.7 1 1.7 2V28"/><path d="M4 28h9M24 28h16M51 28h9"/><circle cx="18.5" cy="28" r="5"/><circle cx="45.5" cy="28" r="5"/><path d="M20 18.4h25M31 11.4v7"/>',
-    van: '<path d="M4 28V12.5C4 11.1 5.1 10 6.5 10H44c1 0 1.9.5 2.4 1.3l7.2 9.2 4.9 1.6c1 .3 1.5 1.1 1.5 2.1V28"/><path d="M45 11.5V21h9"/><path d="M28 10v18"/><circle cx="16" cy="29" r="5"/><circle cx="48" cy="29" r="5"/>',
-    picape: '<path d="M4 28v-6.4c0-.9.6-1.6 1.4-1.8l8.6-2.2 6.4-6.8c.6-.5 1.3-.8 2.1-.8H33c.8 0 1.5.7 1.5 1.5V19H58c1.1 0 2 .9 2 2v7"/><path d="M4 28h7.5M22.5 28h18M51.5 28H60"/><circle cx="17" cy="28" r="5"/><circle cx="46" cy="28" r="5"/><path d="M34.5 19H19.5"/>',
-    caminhao: '<path d="M22 28V8.5C22 7.7 22.7 7 23.5 7h34c.8 0 1.5.7 1.5 1.5V28"/><path d="M22 12h-8.3c-.5 0-1 .2-1.3.6L5.7 20.4c-.5.6-.7 1.3-.7 2V28h3.3"/><path d="M5 21h17"/><path d="M15.7 28h22.6M56.3 28H59"/><circle cx="12" cy="28" r="3.8"/><circle cx="42" cy="28" r="3.8"/><circle cx="52.5" cy="28" r="3.8"/>',
-    onibus: '<path d="M4 28V10.5C4 9.1 5.1 8 6.500 8h49c1.500 0 2.700 1 2.900 2.500L60 21v7"/><path d="M4 28h6.500M20.500 28h22M52.500 28H60"/><path d="M4 19h55.500M15 8v11M26 8v11M37 8v11M48 8v11"/><circle cx="15.500" cy="28.500" r="4.600"/><circle cx="47.500" cy="28.500" r="4.600"/>',
-    carreta: '<path d="M4 7h56v16H4z"/><path d="M15 7v16M26 7v16M37 7v16M48 7v16"/><path d="M14 23v5M52 23v3"/><circle cx="34" cy="29" r="3.800"/><circle cx="43.500" cy="29" r="3.800"/><circle cx="53" cy="29" r="3.800"/><path d="M11 32h6"/>',
-    moto: '<circle cx="14" cy="27" r="7"/><circle cx="50" cy="27" r="7"/><path d="M14 27l9-11h14l5 11H26l-6-7"/><path d="M50 27L41 9h-6M37 16l6-3M17 14h9"/>'
+    carro: 'M16,6L19,10H21C22.11,10 23,10.89 23,12V15H21A3,3 0 0,1 18,18A3,3 0 0,1 15,15H9A3,3 0 0,1 6,18A3,3 0 0,1 3,15H1V12C1,10.89 1.89,10 3,10L6,6H16M10.5,7.5H6.75L4.86,10H10.5V7.5M12,7.5V10H17.14L15.25,7.5H12M6,13.5A1.5,1.5 0 0,0 4.5,15A1.5,1.5 0 0,0 6,16.5A1.5,1.5 0 0,0 7.5,15A1.5,1.5 0 0,0 6,13.5M18,13.5A1.5,1.5 0 0,0 16.5,15A1.5,1.5 0 0,0 18,16.5A1.5,1.5 0 0,0 19.5,15A1.5,1.5 0 0,0 18,13.5Z',
+    van: 'M3,7C1.89,7 1,7.89 1,9V17H3A3,3 0 0,0 6,20A3,3 0 0,0 9,17H15A3,3 0 0,0 18,20A3,3 0 0,0 21,17H23V13C23,11.89 22.11,11 21,11L18,7H3M15,8.5H17.5L19.46,11H15V8.5M6,15.5A1.5,1.5 0 0,1 7.5,17A1.5,1.5 0 0,1 6,18.5A1.5,1.5 0 0,1 4.5,17A1.5,1.5 0 0,1 6,15.5M18,15.5A1.5,1.5 0 0,1 19.5,17A1.5,1.5 0 0,1 18,18.5A1.5,1.5 0 0,1 16.5,17A1.5,1.5 0 0,1 18,15.5Z',
+    picape: 'M16,6H10.5V10H1V15H3A3,3 0 0,0 6,18A3,3 0 0,0 9,15H15A3,3 0 0,0 18,18A3,3 0 0,0 21,15H23V12C23,10.89 22.11,10 21,10H19L16,6M12,7.5H15.5L17.46,10H12V7.5M6,13.5A1.5,1.5 0 0,1 7.5,15A1.5,1.5 0 0,1 6,16.5A1.5,1.5 0 0,1 4.5,15A1.5,1.5 0 0,1 6,13.5M18,13.5A1.5,1.5 0 0,1 19.5,15A1.5,1.5 0 0,1 18,16.5A1.5,1.5 0 0,1 16.5,15A1.5,1.5 0 0,1 18,13.5Z',
+    caminhao: 'M18,18.5A1.5,1.5 0 0,1 16.5,17A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 19.5,17A1.5,1.5 0 0,1 18,18.5M19.5,9.5L21.46,12H17V9.5M6,18.5A1.5,1.5 0 0,1 4.5,17A1.5,1.5 0 0,1 6,15.5A1.5,1.5 0 0,1 7.5,17A1.5,1.5 0 0,1 6,18.5M20,8H17V4H3C1.89,4 1,4.89 1,6V17H3A3,3 0 0,0 6,20A3,3 0 0,0 9,17H15A3,3 0 0,0 18,20A3,3 0 0,0 21,17H23V12L20,8Z',
+    onibus: 'M3,6C1.89,6 1,6.89 1,8V15H3A3,3 0 0,0 6,18A3,3 0 0,0 9,15H15A3,3 0 0,0 18,18A3,3 0 0,0 21,15H23V8C23,6.89 22.11,6 21,6H3M2.5,7.5H6.5V10H2.5V7.5M8,7.5H12V10H8V7.5M13.5,7.5H17.5V10H13.5V7.5M19,7.5H21.5V13L19,11V7.5M6,13.5A1.5,1.5 0 0,1 7.5,15A1.5,1.5 0 0,1 6,16.5A1.5,1.5 0 0,1 4.5,15A1.5,1.5 0 0,1 6,13.5M18,13.5A1.5,1.5 0 0,1 19.5,15A1.5,1.5 0 0,1 18,16.5A1.5,1.5 0 0,1 16.5,15A1.5,1.5 0 0,1 18,13.5Z',
+    carreta: 'M22,15V17H10A3,3 0 0,1 7,20A3,3 0 0,1 4,17H2V6A2,2 0 0,1 4,4H17A2,2 0 0,1 19,6V15H22M7,16A1,1 0 0,0 6,17A1,1 0 0,0 7,18A1,1 0 0,0 8,17A1,1 0 0,0 7,16Z',
+    moto: 'M17.42,10L13.41,6H9V8H12.59L14.59,10H6.5C4,10 2,12 2,14.5C2,17 4,19 6.5,19C8.72,19 10.56,17.38 10.92,15.27L13.04,14C13,14.17 13,14.33 13,14.5C13,17 15,19 17.5,19C20,19 22,17 22,14.5C22,12 20,10 17.5,10M8.84,15.26C8.5,16.27 7.58,17 6.47,17C5.09,17 3.97,15.88 3.97,14.5C3.97,13.12 5.09,12 6.47,12C7.59,12 8.5,12.74 8.84,13.75H6V15.25L8.84,15.26M17.47,17C16.09,17 14.97,15.88 14.97,14.5C14.97,13.12 16.09,12 17.47,12A2.5,2.5 0 0,1 19.97,14.5A2.5,2.5 0 0,1 17.47,17Z'
   };
-  const veic = (t, cls = '') => `<svg class="${cls}" viewBox="0 0 64 40" aria-hidden="true">${V[t]}</svg>`;
-
-  /* Silhuetas de peças (64x64, preenchidas), decorativas: <span data-peca="vela"></span> */
-  const PECAS = {
-    engrenagem: '<path fill-rule="evenodd" d="M28.37 8.28L29.33 2.12L34.67 2.12L35.63 8.28L40.72 9.64L44.63 4.79L49.25 7.46L47.01 13.27L50.73 16.99L56.54 14.75L59.21 19.37L54.36 23.28L55.72 28.37L61.88 29.33L61.88 34.67L55.72 35.63L54.36 40.72L59.21 44.63L56.54 49.25L50.73 47.01L47.01 50.73L49.25 56.54L44.63 59.21L40.72 54.36L35.63 55.72L34.67 61.88L29.33 61.88L28.37 55.72L23.28 54.36L19.37 59.21L14.75 56.54L16.99 50.73L13.27 47.01L7.46 49.25L4.79 44.63L9.64 40.72L8.28 35.63L2.12 34.67L2.12 29.33L8.28 28.37L9.64 23.28L4.79 19.37L7.46 14.75L13.27 16.99L16.99 13.27L14.75 7.46L19.37 4.79L23.28 9.64ZM25.5 32a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0ZM28.4 17a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM42.67 27.36a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM37.22 44.14a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM19.58 44.14a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM14.13 27.36a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z"/>',
-    vela: '<path d="M29.5 2h5a1 1 0 0 1 1 1v5h-7V3a1 1 0 0 1 1-1zM28 9.5h8l1 4H27zM26.800 15h10.400l.5 4H26.300zM26 20.500h12l1 9H25zM21.500 31h21a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-21a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1zM24 41.500h16V44H24zM25.500 45.500h13v2.200h-13zM25.500 49h13v2.200h-13zM25.500 52.500h13v2.200h-13zM30.700 55.500h2.600V58h-2.600zM36 55.500h2.500v6.300H30v-2h6z"/>',
-    pistao: '<path fill-rule="evenodd" d="M15 5a2 2 0 0 1 2-2h30a2 2 0 0 1 2 2v3H15zM15 9.500h34V12H15zM15 13.500h34V16H15zM15 17.500h34V32a2 2 0 0 1-2 2h-7.500L37.300 46.200a9 9 0 1 1-10.600 0L24.500 34H17a2 2 0 0 1-2-2zM32 21a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM32 49a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9z"/>',
-    disco: '<path fill-rule="evenodd" d="M3 32a29 29 0 1 0 58 0a29 29 0 1 0 -58 0ZM27 32a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM30.1 22a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0ZM39.61 28.91a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0ZM35.98 40.09a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0ZM24.22 40.09a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0ZM20.59 28.91a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0ZM50.5 32a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM54.65 38.47a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM47.82 42a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM48.18 49.68a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM40.5 49.32a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM36.97 56.15a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM30.5 52a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM24.03 56.15a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM20.5 49.32a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM12.82 49.68a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM13.18 42a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM6.35 38.47a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM10.5 32a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM6.35 25.53a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM13.18 22a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM12.82 14.32a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM20.5 14.68a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM24.03 7.85a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM30.5 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM36.97 7.85a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM40.5 14.68a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM48.18 14.32a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM47.82 22a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0ZM54.65 25.53a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z"/>',
-    farol: '<path d="M34 12c14 0 25 8 25 20S48 52 34 52c-4 0-6-9-6-20s2-20 6-20zM4 16.500l19 3v4l-19-3zM4 26l18 1.300v4L4 30zM4 36l18-1.300v4L4 40zM4 46.500l19-4v4l-19 4z"/>'
-  };
-  const peca = (n, cls = 'peca') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${PECAS[n]}</svg>`;
-
-  const ZAP_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5 0-.2-.3-.3-.6-.5z"/></svg>';
+  const veic = (t, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${V[t]}"/></svg>`;
 
   /* ---------------- Dados reais (base 14/12/2026) ---------------- */
   const CDN = 'https://cdn.shoppub.io/cdn-cgi/image/w=600,h=600,q=80,f=auto/sermi/media/';
@@ -172,14 +162,15 @@
     itens() { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } },
     lista() { return carrinho.itens().map(i => ({ ...i, p: catalogo().find(p => p.id === i.id) })).filter(i => i.p && i.qtd > 0); },
     grava(l) { try { localStorage.setItem(CHAVE, JSON.stringify(l)); } catch { /* navegador sem armazenamento */ } carrinho.conta(); },
-    soma(id, n = 1) {
+    /* quieto: só guarda, sem abrir a gaveta (usado em "Comprar de novo") */
+    soma(id, n = 1, quieto = false) {
       const p = catalogo().find(x => x.id === id);
       if (!p) return;
       if (p.est < 1) return aviso(`${p.nome} está sem estoque.`);
-      const l = carrinho.itens(), i = l.find(x => x.id === id);
-      if (i) i.qtd = Math.min(p.est, i.qtd + n); else l.push({ id, qtd: Math.min(p.est, n) });
+      const l = carrinho.itens(), i = l.find(x => x.id === id), antes = i ? i.qtd : 0, qtd = Math.min(p.est, antes + n);
+      if (i) i.qtd = qtd; else l.push({ id, qtd });
       carrinho.grava(l);
-      aviso(`${p.nome} está no carrinho.`);
+      if (!quieto) gaveta.abre(id, qtd - antes < n ? `Só temos ${p.est} em estoque desta peça.` : 'Peça adicionada ao carrinho.');
     },
     conta() {
       const n = carrinho.itens().reduce((t, x) => t + x.qtd, 0), a = document.querySelector('.topo .carrinho');
@@ -200,11 +191,86 @@
   function aviso(texto) {
     let a = document.querySelector('.aviso-carrinho');
     if (!a) { a = document.createElement('div'); a.className = 'aviso-carrinho'; a.setAttribute('role', 'status'); document.body.append(a); }
-    a.innerHTML = `${ic('check')}<span></span><a href="carrinho.html">Ver carrinho</a>`;
+    a.innerHTML = `${ic('info')}<span></span>`;
     a.querySelector('span').textContent = texto;
     clearTimeout(tAviso); tAviso = setTimeout(() => a.remove(), 5000);
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-comprar]'); if (b) carrinho.soma(Number(b.dataset.comprar)); });
+
+  /* ---------------- Carrinho lateral: abre ao adicionar e ao tocar no carrinho do topo ---------------- */
+  const gaveta = (() => {
+    let d, novo;
+    const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    const falta = () => carrinho.itens().some(i => !catalogo().some(p => p.id === i.id) || !(window.SERMI_FICHAS || {})[i.id]);
+    /* página sem o catálogo completo: baixa só quando o carrinho tem peça que ela não conhece */
+    const prepara = () => !falta() || window.SERMI_CATALOGO ? Promise.resolve() : new Promise((ok, erro) => {
+      const s = document.createElement('script');
+      s.src = AQUI.replace('sermi.js', 'catalogo.js');
+      s.onload = () => { lista = null; ok(); }; s.onerror = erro;
+      document.head.append(s);
+    });
+    function cria() {
+      d = document.createElement('dialog');
+      d.className = 'gc'; d.setAttribute('aria-labelledby', 'gc-titulo');
+      d.innerHTML = `<div class="gc-dentro">
+        <div class="gc-topo"><h2 id="gc-titulo">Carrinho</h2><button class="gc-fecha" type="button" aria-label="Fechar carrinho">${ic('x')}</button></div>
+        <p class="gc-aviso" role="status"></p>
+        <div class="gc-corpo"></div>
+      </div>`;
+      document.body.append(d);
+      d.addEventListener('click', e => {
+        if (e.target === d || e.target.closest('.gc-fecha, .gc-segue')) return d.close();
+        const li = e.target.closest('.gc-item'), muda = e.target.closest('[data-muda]');
+        if (!li || !muda && !e.target.closest('.ca-tirar')) return;
+        const id = Number(li.dataset.id);
+        let l = carrinho.itens();
+        if (muda) l.find(i => i.id === id).qtd += Number(muda.dataset.muda); else l = l.filter(i => i.id !== id);
+        carrinho.grava(l);
+        diz(muda ? '' : 'Peça removida.');
+        desenha();
+        (muda && d.querySelector(`[data-id="${id}"] [data-muda="${muda.dataset.muda}"]:not(:disabled)`) || d.querySelector('.gc-fecha')).focus();
+      });
+      d.addEventListener('close', () => { document.documentElement.style.paddingRight = ''; });
+    }
+    const diz = (t) => { d.querySelector('.gc-aviso').textContent = t; };
+    function desenha() {
+      const F = window.SERMI_FICHAS || {}, corpo = d.querySelector('.gc-corpo');
+      const l = carrinho.lista().sort((a, b) => (b.id === novo) - (a.id === novo));
+      const n = l.reduce((t, i) => t + i.qtd, 0);
+      d.querySelector('#gc-titulo').textContent = n ? `Carrinho (${n})` : 'Carrinho';
+      if (!l.length) {
+        corpo.innerHTML = `<div class="gc-vazio">${ic('carrinho')}<strong>Seu carrinho está vazio</strong><p>Busque pelo nome da peça ou escolha um departamento.</p><a class="btn btn-primario" href="categoria.html">Ver peças</a></div>`;
+        return;
+      }
+      const pix = l.reduce((t, i) => t + i.p.preco * i.qtd, 0), cheio = l.reduce((t, i) => t + (F[i.id] ? F[i.id].cheio : i.p.preco) * i.qtd, 0);
+      corpo.innerHTML = `<ul class="gc-itens">${l.map(({ p, qtd }) => `<li class="gc-item" data-id="${p.id}">
+          <img src="${p.img}" alt="" width="72" height="72">
+          <div><a class="ca-nome" href="produto.html?id=${p.id}">${p.nome}</a>
+            <div class="gc-linha"><div class="qtd"><button type="button" data-muda="-1" aria-label="Diminuir quantidade de ${attr(p.nome)}"${qtd < 2 ? ' disabled' : ''}>−</button><span>${qtd}</span><button type="button" data-muda="1" aria-label="Aumentar quantidade de ${attr(p.nome)}"${qtd >= p.est ? ' disabled' : ''}>+</button></div><strong>${brl(p.preco * qtd)}</strong></div>
+            <button class="ca-tirar" type="button" aria-label="Remover ${attr(p.nome)}">Remover</button>
+          </div></li>`).join('')}</ul>
+        <div class="gc-fim">
+          <p class="gc-total"><span>Total no Pix</span><strong>${brl(pix)}</strong></p>
+          <p class="gc-cartao">No cartão, ${brl(cheio)} em até 6x sem juros. Frete calculado na entrega.</p>
+          <a class="btn btn-primario" href="finalizar.html">Finalizar compra</a>
+          <div class="gc-outros"><a class="btn btn-contorno" href="carrinho.html">Ver carrinho</a><button class="btn btn-contorno gc-segue" type="button">Continuar comprando</button></div>
+        </div>`;
+    }
+    return {
+      abre(id, texto = '') {
+        if (!d) cria();
+        novo = id;
+        diz(texto);
+        if (!d.open) {
+          /* a barra de rolagem some com a gaveta aberta: compensa a largura para a página não pular */
+          document.documentElement.style.paddingRight = innerWidth - document.documentElement.clientWidth + 'px';
+          d.showModal();
+        }
+        if (falta() && !window.SERMI_CATALOGO) d.querySelector('.gc-corpo').innerHTML = '<p class="gc-espera">Carregando seu carrinho...</p>';
+        prepara().then(desenha, () => { d.querySelector('.gc-corpo').innerHTML = '<div class="gc-vazio"><p>Não deu para carregar o carrinho aqui.</p><a class="btn btn-primario" href="carrinho.html">Abrir a página do carrinho</a></div>'; });
+      }
+    };
+  })();
 
   function card(p, compat) {
     const etq = [];
@@ -258,6 +324,11 @@
         </ul></div>
       </nav>
     </header>`;
+    /* no carrinho e na finalização o botão segue como link: a página já mostra os itens */
+    if (!['carrinho', 'finalizar'].includes(document.body.dataset.pagina)) document.querySelector('.topo .carrinho').addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); gaveta.abre();
+    });
     /* o texto curto acompanha a largura, também ao girar o celular */
     const estreito = matchMedia('(max-width:40rem)'), dica = () => { document.getElementById('q').placeholder = estreito.matches ? 'Buscar' : 'Busque por peça, marca ou código'; };
     estreito.addEventListener('change', dica); dica();
@@ -295,7 +366,7 @@
         <span>Sermi Auto Peças LTDA, desde 1988<br>CNPJ 58.419.227/0001-56, Cravinhos - SP</span>
       </div>
     </footer>
-    <a class="zap-flutuante" href="${ZAP}" aria-label="Falar no WhatsApp">${ZAP_SVG}</a>`;
+    <a class="zap-flutuante" href="${ZAP}" aria-label="Falar no WhatsApp">${ic('conversa', '')}</a>`;
   }
 
 
@@ -312,10 +383,10 @@
       const selo = alvo.dataset.avaliacoes === 'selo';
       alvo.innerHTML = `<div class="container">
         <div class="secao-cabeca qs-cabeca"><div><h2 id="t-confianca">Quem compra, volta</h2><p class="fonte-google">Avaliações de clientes no ${GOOGLE_SVG}<span>Google</span></p></div><a class="link-seta" href="${GOOGLE_LINK}" target="_blank" rel="noopener">Ver todas no Google</a></div>
-        <div class="qs-confianca">${AVALIACOES.map((a, i) => `<figure class="qs-depo${i === 0 ? ' qs-depo-grande' : ''}">
+        <div class="qs-confianca" data-swiper>${AVALIACOES.map((a, i) => `<figure class="qs-depo${i === 0 ? ' qs-depo-grande' : ''}">
           <blockquote><p>${a.texto}</p></blockquote>
           <figcaption><span class="depo-autor"><span class="depo-avatar" aria-hidden="true">${a.nome.split(' ').filter((p, k, l) => k === 0 || k === l.length - 1).map(p => p[0]).join('')}</span><span><strong>${a.nome}</strong><small>Avaliação no Google</small></span></span>${GOOGLE_SVG}</figcaption>
-        </figure>`).join('')}${selo ? `<div class="qs-selos"><div class="qs-selo">
+        </figure>`).join('')}</div>${selo ? `<div class="qs-selos"><div class="qs-selo">
           <span class="selo-medalha"><img src="https://cdn.shoppub.io/sermi/media/filer_public/e5/9f/e59fd9a1-8dc7-4c02-8572-2985484c28c4/sermi_mercadolider_platinum.png" alt="Selo MercadoLíder Platinum" width="395" height="251" loading="lazy"></span>
           <p><strong>MercadoLíder Platinum</strong>Mais de 10 mil vendas no Mercado Livre.</p>
           <a class="link-seta" href="https://www.mercadolivre.com.br/pagina/sermipecas" target="_blank" rel="noopener">Ver a loja no Mercado Livre</a>
@@ -323,7 +394,7 @@
           <svg class="selo-shopee" viewBox="0 0 24 24" role="img" aria-label="Shopee"><path d="M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554zM11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z"/></svg>
           <p><strong>Loja Oficial na Shopee</strong>Compre nossas peças também pela Shopee.</p>
           <a class="link-seta" href="https://shopee.com.br/sermi_auto_pecas" target="_blank" rel="noopener">Ver a loja na Shopee</a>
-        </div></div>` : ''}</div>
+        </div></div>` : ''}
       </div>`;
     });
   }
@@ -361,6 +432,26 @@
     marca(); reinicia();
   }
 
+  /* ---------------- Faixa que desliza no celular: põe os pontos embaixo só quando há o que deslizar ---------------- */
+  function swiper(faixa) {
+    const pontos = document.createElement('div');
+    pontos.className = 'pontos';
+    faixa.after(pontos);
+    const passo = () => faixa.clientWidth + (parseFloat(getComputedStyle(faixa).columnGap) || 0);
+    const marca = () => { const i = Math.round(faixa.scrollLeft / passo()); [...pontos.children].forEach((b, k) => b.setAttribute('aria-current', k === i)); };
+    function monta() {
+      const n = faixa.scrollWidth > faixa.clientWidth + 8 ? Math.ceil((faixa.scrollWidth - 8) / passo()) : 0;
+      pontos.hidden = n < 2;
+      if (pontos.children.length !== n) pontos.innerHTML = Array.from({ length: n }, (_, i) => `<button class="ponto" type="button" aria-label="Ir para a parte ${i + 1} de ${n}"></button>`).join('');
+      marca();
+    }
+    pontos.addEventListener('click', e => { const i = [...pontos.children].indexOf(e.target); if (i >= 0) faixa.scrollTo({ left: i * passo(), behavior: 'smooth' }); });
+    faixa.addEventListener('scroll', marca, { passive: true });
+    new ResizeObserver(monta).observe(faixa);
+    new MutationObserver(() => { faixa.scrollLeft = 0; monta(); }).observe(faixa, { childList: true });
+    monta();
+  }
+
   /* ---------------- Seletor de veículo (cascata) ---------------- */
   function cascata({ tipoInicial, montSel, modSel, anoDe, anoAte, aoMudar }) {
     let tipo = tipoInicial || '';
@@ -384,9 +475,10 @@
     return { setTipo(t) { tipo = t; preencheMont(); }, get tipo() { return tipo; } };
   }
 
-  window.Sermi = { universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, peca, I, ic, veic, PRODUTOS, VEICULOS, LOJAS, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata, estoqueTxt };
+  window.Sermi = { universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, I, ic, veic, PRODUTOS, VEICULOS, LOJAS, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata, estoqueTxt };
   cabecalho();
   carrinho.conta();
   rodape();
   avaliacoes();
+  document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-swiper]').forEach(swiper));
 })();

@@ -1505,4 +1505,6 @@ html:has(.gc[open]){overflow:hidden}
 }
 /* os dois botões da loja cabem lado a lado */
 @media (min-width:60.01rem){.lojas .loja:not(.loja-cta) .loja-acoes .btn{padding-inline:.7rem;font-size:.88rem}}
-@media (max-width:40rem){.lojas[data-swiper] .loja-cta{order:1}.secao-prateleira .secao-cabeca p{padding-bottom:.4rem}}
+@media (max-width:40rem){.lojas[data-swiper] .loja-cta:last-child{grid-column:auto}.secao-prateleira .secao-cabeca p{padding-bottom:.4rem}}
+/* com o cliente logado a nota some e os campos subiam ao lado do título */
+fieldset>legend~*{clear:both}

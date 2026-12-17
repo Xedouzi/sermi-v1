@@ -429,7 +429,7 @@ p{text-wrap:pretty}
 .aplicado .x svg{width:13px;height:13px;fill:currentColor}
 @keyframes entra{from{opacity:0;transform:scale(.92)}}
 .vazio{display:grid;justify-items:center;gap:.6rem;padding:3rem 1rem;text-align:center;border:1px dashed var(--linha-forte);border-radius:var(--raio);color:var(--tinta-2)}
-.vazio h3{color:var(--tinta);font-size:1.15rem}
+.vazio :is(h2,h3){color:var(--tinta);font-size:1.15rem}
 .vitrine{transition:opacity .25s var(--ease)}
 .gaveta-fundo{display:none}
 .ver-resultados{display:none}
@@ -1508,3 +1508,7 @@ html:has(.gc[open]){overflow:hidden}
 @media (max-width:40rem){.lojas[data-swiper] .loja-cta:last-child{grid-column:auto}.secao-prateleira .secao-cabeca p{padding-bottom:.4rem}}
 /* com o cliente logado a nota some e os campos subiam ao lado do título */
 fieldset>legend~*{clear:both}
+/* lugar guardado para o que chega pelo script */
+.tipos-faixa{min-height:44px}
+.contagem{min-height:1.5em}
+@media (max-width:60rem){main{min-height:calc(100vh - 100px)}}

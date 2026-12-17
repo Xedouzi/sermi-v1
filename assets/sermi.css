@@ -7,7 +7,7 @@
 /* Hallmark · waive 42 · logo, busca no centro, entrar e carrinho à direita · o carrinho e a busca ficam no topo como o cliente de autopeças espera */
 /* Hallmark · waive 83 · fotos das prateleiras de produto · a home de loja mostra as fotos de cada produto em Mais vendidos e em categorias como Lubrificantes */
 /* Sermi: novo layout (mock), padrão Ouroborus com filtros no estilo Hipervarejo */
-@font-face{font-family:Archivo;src:url(Archivo.ttf);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(Archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 
 :root{
   color-scheme:only light;
@@ -198,10 +198,10 @@ p{text-wrap:pretty}
 .seta[data-ant]{left:-18px}
 .seta[data-prox]{right:-18px}
 .seta:hover{color:var(--vermelho)}
-.pontos{display:flex;justify-content:center;align-items:end;gap:.45rem;height:28px;padding-bottom:8px}
-.ponto{position:relative;width:26px;height:8px;padding:0;border-radius:999px;border:0;background:var(--linha-forte);cursor:pointer;transform:scaleX(.31);transition:transform .35s var(--ease),background .35s}
-.ponto::after{content:"";position:absolute;inset:-9px 0}
-.ponto[aria-current="true"]{transform:none;background:var(--vermelho)}
+.pontos{display:flex;justify-content:center;align-items:center;height:28px}
+.ponto{position:relative;width:26px;height:28px;padding:0;border:0;background:none;cursor:pointer}
+.ponto::before{content:"";position:absolute;inset:10px 0;border-radius:999px;background:var(--linha-forte);transform:scaleX(.31);transition:transform .35s var(--ease),background .35s}
+.ponto[aria-current="true"]::before{transform:none;background:var(--vermelho)}
 
 @media (max-width:760px){
   .slide{--u:min(50vw,300px);grid-template-rows:auto 1fr;align-items:start}
@@ -237,7 +237,7 @@ p{text-wrap:pretty}
 /* ---------- Comece pelo veículo ---------- */
 .tipos-veiculo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
 .tipo{position:relative;display:grid;overflow:hidden;border-radius:var(--raio);background:var(--tinta);color:var(--branco);text-decoration:none;isolation:isolate}
-.tipo-foto{display:block;aspect-ratio:4/3;overflow:hidden}
+.tipo-foto{display:block;background:var(--escuro-campo);aspect-ratio:4/3;overflow:hidden}
 .tipo-foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .tipo::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,transparent 45%,var(--tinta-a82))}
 .tipo-texto{position:absolute;z-index:1;left:0;right:0;bottom:0;display:grid;gap:.1rem;padding:1rem 1.1rem}
@@ -326,7 +326,7 @@ p{text-wrap:pretty}
 .loja-acoes .icone{width:18px;height:18px}
 .loja-cta{grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--vermelho);color:var(--branco);box-shadow:none}
 .loja-cta h3{font-size:1.4rem}
-.loja-cta p{color:var(--branco-a9);max-width:40ch}
+.loja-cta p{color:var(--branco);max-width:40ch}
 .loja-cta .btn-claro{color:var(--vermelho-forte)}
 @media (max-width:900px){.lojas{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.loja{grid-template-columns:1fr}.loja-foto{min-height:0;aspect-ratio:16/9}.loja-acoes .btn{flex:1}}
@@ -377,7 +377,7 @@ p{text-wrap:pretty}
 .limpar:hover{text-decoration:underline}
 .limpar:disabled{color:var(--apoio);cursor:default;text-decoration:none}
 .meu-veiculo{display:grid;gap:.6rem;padding:1rem;border-radius:var(--raio);background:var(--tinta);color:var(--branco)}
-.meu-veiculo h3{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:700}
+.meu-veiculo h2{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:700}
 .meu-veiculo .icone{width:18px;height:18px}
 .meu-veiculo .campo label{color:var(--rodape-texto)}
 .meu-veiculo .select{border-color:var(--escuro-apagado);background-color:var(--escuro-campo);color:var(--branco);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9CBD1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
@@ -561,7 +561,7 @@ p{text-wrap:pretty}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-@media (max-width:60rem){.trilha a,.link-seta,.resumo-aplicacao a,.exemplo figcaption a,.marca-linha a,.rodape-links a,.fecho-contato a{display:inline-flex;align-items:center;min-height:44px}.ponto{position:relative}.ponto::after{content:"";position:absolute;inset:-18px -9px}}
+@media (max-width:60rem){.trilha a,.link-seta,.resumo-aplicacao a,.exemplo figcaption a,.marca-linha a,.rodape-links a,.fecho-contato a{display:inline-flex;align-items:center;min-height:44px}}
 
 /* Departamentos em carrossel compacto */
 .deps{display:grid;grid-auto-flow:column;grid-auto-columns:128px;gap:1rem;margin:0;padding:4px 4px .75rem;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -955,7 +955,7 @@ p{text-wrap:pretty}
   .com-js .ativo>.td-botao{border-radius:var(--raio) var(--raio) 0 0}
   .com-js .td-painel{border-radius:0 0 var(--raio) var(--raio)}
   .td-painel{padding:.25rem 1.2rem 1.4rem}
-  .com-js .td-painel h3{display:none}
+  .com-js .td-painel h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .td-contato a{display:inline-flex;align-items:center;min-height:44px}
 }
 
@@ -1417,7 +1417,7 @@ html:has(.gc[open]){overflow:hidden}
   #veiculo-pagina{margin-bottom:1rem}
   #veiculo-pagina .meu-veiculo{grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,.85fr);gap:.5rem;padding:.75rem}
   #veiculo-pagina .linha2{display:contents}
-  #veiculo-pagina h3,#veiculo-pagina .opcao-uni{grid-column:1/-1}
+  #veiculo-pagina h2,#veiculo-pagina .opcao-uni{grid-column:1/-1}
   #veiculo-pagina .campo label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   #veiculo-pagina .select{height:44px;padding:0 1.4rem 0 .6rem;background-position:right .35rem center;font-size:1rem;font-stretch:80%;text-overflow:ellipsis}
   #veiculo-pagina .meu-veiculo:not(.escolhido) .opcao-uni{display:none}
@@ -1479,3 +1479,30 @@ html:has(.gc[open]){overflow:hidden}
   .qs-linha li::before{left:0;top:0;z-index:1}
   .qs-linha li:not(:last-child)::after{content:"";position:absolute;left:0;right:-.75rem;top:calc(var(--ponto)/2 - 1px);height:2px;background:var(--vermelho-borda)}
 }
+
+/* ===== Revisão: iPhone dá zoom na página ao tocar em campo com letra menor que 16px ===== */
+@media (pointer:coarse){input,select,textarea,.busca input,.ordenar .select,.frete input{font-size:1rem!important}}
+
+/* o topo entra pelo script: guarda o lugar para a página não pular */
+#topo{min-height:139px}
+@media (max-width:60rem){#topo{min-height:184px}}
+@media (max-width:40rem){#topo{min-height:106px}}
+@media (max-width:22.49rem){#topo{min-height:154px}}
+
+/* o botão do WhatsApp não tapa o fim do rodapé */
+@media (max-width:1400px){.rodape-base{padding-bottom:5.5rem}}
+
+/* título na mesma linha do link; o texto usa a largura toda embaixo */
+@media (max-width:40rem){
+  .secao-cabeca:has(>div):has(>.link-seta,>.rolar-par){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;align-items:center}
+  .secao-cabeca:has(>.link-seta,>.rolar-par)>div{display:contents}
+  .secao-cabeca:has(>.link-seta,>.rolar-par)>div p{grid-row:2;grid-column:1/-1;margin:0}
+  .secao-cabeca .link-seta{white-space:nowrap}
+  .qs-cabeca>div h2,.qs-cabeca .link-seta{grid-column:1/-1}
+  .secao-prateleira{padding-block:1rem 1.35rem}
+  .secao-prateleira .secao-cabeca{align-items:center;margin-bottom:.35rem}
+  .rodape-links{row-gap:0}
+}
+/* os dois botões da loja cabem lado a lado */
+@media (min-width:60.01rem){.lojas .loja:not(.loja-cta) .loja-acoes .btn{padding-inline:.7rem;font-size:.88rem}}
+@media (max-width:40rem){.lojas[data-swiper] .loja-cta{order:1}.secao-prateleira .secao-cabeca p{padding-bottom:.4rem}}

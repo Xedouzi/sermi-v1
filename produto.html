@@ -8,7 +8,9 @@
 <meta name="description" content="Kit coxim dianteiro do motor, superior e inferior, Suporte Rei R9024 para Ford Cargo 1722 a 3132. R$ 119,62 na Sermi Auto Peças.">
 <link rel="icon" href="assets/logo-sermi.svg">
 <script>document.documentElement.className = 'abrindo'</script>
-<link rel="stylesheet" href="assets/sermi.css?v=202612171605">
+<link rel="preconnect" href="https://cdn.shoppub.io">
+<link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/sermi.css?v=202612171650">
 </head>
 <body data-pagina="produto">
 <div id="topo"></div>
@@ -98,11 +100,11 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=202612171605"></script>
-<script src="assets/sermi.js?v=202612171605"></script>
-<script src="assets/vitrines.js?v=202612171605"></script>
-<script src="assets/fichas.js?v=202612171605"></script>
-<script src="assets/catalogo.js?v=202612171605"></script>
+<script src="assets/vendidos.js?v=202612171650"></script>
+<script src="assets/sermi.js?v=202612171650"></script>
+<script src="assets/vitrines.js?v=202612171650"></script>
+<script src="assets/fichas.js?v=202612171650"></script>
+<script src="assets/catalogo.js?v=202612171650"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -138,6 +140,7 @@
   $('p-est').classList.toggle('baixo', est > 0 && est < 3);
   $('p-est').classList.toggle('sem', !est);
   $('p-comprar').disabled = !est;
+  if (!est) { $('p-comprar').textContent = 'Esgotado'; $('p-comprar').parentElement.querySelectorAll('.qtd button, .qtd input').forEach(x => { x.disabled = true; }); }
   if (!est) { $('p-retira').textContent = 'Consulte no WhatsApp'; $('p-retira').className = ''; }
   $('p-zap').href = S.ZAP + '?text=' + encodeURIComponent(`Olá! Quero confirmar se esta peça serve no meu veículo: ${p.nome} (cód. ${ficha.sku}).`);
   const semDesc = 'Este produto ainda não tem descrição. Fale com um vendedor no WhatsApp para confirmar a aplicação.';

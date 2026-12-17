@@ -10,7 +10,9 @@
 <base href="/sermi-v1/">
 <script>if (!location.hostname.endsWith('github.io')) document.querySelector('base').href = '/'; /* fora do GitHub Pages o site fica na raiz */</script>
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=202612171605">
+<link rel="preconnect" href="https://cdn.shoppub.io">
+<link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/sermi.css?v=202612171650">
 </head>
 <body data-pagina="404">
 <div id="topo"></div>
@@ -20,7 +22,7 @@
     <div class="er-texto">
       <h1 id="t-erro">Esta página não existe</h1>
       <p>O endereço pode ter mudado ou a peça saiu do site. Busque pelo nome ou pelo código.</p>
-      <form class="busca" role="search" action="categoria.html">
+      <form class="busca" role="search" aria-label="Buscar a peça" action="categoria.html">
         <label class="sr-only" for="busca-erro">Nome ou código da peça</label>
         <input id="busca-erro" name="q" type="search" placeholder="Nome ou código da peça" autocomplete="off" required>
         <button type="submit" aria-label="Buscar peça" data-icone="busca"></button>
@@ -59,10 +61,10 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=202612171605"></script>
-<script src="assets/sermi.js?v=202612171605"></script>
-<script src="assets/vitrines.js?v=202612171605"></script>
-<script src="assets/fichas.js?v=202612171605"></script>
+<script src="assets/vendidos.js?v=202612171650"></script>
+<script src="assets/sermi.js?v=202612171650"></script>
+<script src="assets/vitrines.js?v=202612171650"></script>
+<script src="assets/fichas.js?v=202612171650"></script>
 <script>
 (function () {
   const S = window.Sermi, $ = id => document.getElementById(id);

@@ -272,13 +272,13 @@
     };
   })();
 
-  function card(p, compat) {
+  function card(p, compat, ja) { /* ja: está na primeira tela, carrega a foto na hora */
     const etq = [];
     if (compat) etq.push(`<span class="etiqueta ${compat.ok ? 'etiqueta-verde' : 'etiqueta-clara'}">${compat.texto}</span>`);
     if (VENDIDOS().slice(0, 20).includes(p.id)) etq.push('<span class="etiqueta etiqueta-vermelha">Mais vendido</span>');
     if (p.tipos.length === 1 && !compat) etq.push(`<span class="etiqueta etiqueta-clara">${VEICULOS[p.tipos[0]].nome}</span>`);
     return `<li><article class="produto">
-      <a class="produto-foto" href="produto.html?id=${p.id}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" loading="lazy" width="300" height="300"><span class="etiquetas">${etq.join('')}</span></a>
+      <a class="produto-foto" href="produto.html?id=${p.id}" tabindex="-1" aria-hidden="true"><img src="${p.img}" alt="" ${ja ? 'fetchpriority="high"' : 'loading="lazy"'} width="300" height="300"><span class="etiquetas">${etq.join('')}</span></a>
       <div class="produto-info">
         <span class="produto-marca">${p.marca}</span>
         <h3 class="produto-nome"><a href="produto.html?id=${p.id}">${p.nome}</a></h3>
@@ -366,7 +366,7 @@
         <span>Sermi Auto Peças LTDA, desde 1988<br>CNPJ 58.419.227/0001-56, Cravinhos - SP</span>
       </div>
     </footer>
-    <a class="zap-flutuante" href="${ZAP}" aria-label="Falar no WhatsApp">${ic('conversa', '')}</a>`;
+    <aside aria-label="Atendimento"><a class="zap-flutuante" href="${ZAP}" aria-label="Falar no WhatsApp">${ic('conversa', '')}</a></aside>`;
   }
 
 
@@ -442,6 +442,7 @@
     function monta() {
       const n = faixa.scrollWidth > faixa.clientWidth + 8 ? Math.ceil((faixa.scrollWidth - 8) / passo()) : 0;
       pontos.hidden = n < 2;
+      if (n < 2) faixa.removeAttribute('tabindex'); else faixa.tabIndex = 0; /* desliza também pelo teclado */
       if (pontos.children.length !== n) pontos.innerHTML = Array.from({ length: n }, (_, i) => `<button class="ponto" type="button" aria-label="Ir para a parte ${i + 1} de ${n}"></button>`).join('');
       marca();
     }

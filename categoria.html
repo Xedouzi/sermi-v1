@@ -7,7 +7,9 @@
 <title>Peças automotivas | Sermi Auto Peças</title>
 <meta name="description" content="Peças para carro, van, picape e caminhão com filtro por montadora, modelo e ano. Retire em uma das 5 lojas Sermi ou receba em casa.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=202612171605">
+<link rel="preconnect" href="https://cdn.shoppub.io">
+<link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/sermi.css?v=202612171650">
 </head>
 <body data-pagina="categoria">
 <div id="topo"></div>
@@ -37,7 +39,7 @@
       </div>
 
       <div class="meu-veiculo" id="meu-veiculo">
-        <h3><span data-icone="carroIcone"></span>Meu veículo</h3>
+        <h2><span data-icone="carroIcone"></span>Meu veículo</h2>
         <div class="campo"><label for="v-mont">Montadora</label><select class="select" id="v-mont"></select></div>
         <div class="linha2">
           <div class="campo"><label for="v-mod">Modelo</label><select class="select" id="v-mod" disabled></select></div>
@@ -107,12 +109,12 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=202612171605"></script>
-<script src="assets/sermi.js?v=202612171605"></script>
-<script src="assets/vitrines.js?v=202612171605"></script>
-<script src="assets/fichas.js?v=202612171605"></script>
-<script src="assets/buscador.js?v=202612171605"></script>
-<script src="assets/catalogo.js?v=202612171605"></script>
+<script src="assets/vendidos.js?v=202612171650"></script>
+<script src="assets/sermi.js?v=202612171650"></script>
+<script src="assets/vitrines.js?v=202612171650"></script>
+<script src="assets/fichas.js?v=202612171650"></script>
+<script src="assets/buscador.js?v=202612171650"></script>
+<script src="assets/catalogo.js?v=202612171650"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -357,7 +359,7 @@
     $('#abrir-filtros').lastChild.textContent = n ? `Filtros (${n})` : 'Filtros';
 
     const lista = $('#resultados');
-    lista.innerHTML = res.length ? res.slice(0, mostra).map(p => S.card(p, selo(p))).join('') : `<li style="grid-column:1/-1"><div class="vazio">${S.ic('busca')}<h3>Nenhuma peça com esses filtros</h3><p>Tire um filtro ou fale com a gente: um vendedor procura a peça certa pro seu veículo.</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center"><button class="btn btn-contorno" type="button" id="desfaz">Remover o último filtro</button><a class="btn btn-zap" href="${S.ZAP}">Pedir ajuda no WhatsApp</a></div></div></li>`;
+    lista.innerHTML = res.length ? res.slice(0, mostra).map((p, i) => S.card(p, selo(p), i < 4)).join('') : `<li style="grid-column:1/-1"><div class="vazio">${S.ic('busca')}<h3>Nenhuma peça com esses filtros</h3><p>Tire um filtro ou fale com a gente: um vendedor procura a peça certa pro seu veículo.</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center"><button class="btn btn-contorno" type="button" id="desfaz">Remover o último filtro</button><a class="btn btn-zap" href="${S.ZAP}">Pedir ajuda no WhatsApp</a></div></div></li>`;
     $('#mais').hidden = res.length <= mostra;
     $('#mais').textContent = `Mostrar mais (faltam ${(res.length - mostra).toLocaleString('pt-BR')})`;
     $('#desfaz')?.addEventListener('click', () => { const ult = [...document.querySelectorAll('.aplicado')].pop(); ult && ult.click(); });

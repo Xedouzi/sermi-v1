@@ -7,7 +7,9 @@
 <title>Sermi Auto Peças | Peças para carro, picape e caminhão</title>
 <meta name="description" content="Peças automotivas, óleos e aditivos para carro, van, picape e caminhão. 5 lojas no interior de SP e entrega para todo o Brasil.">
 <link rel="icon" href="assets/logo-sermi.svg">
-<link rel="stylesheet" href="assets/sermi.css?v=202612171605">
+<link rel="preconnect" href="https://cdn.shoppub.io">
+<link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/sermi.css?v=202612171650">
 </head>
 <body data-pagina="home">
 <div id="topo"></div>
@@ -82,10 +84,10 @@
     <div class="container">
       <div class="secao-cabeca"><div><h2 id="t-veiculo">Comece pelo seu veículo</h2><p>Escolha o tipo e a gente mostra só o que serve.</p></div></div>
       <div class="tipos-veiculo" data-swiper>
-        <a class="tipo" href="categoria.html?tipo=carro"><span class="tipo-foto"><img src="https://images.pexels.com/photos/16625624/pexels-photo-16625624.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Carro</strong><small>Passeio e utilitário</small></span></a>
-        <a class="tipo" href="categoria.html?tipo=van"><span class="tipo-foto"><img src="https://images.pexels.com/photos/4620555/pexels-photo-4620555.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Van</strong><small>Carga e passageiros</small></span></a>
-        <a class="tipo" href="categoria.html?tipo=picape"><span class="tipo-foto"><img src="https://images.pexels.com/photos/9367110/pexels-photo-9367110.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Picape</strong><small>Leve e média</small></span></a>
-        <a class="tipo" href="categoria.html?tipo=caminhao"><span class="tipo-foto"><img src="https://images.pexels.com/photos/20234936/pexels-photo-20234936.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Caminhão</strong><small>Linha pesada</small></span></a>
+        <a class="tipo" href="categoria.html?tipo=carro"><span class="tipo-foto"><img crossorigin="anonymous" src="https://images.pexels.com/photos/16625624/pexels-photo-16625624.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Carro</strong><small>Passeio e utilitário</small></span></a>
+        <a class="tipo" href="categoria.html?tipo=van"><span class="tipo-foto"><img crossorigin="anonymous" src="https://images.pexels.com/photos/4620555/pexels-photo-4620555.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Van</strong><small>Carga e passageiros</small></span></a>
+        <a class="tipo" href="categoria.html?tipo=picape"><span class="tipo-foto"><img crossorigin="anonymous" src="https://images.pexels.com/photos/9367110/pexels-photo-9367110.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Picape</strong><small>Leve e média</small></span></a>
+        <a class="tipo" href="categoria.html?tipo=caminhao"><span class="tipo-foto"><img crossorigin="anonymous" src="https://images.pexels.com/photos/20234936/pexels-photo-20234936.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" loading="lazy"></span><span class="tipo-texto"><strong>Caminhão</strong><small>Linha pesada</small></span></a>
       </div>
     </div>
   </section>
@@ -146,10 +148,10 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=202612171605"></script>
-<script src="assets/sermi.js?v=202612171605"></script>
-<script src="assets/vitrines.js?v=202612171605"></script>
-<script src="assets/fichas.js?v=202612171605"></script>
+<script src="assets/vendidos.js?v=202612171650"></script>
+<script src="assets/sermi.js?v=202612171650"></script>
+<script src="assets/vitrines.js?v=202612171650"></script>
+<script src="assets/fichas.js?v=202612171650"></script>
 <script>
 (function () {
   const S = window.Sermi;
@@ -164,8 +166,9 @@
   const bp = document.getElementById('pausar-marcas'), mc = document.querySelector('.marcas');
   bp.addEventListener('click', () => { const p = mc.classList.toggle('pausado'); bp.setAttribute('aria-pressed', p); bp.textContent = p ? 'Continuar' : 'Pausar'; });
 
-  // vitrine
-  document.getElementById('vendidos').innerHTML = window.SERMI_VENDIDOS.vitrine.map(p => S.card(p)).join('');
+  // vitrine: peça esgotada vai para o fim da fila
+  const temAntes = (a, b) => (b.est > 0) - (a.est > 0);
+  document.getElementById('vendidos').innerHTML = [...window.SERMI_VENDIDOS.vitrine].sort(temAntes).map(p => S.card(p)).join('');
 
   // prateleiras por categoria
   const V = window.SERMI_VITRINES || {};
@@ -173,7 +176,7 @@
     const id = 'prat-' + i;
     return `<section class="secao secao-prateleira" aria-labelledby="t-${id}"><div class="container">
       <div class="secao-cabeca"><h2 id="t-${id}">${cat}</h2><span class="rolar-par"><a class="link-seta" href="categoria.html?cat=${cat}">Ver todos</a><button class="rolar" type="button" data-rolar="${id}" data-dir="-1" aria-label="Voltar em ${cat}"></button><button class="rolar" type="button" data-rolar="${id}" data-dir="1" aria-label="Avançar em ${cat}"></button></span></div>
-      <ul class="vitrine vitrine-trilho" id="${id}">${lista.map(p => S.card(p)).join('')}</ul>
+      <ul class="vitrine vitrine-trilho" id="${id}">${[...lista].sort(temAntes).map(p => S.card(p)).join('')}</ul>
     </div></section>`;
   }).join('');
 
@@ -205,7 +208,7 @@
       <p>Mande o modelo, o ano ou uma foto da peça antiga. Um vendedor responde e separa na loja mais perto de você.</p>
       <div class="loja-acoes"><a class="btn btn-claro" href="${S.ZAP}" target="_blank" rel="noopener">${S.ic('conversa')}Chamar no WhatsApp</a></div>
     </div>
-    <img class="cta-foto" src="https://images.pexels.com/photos/6720541/pexels-photo-6720541.jpeg?auto=compress&cs=tinysrgb&w=1260" alt="Mecânico mostrando uma lista de peças a um cliente, com um caminhão ao fundo" width="1260" height="840" loading="lazy">
+    <img class="cta-foto" crossorigin="anonymous" src="https://images.pexels.com/photos/6720541/pexels-photo-6720541.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mecânico mostrando uma lista de peças a um cliente, com um caminhão ao fundo" width="1260" height="840" loading="lazy">
   </article>`;
 })();
 </script>

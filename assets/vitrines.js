@@ -8,7 +8,7 @@ window.SERMI_VITRINES = {
    "preco": 514.61,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/aoefbvyd/71595-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-diesel-lubrax-top-turbo-essencial-15w40-balde-20-litros-71595/",
-   "est": 38,
+   "est": 35,
    "tipos": [
     "caminhao"
    ],
@@ -31,7 +31,7 @@ window.SERMI_VITRINES = {
    "preco": 52.55,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/sgkuhpep/63714-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-mobil-5w30-api-sm-sn-alta-performance-1-litro/",
-   "est": 165,
+   "est": 134,
    "tipos": [
     "carro"
    ],
@@ -82,7 +82,7 @@ window.SERMI_VITRINES = {
    "preco": 45.09,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
    "href": "https://www.sermi.com.br/produto/oleo-motor-5w30-mobil-super-sintetico-api-sp-multimarcas-76139/",
-   "est": 144,
+   "est": 116,
    "tipos": [
     "carro",
     "van",
@@ -102,7 +102,7 @@ window.SERMI_VITRINES = {
    "preco": 391.69,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/lxlfxsdb/file.png",
    "href": "https://www.sermi.com.br/produto/oleo-hidraulico-ectron-iso-68-vr-lub-balde-20-litros/",
-   "est": 56,
+   "est": 50,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -117,7 +117,7 @@ window.SERMI_VITRINES = {
    "preco": 21.73,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/aa6ff1e39ceeef1033fff447737b435ccdd5dce8/5f75d53b1e7b5.jpg",
    "href": "https://www.sermi.com.br/produto/fluido-p-freio-dot-3-500ml-bosch/",
-   "est": 147,
+   "est": 133,
    "tipos": [
     "carro",
     "van",
@@ -306,7 +306,7 @@ window.SERMI_VITRINES = {
    "preco": 110.34,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/87d6a4fcf88e8db91a794eeff927a74bfaa1b8f8/64b836bb86dc5.jpg",
    "href": "https://www.sermi.com.br/produto/pacote-de-rebite-aluminio-10x14-para-lona-de-freio-linha-pesada-caminhoes-71623/",
-   "est": 2,
+   "est": 42,
    "tipos": [
     "caminhao"
    ],
@@ -657,7 +657,7 @@ window.SERMI_VITRINES = {
    "preco": 76.77,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/xmmqradg/file.png",
    "href": "https://www.sermi.com.br/produto/par-terminal-direcao-corsa-classic-celta-prisma-2001-em-diante-14mm/",
-   "est": 2,
+   "est": 0,
    "tipos": [
     "carro"
    ],

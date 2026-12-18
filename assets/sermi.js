@@ -150,7 +150,7 @@
     if (lista) return lista;
     const m = new Map();
     const vitrines = Object.entries(window.SERMI_VITRINES || {}).flatMap(([cat, l]) => l.map(p => ({ ...p, cat })));
-    [...PRODUTOS, ...vitrines, ...(window.SERMI_EXTRAS || [])].forEach(p => { if (!m.has(p.id)) m.set(p.id, { tipos: [], mont: [], anos: [], pos: [], vendas: 0, aplica: '', ...p }); });
+    [...PRODUTOS, ...vitrines, ...(window.SERMI_EXTRAS || []), ...((window.SERMI_VENDIDOS || {}).vitrine || [])].forEach(p => { if (!m.has(p.id)) m.set(p.id, { tipos: [], mont: [], anos: [], pos: [], vendas: 0, aplica: '', ...p }); });
     completo(m);
     VENDIDOS().forEach((id, i, l) => { if (m.has(id)) m.get(id).vendas = l.length - i; });
     return (lista = [...m.values()]);

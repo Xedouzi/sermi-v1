@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/logo-sermi.svg">
 <link rel="preconnect" href="https://cdn.shoppub.io">
 <link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/sermi.css?v=202612210814">
+<link rel="stylesheet" href="assets/sermi.css?v=202612211155">
 </head>
 <body data-pagina="categoria">
 <div id="topo"></div>
@@ -110,27 +110,32 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=202612210814"></script>
-<script src="assets/sermi.js?v=202612210814"></script>
-<script src="assets/vitrines.js?v=202612210814"></script>
-<script src="assets/fichas.js?v=202612210814"></script>
-<script src="assets/buscador.js?v=202612210814"></script>
-<script src="assets/catalogo.js?v=202612210814"></script>
+<script src="assets/vendidos.js?v=202612211155"></script>
+<script src="assets/sermi.js?v=202612211155"></script>
+<script src="assets/vitrines.js?v=202612211155"></script>
+<script src="assets/fichas.js?v=202612211155"></script>
+<script src="assets/buscador.js?v=202612211155"></script>
 <script>
-(function () {
+/* catálogo em partes (assets/catalogo/): primeiro só o índice, para saber de que departamentos o endereço precisa */
+window.Sermi.carrega({ deps: [] }).catch(() => {}).then(async function () {
   const S = window.Sermi;
   const $ = (s, r = document) => r.querySelector(s);
   document.querySelectorAll('[data-icone]').forEach(el => el.outerHTML = S.ic(el.dataset.icone));
 
   const norm = (t) => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const url = new URLSearchParams(location.search);
-  const TODOS = S.catalogo();
+  /* com departamento no endereço e sem busca, abre só com ele e completa o resto em segundo plano; busca e "todas as peças" baixam tudo */
+  const K0 = window.SERMI_CATALOGO || {}, ARV0 = K0.arvore || {};
+  const pedidos = [...url.getAll('cat'), ...url.getAll('sub')].map((v) => (K0.deps || []).find((d) => norm(d) === norm(v)) || Object.keys(ARV0).find((d) => ARV0[d].some((s) => norm(s) === norm(v)))).filter(Boolean);
+  const parcial = !url.get('q') && pedidos.length > 0;
+  await S.carrega(parcial ? { deps: pedidos } : undefined).catch(() => {});
+  let TODOS = S.catalogo();
   /* o endereço é texto de fora: só entra o que existe no catálogo, e a busca é escapada ao ir para a tela */
   const esc = (t) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const ARVORE = (window.SERMI_CATALOGO || {}).arvore || {};
-  const DEPS = [...new Set(TODOS.flatMap((p) => p.cats || [p.cat]))];
+  const DEPS = [...new Set([...TODOS.flatMap((p) => p.cats || [p.cat]), ...((window.SERMI_CATALOGO || {}).deps || [])])];
   const acha = (lista, v) => lista.find((x) => norm(x) === norm(v));
-  const marcasUrl = url.getAll('marca').map((v) => acha(TODOS.map((p) => p.marca), v)).filter(Boolean);
+  const marcasUrl = url.getAll('marca').map((v) => acha([...TODOS.map((p) => p.marca), ...((window.SERMI_CATALOGO || {}).marcas || [])], v)).filter(Boolean);
   /* o link pode trazer o departamento ou a subcategoria (cat=Graxas abre Lubrificantes > Graxas) */
   const catsUrl = new Set(), subsUrl = new Set();
   [...url.getAll('cat'), ...url.getAll('sub')].forEach((v) => {
@@ -243,7 +248,8 @@
     if (estado[grupo].size) sum.insertAdjacentHTML('beforeend', `<span class="conta">${estado[grupo].size}</span>`);
   }
   const unicos = (f) => [...new Set(TODOS.flatMap(f))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-  const CATS = unicos(p => p.cats), MARCAS = unicos(p => p.marca ? [p.marca] : []), POS = unicos(p => p.pos);
+  const facetas = () => [unicos(p => p.cats), unicos(p => p.marca ? [p.marca] : []), unicos(p => p.pos)];
+  let [CATS, MARCAS, POS] = facetas();
 
   document.querySelectorAll('.grupo').forEach(g => {
     g.addEventListener('change', (e) => {
@@ -370,14 +376,20 @@
     history.replaceState(null, '', u.toString() ? '?' + u : location.pathname);
   }
   const centra = () => { const b = tiposEl.querySelector('[aria-pressed="true"]'); if (b) tiposEl.scrollLeft = b.offsetLeft - tiposEl.offsetLeft - (tiposEl.clientWidth - b.offsetWidth) / 2; };
-  /* a descrição só é baixada quando há busca; se falhar, a busca segue pelo nome, código e veículo */
-  if (!estado.q) { render(); centra(); return; }
+  /* a descrição só é baixada quando há busca, e só as partes com as palavras buscadas (assets/busca/); se falhar, a busca segue pelo nome, código e veículo */
+  if (!estado.q) {
+    render(); centra();
+    /* o resto do catálogo chega depois: só a contagem dos outros departamentos muda */
+    if (parcial) S.carrega().then(() => { TODOS = S.catalogo(); [CATS, MARCAS, POS] = facetas(); render(); }).catch(() => {});
+    return;
+  }
   $('#contagem').textContent = 'Buscando...';
-  const s = document.createElement('script');
-  s.src = 'assets/busca.js' + (($('script[src*="catalogo.js"]') || {}).src || '').replace(/^[^?]*/, '');
-  s.onload = s.onerror = () => { achador = null; render(); centra(); };
-  document.head.append(s);
-})();
+  const versao = (($('script[src*="sermi.js"]') || {}).src || '').replace(/^[^?]*/, '');
+  window.SermiBusca.indice('assets/busca/', versao)
+    .then(async (ind) => { const r = window.SermiBusca(TODOS, (window.SERMI_CATALOGO || {}).modelos || [], ind)(estado.q); await ind.carrega(r.precisa); achador = r; })
+    .catch(() => { achador = null; })
+    .then(() => { render(); centra(); });
+});
 </script>
 </body>
 </html>

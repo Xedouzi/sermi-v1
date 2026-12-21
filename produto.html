@@ -10,7 +10,7 @@
 <script>document.documentElement.className = 'abrindo'</script>
 <link rel="preconnect" href="https://cdn.shoppub.io">
 <link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/sermi.css?v=202612210814">
+<link rel="stylesheet" href="assets/sermi.css?v=202612211155">
 </head>
 <body data-pagina="produto">
 <div id="topo"></div>
@@ -100,13 +100,13 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/vendidos.js?v=202612210814"></script>
-<script src="assets/sermi.js?v=202612210814"></script>
-<script src="assets/vitrines.js?v=202612210814"></script>
-<script src="assets/fichas.js?v=202612210814"></script>
-<script src="assets/catalogo.js?v=202612210814"></script>
+<script src="assets/vendidos.js?v=202612211155"></script>
+<script src="assets/sermi.js?v=202612211155"></script>
+<script src="assets/vitrines.js?v=202612211155"></script>
+<script src="assets/fichas.js?v=202612211155"></script>
 <script>
-(function () {
+/* catálogo em partes: baixa só o departamento do produto e as sugestões do "Compre junto" (assets/catalogo/) */
+window.Sermi.carrega({ ids: [Number(new URLSearchParams(location.search).get('id') || 82798)], junto: true }).catch(() => {}).then(async function () {
   const S = window.Sermi;
   document.querySelectorAll('[data-icone]').forEach(el => el.outerHTML = S.ic(el.dataset.icone));
 
@@ -186,9 +186,12 @@
   if (!$('junto-card').hidden) $('junto-dica').textContent = dica;
   if (!$('junto-card').hidden) $('junto').innerHTML = `<a class="junto" href="produto.html?id=${j.id}"><img src="${j.img}" alt=""><span><span>${j.nome}</span><strong>${S.brl(j.preco)}</strong></span></a><button class="btn btn-contorno btn-bloco" type="button" data-comprar="${j.id}">Adicionar junto</button>`;
   $('p-todas').href = $('p-cat').href;
-  const outros = [...new Set([...todos.filter(x => x.cat === p.cat && x.subs?.[0] === p.subs?.[0]), ...todos.filter(x => x.cat === p.cat), ...todos])].filter(x => x !== p && x.est > 0 && (!p.tipos.length || S.mesmoTipo(x, p)));
+  const escolhe = (l) => [...new Set([...l.filter(x => x.cat === p.cat && x.subs?.[0] === p.subs?.[0]), ...l.filter(x => x.cat === p.cat), ...l])].filter(x => x.id !== p.id && x.est > 0 && (!p.tipos.length || S.mesmoTipo(x, p)));
+  let outros = escolhe(todos);
+  /* o departamento não tem 8 peças para mostrar: completa com o resto do catálogo, como antes */
+  if (outros.slice(0, 8).some(x => x.cat !== p.cat) || outros.length < 8) { await S.carrega().catch(() => {}); outros = escolhe(S.catalogo()); }
   $('relacionados').innerHTML = outros.slice(0, 8).map(x => S.card(x)).join('');
-})();
+});
 </script>
 </body>
 </html>

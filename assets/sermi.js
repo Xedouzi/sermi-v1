@@ -152,8 +152,30 @@
     const vitrines = Object.entries(window.SERMI_VITRINES || {}).flatMap(([cat, l]) => l.map(p => ({ ...p, cat })));
     [...PRODUTOS, ...vitrines, ...(window.SERMI_EXTRAS || []), ...((window.SERMI_VENDIDOS || {}).vitrine || [])].forEach(p => { if (!m.has(p.id)) m.set(p.id, { tipos: [], mont: [], anos: [], pos: [], vendas: 0, aplica: '', ...p }); });
     completo(m);
+    /* catálogo em partes ainda incompleto: produto da loja que não veio nas partes baixadas fica de fora, em vez de aparecer com dado de amostra */
+    const K = window.SERMI_CATALOGO;
+    if (K && K.onde && !K.tudo) { const veio = new Set(K.p.map(l => l[0])); [...m.keys()].forEach(id => { if (id in K.onde && !veio.has(id)) m.delete(id); }); }
     VENDIDOS().forEach((id, i, l) => { if (m.has(id)) m.get(id).vendas = l.length - i; });
     return (lista = [...m.values()]);
+  }
+
+  /* Catálogo em partes (assets/catalogo/, gerado por shoppub/scripts/gerar_catalogo_partes.js): cada página baixa só o que usa.
+     carrega({ deps: ['Freios'] }) = departamentos; ({ ids: [82798] }) = a parte de cada produto; ({ junto: true }) = sugestões do "Compre junto";
+     carrega() = tudo. Junta o que já veio, na ordem original, e refaz a lista. Parte que falhar fica de fora e é tentada de novo na próxima vez. */
+  const PASTA = (AQUI || '').replace(/sermi\.js.*/, 'catalogo/'), VERSAO = ((AQUI || '').match(/\?.*/) || [''])[0];
+  let indice;
+  const partes = new Map();
+  const pega = (f) => fetch(PASTA + f + VERSAO).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+  const parte = (f) => partes.get(f) || partes.set(f, pega(f).catch(() => { partes.delete(f); return []; })).get(f);
+  async function carrega(o) {
+    indice = indice || pega('indice.json').catch((e) => { indice = null; throw e; });
+    const I = await indice, n = o ? [...(o.deps || []).map(d => I.deps.indexOf(d)), ...(o.ids || []).map(id => I.onde[id])].filter(x => x >= 0) : I.deps.map((_, i) => i);
+    await Promise.all([...new Set(n)].map(i => parte(`d${i}.json`)).concat(o && o.junto ? [parte('junto.json')] : []));
+    const linhas = new Map();
+    for (const l of await Promise.all(partes.values())) l.forEach(x => linhas.set(x[0], x));
+    window.SERMI_CATALOGO = { ...I, tudo: I.deps.every((_, i) => partes.has(`d${i}.json`)), p: [...linhas.keys()].sort((a, b) => a - b).map(i => linhas.get(i).slice(1)) };
+    lista = null;
+    return window.SERMI_CATALOGO;
   }
 
   /* ---------------- Carrinho (fica só neste navegador) ---------------- */
@@ -203,12 +225,7 @@
     const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     const falta = () => carrinho.itens().some(i => !catalogo().some(p => p.id === i.id) || !(window.SERMI_FICHAS || {})[i.id]);
     /* página sem o catálogo completo: baixa só quando o carrinho tem peça que ela não conhece */
-    const prepara = () => !falta() || window.SERMI_CATALOGO ? Promise.resolve() : new Promise((ok, erro) => {
-      const s = document.createElement('script');
-      s.src = AQUI.replace('sermi.js', 'catalogo.js');
-      s.onload = () => { lista = null; ok(); }; s.onerror = erro;
-      document.head.append(s);
-    });
+    const prepara = () => !falta() ? Promise.resolve() : carrega({ ids: carrinho.itens().map(i => i.id) });
     function cria() {
       d = document.createElement('dialog');
       d.className = 'gc'; d.setAttribute('aria-labelledby', 'gc-titulo');
@@ -476,7 +493,7 @@
     return { setTipo(t) { tipo = t; preencheMont(); }, get tipo() { return tipo; } };
   }
 
-  window.Sermi = { universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, I, ic, veic, PRODUTOS, VEICULOS, LOJAS, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata, estoqueTxt };
+  window.Sermi = { carrega, universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, I, ic, veic, PRODUTOS, VEICULOS, LOJAS, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata, estoqueTxt };
   cabecalho();
   carrinho.conta();
   rodape();

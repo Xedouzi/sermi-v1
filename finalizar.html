@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/logo-sermi.svg">
 <link rel="preconnect" href="https://cdn.shoppub.io">
 <link rel="preload" href="assets/Archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/sermi.css?v=202612210814">
+<link rel="stylesheet" href="assets/sermi.css?v=202612211155">
 </head>
 <body data-pagina="finalizar">
 <div id="topo"></div>
@@ -99,14 +99,14 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=202612210814"></script>
-<script src="assets/vitrines.js?v=202612210814"></script>
-<script src="assets/fichas.js?v=202612210814"></script>
-<script src="assets/catalogo.js?v=202612210814"></script>
-<script src="assets/pedidos.js?v=202612210814"></script>
-<script src="assets/conta.js?v=202612210814"></script>
+<script src="assets/sermi.js?v=202612211155"></script>
+<script src="assets/vitrines.js?v=202612211155"></script>
+<script src="assets/fichas.js?v=202612211155"></script>
+<script src="assets/pedidos.js?v=202612211155"></script>
+<script src="assets/conta.js?v=202612211155"></script>
 <script>
-(function () {
+/* catálogo em partes: baixa só os produtos desta página (assets/catalogo/) */
+window.Sermi.carrega({ ids: window.Sermi.carrinho.itens().map((i) => i.id) }).catch(() => {}).then(function () {
   const S = window.Sermi, F = window.SERMI_FICHAS, $ = id => document.getElementById(id);
   const form = $('fc-form'), itens = S.carrinho.lista();
   if (!itens.length) {
@@ -172,7 +172,7 @@
     scrollTo(0, 0);
     pronto.focus({ preventScroll: true });
   });
-})();
+});
 </script>
 </body>
 </html>

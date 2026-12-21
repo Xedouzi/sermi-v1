@@ -50,18 +50,37 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
     (igual(t).match(/\b[a-z]{1,2} \d{2,4}\b/g) || []).forEach((w) => SIGLAS.has(junto(w)) && s.add(junto(w)));
     return s;
   };
-  const vocabN = new Map(), vocabD = new Map(), soma = (m, w) => m.set(w, (m.get(w) || 0) + 1);
+  const vocabN = new Map(), soma = (m, w) => m.set(w, (m.get(w) || 0) + 1);
+  /* Descrição: o arquivo inteiro (SERMI_BUSCA) ou o índice em partes (SermiBusca.indice), que baixa só as palavras da busca.
+     D.vocab = palavra -> em quantos produtos aparece; D.tem(id, palavra) = a descrição do produto tem a palavra */
+  const D = DESC && DESC.vocab ? DESC : (() => {
+    const vocab = new Map(), sets = new Map();
+    TODOS.forEach((p) => { const s = new Set((DESC[p.id] || '').split(' ')); sets.set(p.id, s); s.forEach((w) => w && soma(vocab, w)); });
+    return { vocab, tem: (id, w) => sets.get(id).has(w) };
+  })();
+  const vocabD = D.vocab, temD = D.tem;
   const ficha = new Map(TODOS.map((p) => {
     const carros = new Set(p.veic.map((v) => junto(norm(v.mod))));
     const f = {
       nome: doTexto(p.nome), comeco: new Set(fatia(p.nome).slice(0, 3).flatMap((w) => [w, ABREV[w] || w])), carros,
       resto: doTexto(`${p.marca} ${p.cats.join(' ')} ${p.subs.join(' ')} ${p.veic.map((v) => v.mont + ' ' + v.mod).join(' ')}`),
-      desc: new Set((DESC[p.id] || '').split(' ')), texto: norm(`${p.nome} ${p.marca} ${p.sku} ${p.cats.join(' ')} ${p.subs.join(' ')} ${p.veic.map((v) => v.mont + ' ' + v.mod).join(' ')}`), colado: junto(norm(p.nome))
+      texto: norm(`${p.nome} ${p.marca} ${p.sku} ${p.cats.join(' ')} ${p.subs.join(' ')} ${p.veic.map((v) => v.mont + ' ' + v.mod).join(' ')}`), colado: junto(norm(p.nome))
     };
-    new Set([...f.nome, ...f.resto]).forEach((w) => soma(vocabN, w)); f.desc.forEach((w) => w && soma(vocabD, w));
+    new Set([...f.nome, ...f.resto]).forEach((w) => soma(vocabN, w));
     return [p, f];
   }));
-  const acha = (w) => { const r = raiz(w), s = new Set(); for (const m of [vocabN, vocabD]) for (const v of m.keys()) if (v === w || raiz(v) === r || (w.length > 2 && v.startsWith(w))) s.add(v); return s; };
+  /* palavras do cadastro parecidas com a digitada: a mesma, a mesma raiz ou que começam com ela. Índice pronto para não varrer tudo a cada palavra */
+  let porRaiz, ordenadas;
+  const acha = (w) => {
+    if (!porRaiz) {
+      porRaiz = new Map(); ordenadas = [...new Set([...vocabN.keys(), ...vocabD.keys()])].sort();
+      ordenadas.forEach((v) => { const r = raiz(v); porRaiz.has(r) ? porRaiz.get(r).push(v) : porRaiz.set(r, [v]); });
+    }
+    const s = new Set(porRaiz.get(raiz(w)) || []);
+    if (vocabN.has(w) || vocabD.has(w)) s.add(w);
+    if (w.length > 2) { let a = 0, z = ordenadas.length; while (a < z) { const m = (a + z) >> 1; ordenadas[m] < w ? a = m + 1 : z = m; } for (; a < ordenadas.length && ordenadas[a].startsWith(w); a++) s.add(ordenadas[a]); }
+    return s;
+  };
 
   /* ---------- Erro de escrita ---------- */
   const som = (w) => w.replace(/ph/g, 'f').replace(/y/g, 'i').replace(/w/g, 'v').replace(/ch|sh/g, 'x').replace(/s?c(?=[ei])/g, 's').replace(/z/g, 's').replace(/qu(?=[ei])/g, 'k').replace(/[cq]/g, 'k').replace(/g(?=[ei])/g, 'j')
@@ -139,6 +158,14 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
       if (ano && carros.some((c) => c !== x)) { x.anos = [ano, ano]; x.sigla = ''; }
       if (x.w && !x.anos) { x.vale = new Set(); [x.w, ...(TAMBEM[x.w] || []), ...(/^[a-z]{5,}$/.test(x.w) && !vocabN.has(x.w) ? [gemea(x.w)] : [])].filter(Boolean).forEach((w) => acha(w).forEach((v) => x.vale.add(v))); }
     });
+    /* palavras da descrição que esta busca consulta: com o índice em partes, só elas são baixadas */
+    const precisa = new Set();
+    termos.forEach((x) => {
+      if (x.vale) x.valeD = [...x.vale].filter((w) => vocabD.has(w));
+      if (x.rx) x.rxD = [...vocabD.keys()].filter((w) => x.rx.some((r) => r.test(w)));
+      x.partes = (x.cru || '').match(/[a-z0-9]+/g) || [];
+      [x.w, x.sigla, ...(x.valeD || []), ...(x.rxD || []), ...x.partes].forEach((w) => w && vocabD.has(w) && precisa.add(w));
+    });
     const dono = termos.filter((x) => x.carro || x.sigla);
     const ehEle = (v, x) => x.sigla ? junto(norm(v.mod)) === x.sigla : x.rx.some((r) => r.test(norm(`${v.mont} ${v.mod}`)));
 
@@ -148,18 +175,18 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
       if (x.anos) {
         const v = p.veic.filter((y) => dono.every((c) => ehEle(y, c)));
         if (v.length) { const a = []; for (let y = x.anos[0]; y <= x.anos[1]; y++) a.push(y); return v.some((y) => a.some((z) => noAno(y, z))) ? 3 : v.some((y) => !y.anos.length) ? 2 : 0; }
-        return x.w && [...f.nome].some((w) => w === x.w) ? 2 : f.desc.has(x.w) ? 1 : 0;
+        return x.w && [...f.nome].some((w) => w === x.w) ? 2 : temD(p.id, x.w) ? 1 : 0;
       }
-      if (x.sigla) return f.nome.has(x.sigla) ? 3 : f.carros.has(x.sigla) || (/^\d+$/.test(x.sigla) && (x.sigla.length > 3 ? f.texto.includes(x.sigla) : new RegExp(`(?<!\\d)${x.sigla}(?!\\d)`).test(f.texto))) ? 2 : f.desc.has(x.sigla) ? 1 : 0;
-      if (x.carro) return x.rx.some((r) => r.test(igual(p.nome))) && p.veic.some((v) => ehEle(v, x)) ? 3 : /* "polo negativo" não é o Polo */ x.rx.some((r) => r.test(f.texto)) ? 2 : x.rx.some((r) => [...f.desc].some((w) => r.test(w))) ? 1 : 0;
+      if (x.sigla) return f.nome.has(x.sigla) ? 3 : f.carros.has(x.sigla) || (/^\d+$/.test(x.sigla) && (x.sigla.length > 3 ? f.texto.includes(x.sigla) : new RegExp(`(?<!\\d)${x.sigla}(?!\\d)`).test(f.texto))) ? 2 : temD(p.id, x.sigla) ? 1 : 0;
+      if (x.carro) return x.rx.some((r) => r.test(igual(p.nome))) && p.veic.some((v) => ehEle(v, x)) ? 3 : /* "polo negativo" não é o Polo */ x.rx.some((r) => r.test(f.texto)) ? 2 : x.rxD.some((w) => temD(p.id, w)) ? 1 : 0;
       if (x.tipo) return PALAVRA_TIPO[x.tipo].test(norm(p.nome)) ? 3 : PALAVRA_TIPO[x.tipo].test(f.texto) || p.tipos.includes(x.tipo) || (dono.length && x.tipo !== 'moto') ? 2 : 0; /* com o carro escrito, "caminhão" não esconde nada */
       for (const w of f.nome) if (x.vale.has(w)) return 3;
       if (/\d/.test(x.w) ? f.texto.includes(x.cru) || (x.w.length > 3 && f.colado.includes(x.w)) : x.w.length > 3 && f.texto.includes(x.w)) return 2;
       for (const w of f.resto) if (x.vale.has(w)) return 2;
-      for (const w of f.desc) if (x.vale.has(w)) return 1;
+      for (const w of x.valeD) if (temD(p.id, w)) return 1;
       /* código com ponto ou traço: na descrição as partes ficam separadas */
-      const partes = x.cru.match(/[a-z0-9]+/g) || [];
-      return partes.length > 1 && partes.every((w) => f.desc.has(w) || f.nome.has(w)) ? 1 : 0;
+      const partes = x.partes;
+      return partes.length > 1 && partes.every((w) => temD(p.id, w) || f.nome.has(w)) ? 1 : 0;
     };
     const guarda = new Map(), primeiro = termos.find((x) => x.vale);
     const calcula = (p) => {
@@ -171,6 +198,24 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
       }
       return guarda.get(p);
     };
-    return { nota: (p) => calcula(p)[0], ordem: (p) => calcula(p)[1], corrigida, termos };
+    return { nota: (p) => calcula(p)[0], ordem: (p) => calcula(p)[1], corrigida, termos, precisa: [...precisa] };
+  };
+};
+
+/* Índice da descrição em partes (assets/busca/, gerado por shoppub/scripts/gerar_indice_busca.js): vocab.json tem todas as palavras,
+   e cada arquivo de p/ guarda as palavras que começam com as mesmas 2 letras e os produtos de cada uma. Só se baixa o que a busca consulta.
+   Uso: const ind = await SermiBusca.indice('assets/busca/', '?v=...'); const r = SermiBusca(produtos, modelos, ind)(texto); await ind.carrega(r.precisa); */
+window.SermiBusca.indice = async (pasta, v = '') => {
+  const pega = (f) => fetch(pasta + f + v).then((r) => { if (!r.ok) throw new Error(pasta + f); return r.json(); });
+  const k = await pega('vocab.json'), vocab = new Map(), lista = new Map(), baixado = new Map();
+  k.w.split(' ').forEach((w, i) => vocab.set(w, k.n[i] || 1));
+  const arquivo = (w) => w.slice(0, k.letras).replace(/[^a-z0-9]/g, '_');
+  return {
+    vocab,
+    tem: (id, w) => { const s = lista.get(w); return !!s && s.has(id); },
+    /* parte que não baixar: a busca segue pelo nome, código e veículo, como antes */
+    carrega: (palavras) => Promise.all([...new Set(palavras.map(arquivo))].map((a) => baixado.get(a) || baixado.set(a, pega(`p/${a}.json`)
+      .then((o) => Object.entries(o).forEach(([w, ids]) => { let id = 0; lista.set(w, new Set(ids.map((d) => (id += d)))); }))
+      .catch(() => baixado.delete(a))).get(a)))
   };
 };

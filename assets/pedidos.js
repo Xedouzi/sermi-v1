@@ -78,6 +78,8 @@
   }
   window.SermiPedidos = {
     lista: () => [...feitos(), ...EXEMPLOS].map(completa).filter(p => p.itens.length),
+    /* códigos de todos os produtos dos pedidos, para baixar só as partes do catálogo deles */
+    ids: () => [...feitos(), ...EXEMPLOS].flatMap(p => p.itens.map(i => i[0])),
     cria(p) {
       const antes = feitos(), n = 10483 + antes.length;
       try { localStorage.setItem(CHAVE, JSON.stringify([{ ...p, n, status: 'pagar', etapas: [new Date()] }, ...antes])); } catch { /* navegador sem armazenamento */ }

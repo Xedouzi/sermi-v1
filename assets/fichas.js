@@ -2,7 +2,7 @@
 window.SERMI_FICHAS = {
 "71595": {
 "sku": "71595",
-"est": 35,
+"est": 33,
 "cheio": 541.69,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/aoefbvyd/71595-1.png",
@@ -16,7 +16,7 @@ window.SERMI_FICHAS = {
 },
 "63714": {
 "sku": "63714",
-"est": 134,
+"est": 106,
 "cheio": 55.32,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/incrqwxm/file.png",
@@ -53,7 +53,7 @@ window.SERMI_FICHAS = {
 },
 "76139": {
 "sku": "76139",
-"est": 116,
+"est": 60,
 "cheio": 47.46,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
@@ -149,7 +149,7 @@ window.SERMI_FICHAS = {
 },
 "75240": {
 "sku": "75240",
-"est": 12,
+"est": 11,
 "cheio": 63.87,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/52f58137eb18fc601cc2ff8ebcb42c2f895a9d04/650ca306d278c.jpg",
@@ -191,7 +191,7 @@ window.SERMI_FICHAS = {
 },
 "78209": {
 "sku": "78209",
-"est": 4,
+"est": 2,
 "cheio": 31.76,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/329df0ece6186e394d2c5ad792d72d6df1366682/667590051467b.jpg",
@@ -219,7 +219,7 @@ window.SERMI_FICHAS = {
 },
 "71623": {
 "sku": "71623",
-"est": 42,
+"est": 41,
 "cheio": 116.15,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/87d6a4fcf88e8db91a794eeff927a74bfaa1b8f8/64b836bb86dc5.jpg",
@@ -403,7 +403,7 @@ window.SERMI_FICHAS = {
 },
 "64885": {
 "sku": "64885",
-"est": 6,
+"est": 5,
 "cheio": 491.45,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/23f8a0f20bec88adf04ef33234957f8f64e450e0/66620b2b290b1.jpg",
@@ -513,7 +513,7 @@ window.SERMI_FICHAS = {
 },
 "45566": {
 "sku": "45566",
-"est": 1,
+"est": 0,
 "cheio": 143.9,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/jqkybnzt/file.png",
@@ -581,7 +581,7 @@ window.SERMI_FICHAS = {
 },
 "70570": {
 "sku": "70570",
-"est": 6,
+"est": 5,
 "cheio": 534.8,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/5bf39638a24abd54ae8071c7c8e5dd6194b65946/6336f1efe1210.jpg",
@@ -771,7 +771,7 @@ window.SERMI_FICHAS = {
 },
 "75371": {
 "sku": "75371",
-"est": 8,
+"est": 6,
 "cheio": 48.12,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/noejmvcl/75371-1.png",
@@ -811,7 +811,7 @@ window.SERMI_FICHAS = {
 },
 "83062": {
 "sku": "83062",
-"est": 12,
+"est": 11,
 "cheio": 182.19,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/ondqsoqk/file.png",
@@ -890,7 +890,7 @@ window.SERMI_FICHAS = {
 },
 "3290": {
 "sku": "03290",
-"est": 4,
+"est": 3,
 "cheio": 636.85,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/azgahvvp/file.jpeg",
@@ -902,7 +902,7 @@ window.SERMI_FICHAS = {
 },
 "5271": {
 "sku": "05271",
-"est": 3,
+"est": 2,
 "cheio": 1007.3,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/bwkilqjs/file.jpeg",
@@ -930,7 +930,7 @@ window.SERMI_FICHAS = {
 },
 "83999": {
 "sku": "83999",
-"est": 271,
+"est": 195,
 "cheio": 7.19,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/nwzmvcld/file.png",
@@ -944,7 +944,7 @@ window.SERMI_FICHAS = {
 },
 "84000": {
 "sku": "84000",
-"est": 185,
+"est": 159,
 "cheio": 4.88,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/lpcwwacm/file.png",
@@ -958,7 +958,7 @@ window.SERMI_FICHAS = {
 },
 "83994": {
 "sku": "83994",
-"est": 29,
+"est": 6,
 "cheio": 9.55,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/dshixdum/file.png",
@@ -972,7 +972,7 @@ window.SERMI_FICHAS = {
 },
 "84178": {
 "sku": "84178",
-"est": 67,
+"est": 48,
 "cheio": 28.76,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/qvnwpeos/file.png",
@@ -1003,7 +1003,7 @@ window.SERMI_EXTRAS = [
 "marca": "Texaco",
 "preco": 605.01,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/azgahvvp/file.jpeg",
-"est": 4,
+"est": 3,
 "cat": "Graxas"
 },
 {
@@ -1013,7 +1013,7 @@ window.SERMI_EXTRAS = [
 "marca": "Texaco",
 "preco": 956.94,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/bwkilqjs/file.jpeg",
-"est": 3,
+"est": 2,
 "cat": "Graxas"
 },
 {
@@ -1033,7 +1033,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 6.83,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/nwzmvcld/file.png",
-"est": 271,
+"est": 195,
 "cat": "Parafusos de Roda Avulso"
 },
 {
@@ -1043,7 +1043,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 4.64,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/lpcwwacm/file.png",
-"est": 185,
+"est": 159,
 "cat": "Parafusos de Roda Avulso"
 },
 {
@@ -1053,7 +1053,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 9.07,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/dshixdum/file.png",
-"est": 29,
+"est": 6,
 "cat": "Parafusos de Roda Avulso"
 },
 {
@@ -1063,7 +1063,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 27.32,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/qvnwpeos/file.png",
-"est": 67,
+"est": 48,
 "cat": "Parafusos de Roda Avulso"
 }
 ];

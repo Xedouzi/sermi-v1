@@ -8,7 +8,7 @@ window.SERMI_VITRINES = {
    "preco": 514.61,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/aoefbvyd/71595-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-diesel-lubrax-top-turbo-essencial-15w40-balde-20-litros-71595/",
-   "est": 35,
+   "est": 33,
    "tipos": [
     "caminhao"
    ],
@@ -31,7 +31,7 @@ window.SERMI_VITRINES = {
    "preco": 52.55,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/sgkuhpep/63714-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-mobil-5w30-api-sm-sn-alta-performance-1-litro/",
-   "est": 134,
+   "est": 106,
    "tipos": [
     "carro"
    ],
@@ -82,7 +82,7 @@ window.SERMI_VITRINES = {
    "preco": 45.09,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
    "href": "https://www.sermi.com.br/produto/oleo-motor-5w30-mobil-super-sintetico-api-sp-multimarcas-76139/",
-   "est": 116,
+   "est": 60,
    "tipos": [
     "carro",
     "van",
@@ -227,7 +227,7 @@ window.SERMI_VITRINES = {
    "preco": 60.68,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/52f58137eb18fc601cc2ff8ebcb42c2f895a9d04/650ca306d278c.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-combustivel-bardahl-fuel-special-cleaner-6-em-1-flex-75240/",
-   "est": 12,
+   "est": 11,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -272,7 +272,7 @@ window.SERMI_VITRINES = {
    "preco": 30.17,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/329df0ece6186e394d2c5ad792d72d6df1366682/667590051467b.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-bardahl-proal-combustivel-alcool-etanol-limpa-bico-motor-200ml-78209/",
-   "est": 4,
+   "est": 2,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -306,7 +306,7 @@ window.SERMI_VITRINES = {
    "preco": 110.34,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/87d6a4fcf88e8db91a794eeff927a74bfaa1b8f8/64b836bb86dc5.jpg",
    "href": "https://www.sermi.com.br/produto/pacote-de-rebite-aluminio-10x14-para-lona-de-freio-linha-pesada-caminhoes-71623/",
-   "est": 42,
+   "est": 41,
    "tipos": [
     "caminhao"
    ],
@@ -591,7 +591,7 @@ window.SERMI_VITRINES = {
    "preco": 466.88,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/23f8a0f20bec88adf04ef33234957f8f64e450e0/66620b2b290b1.jpg",
    "href": "https://www.sermi.com.br/produto/bomba-d-agua-vw-gol-saveiro-voyage-fox-up-nivus-t-cross-virtus-1-0-12v-1-6-16v-2015-indisa-452506-64885/",
-   "est": 6,
+   "est": 5,
    "tipos": [
     "carro",
     "picape"
@@ -764,7 +764,7 @@ window.SERMI_VITRINES = {
    "preco": 136.71,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/jqkybnzt/file.png",
    "href": "https://www.sermi.com.br/produto/barra-direcao-reta-com-regulagem-volkswagen-kombi-clipper-76-ate-2013-bd1655/",
-   "est": 1,
+   "est": 0,
    "tipos": [
     "van"
    ],
@@ -871,7 +871,7 @@ window.SERMI_VITRINES = {
    "preco": 508.06,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/5bf39638a24abd54ae8071c7c8e5dd6194b65946/6336f1efe1210.jpg",
    "href": "https://www.sermi.com.br/produto/roda-de-aco-disco-aro-17-5-pneu-215-75r-sem-camara-6-furos/",
-   "est": 6,
+   "est": 5,
    "tipos": [
     "caminhao"
    ],

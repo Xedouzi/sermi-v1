@@ -14,7 +14,9 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
   const ABREV = { diant: 'dianteiro', dt: 'dianteiro', tras: 'traseiro', esq: 'esquerdo', dir: 'direito', sup: 'superior', inf: 'inferior', comb: 'combustivel', embr: 'embreagem', embreag: 'embreagem', amort: 'amortecedor',
     reserv: 'reservatorio', temp: 'temperatura', inj: 'injecao', rol: 'rolamento', valv: 'valvula', distr: 'distribuicao', transm: 'transmissao', hid: 'hidraulico', hidr: 'hidraulico', ext: 'externo', int: 'interno',
     estab: 'estabilizador', estabil: 'estabilizador', escap: 'escapamento', rad: 'radiador', sist: 'sistema', conj: 'conjunto', limp: 'limpador', lub: 'lubrificante', cil: 'cilindro', susp: 'suspensao', interr: 'interruptor', autom: 'automatico', eletr: 'eletrico', band: 'bandeja' };
-  const PARADAS = new Set('a o as os e em no na nos nas de do da dos das d para pra pro p com c um uma uns umas meu minha que carro carros veiculo automotivo peca pecas negocio coisa lado quero preciso comprar preco barato original completo completa'.split(' '));
+  const PARADAS = new Set(('a o as os e em no na nos nas de do da dos das d para pra pro p com c um uma uns umas meu minha meus minhas que carro carros veiculo automotivo peca pecas negocio coisa lado quero preciso comprar preco barato original completo completa' +
+    /* frase falada: "oq tem pro meu gol", "qual oleo serve no celta" */
+    ' oq q qual quais tem ter tens serve servem vai vale cabe encaixa voce voces vc vcs eu mim me ai la aqui ola oi bom boa dia tarde noite por favor pf pfv obrigado kd cade onde acho achar encontro procuro procurando gostaria queria vende vendem vendo tambem algum alguma alguem sobre quanto custa valor').split(' '));
   const raiz = (w) => {
     if (/\d/.test(w) || w.length < 4) return w;
     w = w.replace(/oes$/, 'ao').replace(/ais$/, 'al').replace(/ois$/, 'ol').replace(/ns?$/, 'm').replace(/(r|z)es$/, '$1').replace(/s$/, '');
@@ -26,7 +28,8 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
   const FRASES = [
     [/\b(motor (de )?)?arranque\b/g, 'motor partida'], [/^(?:palhetas?|limpador(?:es)?|borrach\w*)(?: (?:do|de|da|para|pro))?(?: limpador(?:es)?)?(?: (?:do|de|da|para|pro))? parabrisas?\b/, 'palheta'],
     [/^(?:palhetas?|borrach\w*)(?: (?:do|de|da|para|pro))? limpador(?:es)?\b/, 'palheta'], [/\bluz(?:es)? (?:de |do )?freio\b/g, 'lanterna traseira'], [/^agua (?:de |do |pro |para |para o )?radiador\b/, 'aditivo radiador'],
-    [/\bfiltro (?:de |do )?ar condicionado\b/g, 'filtro cabine'], [/\b(gol|uno|fusca|kombi|celta|palio)(?:zinho|zinha)\b/g, '$1'], [/\bfusquinha\b/g, 'fusca'], [/\beco esporte?\b/g, 'ecosport'], [/\bpretinho\b/g, 'limpa pneu']
+    [/\bfiltro (?:de |do )?ar condicionado\b/g, 'filtro cabine'], [/\b(gol|uno|fusca|kombi|celta|palio)(?:zinho|zinha)\b/g, '$1'], [/\bfusquinha\b/g, 'fusca'], [/\beco esporte?\b/g, 'ecosport'], [/\bpretinho\b/g, 'limpa pneu'],
+    [/\barla ?32\b/g, 'arla'] /* ARLA 32 é o único Arla: o 32 não filtra */
   ];
   const TIPOS = { caminhao: 'caminhao', caminhoes: 'caminhao', truck: 'caminhao', moto: 'moto', motos: 'moto', motocicleta: 'moto', onibus: 'onibus', van: 'van', vans: 'van', picape: 'picape', picapes: 'picape', caminhonete: 'picape', carreta: 'carreta', carretas: 'carreta' };
   const PALAVRA_TIPO = { caminhao: /\b(caminh\w+|cam|truck)\b/, moto: /\bmotos?\b/, onibus: /\bonibus\b/, van: /\bvans?\b/, picape: /\b(picapes?|caminhonetes?|pick-?up)\b/, carreta: /\bcarretas?\b/ };
@@ -119,12 +122,15 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
   const gemea = (w) => { corrige('xxxx'); const s = som(w), m = alvos.filter(([, t]) => t === s).sort((a, b) => b[2] - a[2])[0]; return m ? m[0] : ''; };
 
   /* ---------- Leitura do que foi digitado ---------- */
-  return (digitado) => {
+  let soNome = false; /* conferindo a correção: só nome, código e veículo (a descrição pode não ter sido baixada ainda) */
+  const tem = (id, w) => !soNome && temD(id, w);
+  const le = (digitado, semCorrigir) => {
     let t = igual(digitado).replace(/\s+/g, ' ').trim(), mudou = false;
     const separa = (s) => s.split(/[\s,;/+()"]+/).map((w) => w.replace(/^[^a-z0-9]+|[^a-z0-9!]+$/g, '')).filter(Boolean);
     /* conserta a escrita antes de procurar frases e apelidos */
     const conserta = separa(t).map((w) => {
       if (/[^a-z]/.test(w) || PARADAS.has(w) || CARROS.has(w) || APELIDO[w] || SIGLAS.has(w) || TIPOS[w] || TAMBEM[w] || GERACAO[w] || w === 'arranque' || w === 'pretinho' || /^(gol|uno|fusca|kombi|celta|palio)zinh[oa]$|^fusquinha$|^borrach/.test(w)) return w;
+      if (semCorrigir) return w;
       const c = corrige(w, acha(w).size > 0 && (vocabN.get(w) || 0) < 3);
       if (!c || c === w || (acha(w).size && !CARROS.has(c))) return w;
       mudou = true; return c;
@@ -137,6 +143,8 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
       const w = l[i], j = junto(w), dois = l[i + 1] ? j + junto(l[i + 1]) : '';
       const mont = j.match(/^(mbb?|vw|volks|scania|volvo|ford|cargo|iveco)(\d{2,5})$/);
       if (mont) { l.splice(i, 1, mont[1], mont[2]); i--; continue; }
+      const cola = w.match(/^([a-z]{3,})(\d{1,4})$/); /* só palavra simples: código com ponto ou traço fica inteiro */
+      if (cola && !SIGLAS.has(j) && !vocabN.has(j) && !vocabD.has(j) && !/^(fh|fm|fmx|vm)$/.test(cola[1])) { l.splice(i, 1, cola[1], cola[2]); i--; continue; }
       if (dois && SIGLAS.has(dois) && (/^[a-z]+\d+$/.test(dois) || /^[a-z]+$/.test(dois) || (/^\d{1,2}$/.test(j) && /^\d{3}$/.test(l[i + 1])))) { termos.push({ sigla: dois }); i++; continue; }
       const volvo = (j + (/^\d{3}$/.test(l[i + 1] || '') ? l[i + 1] : '')).match(/^(fh|fm|fmx|vm)(\d{3})$/);
       if (volvo) { if (j === volvo[1]) i++; termos.push({ carro: volvo[1] }); continue; }
@@ -175,31 +183,34 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
       if (x.anos) {
         const v = p.veic.filter((y) => dono.every((c) => ehEle(y, c)));
         if (v.length) { const a = []; for (let y = x.anos[0]; y <= x.anos[1]; y++) a.push(y); return v.some((y) => a.some((z) => noAno(y, z))) ? 3 : v.some((y) => !y.anos.length) ? 2 : 0; }
-        return x.w && [...f.nome].some((w) => w === x.w) ? 2 : temD(p.id, x.w) ? 1 : 0;
+        return x.w && [...f.nome].some((w) => w === x.w) ? 2 : tem(p.id, x.w) ? 1 : 0;
       }
-      if (x.sigla) return f.nome.has(x.sigla) ? 3 : f.carros.has(x.sigla) || (/^\d+$/.test(x.sigla) && (x.sigla.length > 3 ? f.texto.includes(x.sigla) : new RegExp(`(?<!\\d)${x.sigla}(?!\\d)`).test(f.texto))) ? 2 : temD(p.id, x.sigla) ? 1 : 0;
-      if (x.carro) return x.rx.some((r) => r.test(igual(p.nome))) && p.veic.some((v) => ehEle(v, x)) ? 3 : /* "polo negativo" não é o Polo */ x.rx.some((r) => r.test(f.texto)) ? 2 : x.rxD.some((w) => temD(p.id, w)) ? 1 : 0;
+      if (x.sigla) return f.nome.has(x.sigla) ? 3 : f.carros.has(x.sigla) || (/^\d+$/.test(x.sigla) && (x.sigla.length > 3 ? f.texto.includes(x.sigla) : new RegExp(`(?<!\\d)${x.sigla}(?!\\d)`).test(f.texto))) ? 2 : tem(p.id, x.sigla) ? 1 : 0;
+      if (x.carro) return x.rx.some((r) => r.test(igual(p.nome))) && p.veic.some((v) => ehEle(v, x)) ? 3 : /* "polo negativo" não é o Polo */ x.rx.some((r) => r.test(f.texto)) ? 2 : x.rxD.some((w) => tem(p.id, w)) ? 1 : 0;
       if (x.tipo) return PALAVRA_TIPO[x.tipo].test(norm(p.nome)) ? 3 : PALAVRA_TIPO[x.tipo].test(f.texto) || p.tipos.includes(x.tipo) || (dono.length && x.tipo !== 'moto') ? 2 : 0; /* com o carro escrito, "caminhão" não esconde nada */
       for (const w of f.nome) if (x.vale.has(w)) return 3;
       if (/\d/.test(x.w) ? f.texto.includes(x.cru) || (x.w.length > 3 && f.colado.includes(x.w)) : x.w.length > 3 && f.texto.includes(x.w)) return 2;
       for (const w of f.resto) if (x.vale.has(w)) return 2;
-      for (const w of x.valeD) if (temD(p.id, w)) return 1;
+      for (const w of x.valeD) if (tem(p.id, w)) return 1;
       /* código com ponto ou traço: na descrição as partes ficam separadas */
       const partes = x.partes;
-      return partes.length > 1 && partes.every((w) => temD(p.id, w) || f.nome.has(w)) ? 1 : 0;
+      return partes.length > 1 && partes.every((w) => tem(p.id, w) || f.nome.has(w)) ? 1 : 0;
     };
     const guarda = new Map(), primeiro = termos.find((x) => x.vale);
     const calcula = (p) => {
       if (!guarda.has(p)) {
-        const n = termos.map((x) => acerta(p, x)), menor = n.length ? Math.min(...n) : 2;
+        const n = termos.map((x) => acerta(p, x)), menor = n.length ? Math.min(...n) : 0;
         let o = 0;
         if (menor) { o = Math.min(2, menor) * 100 + 20 * n.reduce((a, b) => a + b, 0) / (n.length || 1); if (primeiro) for (const w of ficha.get(p).comeco) if (primeiro.vale.has(w)) { o += 20; break; } }
         guarda.set(p, [Math.min(2, menor), o]);
       }
       return guarda.get(p);
     };
+    /* correção que não acha nenhuma peça (pinça -> pisca de freio): fica o que o cliente escreveu */
+    if (corrigida) { soNome = true; const serve = TODOS.some((p) => termos.every((x) => acerta(p, x) >= 2)); soNome = false; if (!serve) return le(digitado, true); }
     return { nota: (p) => calcula(p)[0], ordem: (p) => calcula(p)[1], corrigida, termos, precisa: [...precisa] };
   };
+  return (digitado) => le(digitado);
 };
 
 /* Índice da descrição em partes (assets/busca/, gerado por shoppub/scripts/gerar_indice_busca.js): vocab.json tem todas as palavras,

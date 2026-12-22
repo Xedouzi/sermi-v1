@@ -31,7 +31,7 @@ window.SERMI_VITRINES = {
    "preco": 52.55,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/sgkuhpep/63714-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-mobil-5w30-api-sm-sn-alta-performance-1-litro/",
-   "est": 106,
+   "est": 27,
    "tipos": [
     "carro"
    ],
@@ -82,7 +82,7 @@ window.SERMI_VITRINES = {
    "preco": 45.09,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
    "href": "https://www.sermi.com.br/produto/oleo-motor-5w30-mobil-super-sintetico-api-sp-multimarcas-76139/",
-   "est": 60,
+   "est": 57,
    "tipos": [
     "carro",
     "van",
@@ -117,7 +117,7 @@ window.SERMI_VITRINES = {
    "preco": 21.73,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/aa6ff1e39ceeef1033fff447737b435ccdd5dce8/5f75d53b1e7b5.jpg",
    "href": "https://www.sermi.com.br/produto/fluido-p-freio-dot-3-500ml-bosch/",
-   "est": 133,
+   "est": 72,
    "tipos": [
     "carro",
     "van",
@@ -242,7 +242,7 @@ window.SERMI_VITRINES = {
    "preco": 107.87,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/ec771d0947a074fe2aceea6da5479333b6cf0552/65df84de5d2fc.jpg",
    "href": "https://www.sermi.com.br/produto/kit-4-aditivos-bardahl-flex-combustivel-limpa-bico-motor-200ml-76762/",
-   "est": 8,
+   "est": 6,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -360,7 +360,7 @@ window.SERMI_VITRINES = {
    "preco": 344.0,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/chxsqgzx/file.png",
    "href": "https://www.sermi.com.br/produto/kit-pastilha-freio-dianteira-traseira-cobreq-hilux-sw4-2016-2026/",
-   "est": 2,
+   "est": 1,
    "tipos": [
     "picape"
    ],
@@ -701,7 +701,7 @@ window.SERMI_VITRINES = {
    "preco": 140.39,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/utvvrpos/file.png",
    "href": "https://www.sermi.com.br/produto/par-jogo-2-terminal-direcao-mb-1313-1513-2013-2213-rosca-28mm/",
-   "est": 1,
+   "est": 0,
    "tipos": [
     "caminhao"
    ],
@@ -954,7 +954,7 @@ window.SERMI_VITRINES = {
    "preco": 1175.33,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/vcahozad/file.jpeg",
    "href": "https://www.sermi.com.br/produto/tanque-plastico-mercedes-benz-1634-1938-s-ls-atego-2425-2426-300-litros/",
-   "est": 1,
+   "est": 0,
    "tipos": [
     "caminhao"
    ],
@@ -1034,7 +1034,7 @@ window.SERMI_VITRINES = {
    "preco": 755.12,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/wbqotica/01949-1.png",
    "href": "https://www.sermi.com.br/produto/tanque-combustivel-plastico-mercedes-benz-608d-708d-100-litros/",
-   "est": 2,
+   "est": 1,
    "tipos": [
     "caminhao"
    ],

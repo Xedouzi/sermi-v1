@@ -2,7 +2,7 @@
 window.SERMI_FICHAS = {
 "71595": {
 "sku": "71595",
-"est": 33,
+"est": 31,
 "cheio": 541.69,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/aoefbvyd/71595-1.png",
@@ -16,7 +16,7 @@ window.SERMI_FICHAS = {
 },
 "63714": {
 "sku": "63714",
-"est": 27,
+"est": 16,
 "cheio": 55.32,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/incrqwxm/file.png",
@@ -41,7 +41,7 @@ window.SERMI_FICHAS = {
 },
 "72067": {
 "sku": "72067",
-"est": 48,
+"est": 47,
 "cheio": 59.32,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/8ff0ec9520b896d6a8aced0cfc853fad0418508a/6689543ee805b.jpg",
@@ -220,7 +220,7 @@ window.SERMI_FICHAS = {
 "71623": {
 "sku": "71623",
 "est": 41,
-"cheio": 116.15,
+"cheio": 129.08,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/87d6a4fcf88e8db91a794eeff927a74bfaa1b8f8/64b836bb86dc5.jpg",
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/c72da9106396cfd1b187d55006511c5151ebc229/64b836bbd251a.jpg",
@@ -771,7 +771,7 @@ window.SERMI_FICHAS = {
 },
 "75371": {
 "sku": "75371",
-"est": 23,
+"est": 9,
 "cheio": 39.13,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/noejmvcl/75371-1.png",
@@ -930,7 +930,7 @@ window.SERMI_FICHAS = {
 },
 "83999": {
 "sku": "83999",
-"est": 194,
+"est": 174,
 "cheio": 7.19,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/nwzmvcld/file.png",
@@ -944,7 +944,7 @@ window.SERMI_FICHAS = {
 },
 "84000": {
 "sku": "84000",
-"est": 143,
+"est": 111,
 "cheio": 4.88,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/lpcwwacm/file.png",
@@ -958,7 +958,7 @@ window.SERMI_FICHAS = {
 },
 "83994": {
 "sku": "83994",
-"est": 5,
+"est": 2,
 "cheio": 9.55,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/dshixdum/file.png",
@@ -972,7 +972,7 @@ window.SERMI_FICHAS = {
 },
 "84178": {
 "sku": "84178",
-"est": 48,
+"est": 43,
 "cheio": 28.76,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/qvnwpeos/file.png",
@@ -1033,7 +1033,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 6.83,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/nwzmvcld/file.png",
-"est": 194,
+"est": 174,
 "cat": "Parafusos de Roda Avulso"
 },
 {
@@ -1043,7 +1043,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 4.64,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/lpcwwacm/file.png",
-"est": 143,
+"est": 111,
 "cat": "Parafusos de Roda Avulso"
 },
 {
@@ -1053,7 +1053,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 9.07,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/dshixdum/file.png",
-"est": 5,
+"est": 2,
 "cat": "Parafusos de Roda Avulso"
 },
 {
@@ -1063,7 +1063,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 27.32,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/qvnwpeos/file.png",
-"est": 48,
+"est": 43,
 "cat": "Parafusos de Roda Avulso"
 }
 ];

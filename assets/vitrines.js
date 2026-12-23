@@ -8,7 +8,7 @@ window.SERMI_VITRINES = {
    "preco": 514.61,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/aoefbvyd/71595-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-diesel-lubrax-top-turbo-essencial-15w40-balde-20-litros-71595/",
-   "est": 33,
+   "est": 31,
    "tipos": [
     "caminhao"
    ],
@@ -31,7 +31,7 @@ window.SERMI_VITRINES = {
    "preco": 52.55,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/sgkuhpep/63714-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-mobil-5w30-api-sm-sn-alta-performance-1-litro/",
-   "est": 27,
+   "est": 16,
    "tipos": [
     "carro"
    ],
@@ -67,7 +67,7 @@ window.SERMI_VITRINES = {
    "preco": 56.35,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/8ff0ec9520b896d6a8aced0cfc853fad0418508a/6689543ee805b.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-bardahl-power-diesel-500ml-72067/",
-   "est": 48,
+   "est": 47,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -178,7 +178,7 @@ window.SERMI_VITRINES = {
    "preco": 56.35,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/8ff0ec9520b896d6a8aced0cfc853fad0418508a/6689543ee805b.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-bardahl-power-diesel-500ml-72067/",
-   "est": 48,
+   "est": 47,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -303,7 +303,7 @@ window.SERMI_VITRINES = {
    "id": 71623,
    "nome": "Pacote Rebite 10X14 Alumínio Maciço",
    "marca": "Dibor",
-   "preco": 110.34,
+   "preco": 122.63,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/87d6a4fcf88e8db91a794eeff927a74bfaa1b8f8/64b836bb86dc5.jpg",
    "href": "https://www.sermi.com.br/produto/pacote-de-rebite-aluminio-10x14-para-lona-de-freio-linha-pesada-caminhoes-71623/",
    "est": 41,

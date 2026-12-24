@@ -2,7 +2,7 @@
 window.SERMI_FICHAS = {
 "71595": {
 "sku": "71595",
-"est": 31,
+"est": 26,
 "cheio": 541.69,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/aoefbvyd/71595-1.png",
@@ -16,7 +16,7 @@ window.SERMI_FICHAS = {
 },
 "63714": {
 "sku": "63714",
-"est": 16,
+"est": 6,
 "cheio": 55.32,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/incrqwxm/file.png",
@@ -53,7 +53,7 @@ window.SERMI_FICHAS = {
 },
 "76139": {
 "sku": "76139",
-"est": 57,
+"est": 32,
 "cheio": 47.46,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
@@ -65,7 +65,7 @@ window.SERMI_FICHAS = {
 },
 "9781": {
 "sku": "09781",
-"est": 50,
+"est": 36,
 "cheio": 412.31,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/lxlfxsdb/file.png",
@@ -93,7 +93,7 @@ window.SERMI_FICHAS = {
 },
 "1357": {
 "sku": "01357",
-"est": 36,
+"est": 34,
 "cheio": 664.56,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/60140e1e8cc5e6e9a231200c4a6e9f163401c75a/66632eafc154f.jpg",
@@ -322,7 +322,7 @@ window.SERMI_FICHAS = {
 },
 "71032": {
 "sku": "71032",
-"est": 34,
+"est": 27,
 "cheio": 108.09,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/mytnbdql/file.png",
@@ -665,7 +665,7 @@ window.SERMI_FICHAS = {
 },
 "5219": {
 "sku": "05219",
-"est": 15,
+"est": 14,
 "cheio": 15.81,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/gtiqstfp/file.png",
@@ -771,7 +771,7 @@ window.SERMI_FICHAS = {
 },
 "75371": {
 "sku": "75371",
-"est": 9,
+"est": 2,
 "cheio": 39.13,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/noejmvcl/75371-1.png",
@@ -930,7 +930,7 @@ window.SERMI_FICHAS = {
 },
 "83999": {
 "sku": "83999",
-"est": 174,
+"est": 154,
 "cheio": 7.19,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/nwzmvcld/file.png",
@@ -944,7 +944,7 @@ window.SERMI_FICHAS = {
 },
 "84000": {
 "sku": "84000",
-"est": 111,
+"est": 127,
 "cheio": 4.88,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/lpcwwacm/file.png",
@@ -958,7 +958,7 @@ window.SERMI_FICHAS = {
 },
 "83994": {
 "sku": "83994",
-"est": 2,
+"est": 1,
 "cheio": 9.55,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/dshixdum/file.png",
@@ -972,7 +972,7 @@ window.SERMI_FICHAS = {
 },
 "84178": {
 "sku": "84178",
-"est": 43,
+"est": 38,
 "cheio": 28.76,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/qvnwpeos/file.png",
@@ -1033,7 +1033,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 6.83,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/nwzmvcld/file.png",
-"est": 174,
+"est": 154,
 "cat": "Parafusos de Roda Avulso"
 },
 {
@@ -1043,7 +1043,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 4.64,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/lpcwwacm/file.png",
-"est": 111,
+"est": 127,
 "cat": "Parafusos de Roda Avulso"
 },
 {
@@ -1053,7 +1053,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 9.07,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/dshixdum/file.png",
-"est": 2,
+"est": 1,
 "cat": "Parafusos de Roda Avulso"
 },
 {
@@ -1063,7 +1063,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 27.32,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/qvnwpeos/file.png",
-"est": 43,
+"est": 38,
 "cat": "Parafusos de Roda Avulso"
 }
 ];

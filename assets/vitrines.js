@@ -8,7 +8,7 @@ window.SERMI_VITRINES = {
    "preco": 514.61,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/aoefbvyd/71595-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-diesel-lubrax-top-turbo-essencial-15w40-balde-20-litros-71595/",
-   "est": 31,
+   "est": 26,
    "tipos": [
     "caminhao"
    ],
@@ -31,7 +31,7 @@ window.SERMI_VITRINES = {
    "preco": 52.55,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/sgkuhpep/63714-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-mobil-5w30-api-sm-sn-alta-performance-1-litro/",
-   "est": 16,
+   "est": 6,
    "tipos": [
     "carro"
    ],
@@ -82,7 +82,7 @@ window.SERMI_VITRINES = {
    "preco": 45.09,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
    "href": "https://www.sermi.com.br/produto/oleo-motor-5w30-mobil-super-sintetico-api-sp-multimarcas-76139/",
-   "est": 57,
+   "est": 32,
    "tipos": [
     "carro",
     "van",
@@ -102,7 +102,7 @@ window.SERMI_VITRINES = {
    "preco": 391.69,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/lxlfxsdb/file.png",
    "href": "https://www.sermi.com.br/produto/oleo-hidraulico-ectron-iso-68-vr-lub-balde-20-litros/",
-   "est": 50,
+   "est": 36,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -137,7 +137,7 @@ window.SERMI_VITRINES = {
    "preco": 631.33,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/60140e1e8cc5e6e9a231200c4a6e9f163401c75a/66632eafc154f.jpg",
    "href": "https://www.sermi.com.br/produto/oleo-motor-diesel-mobil-delvac-power-15w40-balde-20-litros/",
-   "est": 36,
+   "est": 34,
    "tipos": [
     "carro",
     "van",
@@ -471,7 +471,7 @@ window.SERMI_VITRINES = {
    "preco": 102.69,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/mytnbdql/file.png",
    "href": "https://www.sermi.com.br/produto/bomba-dagua-chevrolet-corsa-celta-10-14-16-8v-1994-a-2006/",
-   "est": 34,
+   "est": 27,
    "tipos": [
     "carro"
    ],
@@ -995,7 +995,7 @@ window.SERMI_VITRINES = {
    "preco": 15.02,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/gtiqstfp/file.png",
    "href": "https://www.sermi.com.br/produto/tampao-tampa-para-tanque-diesel-sistema-encaixe-caminhoes-273-120-05219/",
-   "est": 15,
+   "est": 14,
    "tipos": [
     "caminhao"
    ],

@@ -82,7 +82,7 @@ window.SERMI_VITRINES = {
    "preco": 45.09,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
    "href": "https://www.sermi.com.br/produto/oleo-motor-5w30-mobil-super-sintetico-api-sp-multimarcas-76139/",
-   "est": 32,
+   "est": 27,
    "tipos": [
     "carro",
     "van",

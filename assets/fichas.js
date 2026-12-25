@@ -53,7 +53,7 @@ window.SERMI_FICHAS = {
 },
 "76139": {
 "sku": "76139",
-"est": 32,
+"est": 27,
 "cheio": 47.46,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
@@ -744,7 +744,7 @@ window.SERMI_FICHAS = {
 "82798": {
 "sku": "82798",
 "est": 0,
-"cheio": 125.92,
+"cheio": 185.77,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/4c1853d52dadd6a8ea6f1484a4d280ba69a84d20/68442d62386cc.jpg",
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/f0ed9334719591c4458d3b7c026b84328b73d3ce/68442d62b60d6.jpg",
@@ -771,7 +771,7 @@ window.SERMI_FICHAS = {
 },
 "75371": {
 "sku": "75371",
-"est": 2,
+"est": 0,
 "cheio": 39.13,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/noejmvcl/75371-1.png",
@@ -799,7 +799,7 @@ window.SERMI_FICHAS = {
 },
 "70425": {
 "sku": "70425",
-"est": 15,
+"est": 14,
 "cheio": 58.3,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/c3e19ffb2b44c7ae72c51118c074920d2deefa79/608c3416011dc.jpg",

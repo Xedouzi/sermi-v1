@@ -16,7 +16,7 @@ window.SERMI_FICHAS = {
 },
 "63714": {
 "sku": "63714",
-"est": 6,
+"est": 1,
 "cheio": 55.32,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/incrqwxm/file.png",
@@ -53,7 +53,7 @@ window.SERMI_FICHAS = {
 },
 "76139": {
 "sku": "76139",
-"est": 22,
+"est": 18,
 "cheio": 47.46,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
@@ -417,7 +417,7 @@ window.SERMI_FICHAS = {
 },
 "80519": {
 "sku": "80519",
-"est": 3,
+"est": 2,
 "cheio": 175.86,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/fspsxnkp/file.png",
@@ -581,7 +581,7 @@ window.SERMI_FICHAS = {
 },
 "70570": {
 "sku": "70570",
-"est": 5,
+"est": 4,
 "cheio": 534.8,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/migration/5bf39638a24abd54ae8071c7c8e5dd6194b65946/6336f1efe1210.jpg",
@@ -944,7 +944,7 @@ window.SERMI_FICHAS = {
 },
 "84000": {
 "sku": "84000",
-"est": 125,
+"est": 109,
 "cheio": 4.88,
 "fotos": [
 "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/sermi/media/uploads/produtos/foto/lpcwwacm/file.png",
@@ -1043,7 +1043,7 @@ window.SERMI_EXTRAS = [
 "marca": "ZM",
 "preco": 4.64,
 "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/lpcwwacm/file.png",
-"est": 125,
+"est": 109,
 "cat": "Parafusos de Roda Avulso"
 },
 {

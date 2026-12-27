@@ -31,7 +31,7 @@ window.SERMI_VITRINES = {
    "preco": 52.55,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/sgkuhpep/63714-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-mobil-5w30-api-sm-sn-alta-performance-1-litro/",
-   "est": 6,
+   "est": 1,
    "tipos": [
     "carro"
    ],
@@ -82,7 +82,7 @@ window.SERMI_VITRINES = {
    "preco": 45.09,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/11e05014ceaa0a000f94f94a0bbc80bf179b27c6/651eb511c599f.jpg",
    "href": "https://www.sermi.com.br/produto/oleo-motor-5w30-mobil-super-sintetico-api-sp-multimarcas-76139/",
-   "est": 22,
+   "est": 18,
    "tipos": [
     "carro",
     "van",
@@ -616,7 +616,7 @@ window.SERMI_VITRINES = {
    "preco": 167.07,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/fspsxnkp/file.png",
    "href": "https://www.sermi.com.br/produto/par-jogo-ponteira-terminal-direcao-volks-6-90-7-100-7-110-8-120-8-140-8-150-9-150-9-160-28mm/",
-   "est": 3,
+   "est": 2,
    "tipos": [
     "caminhao"
    ],
@@ -871,7 +871,7 @@ window.SERMI_VITRINES = {
    "preco": 508.06,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/5bf39638a24abd54ae8071c7c8e5dd6194b65946/6336f1efe1210.jpg",
    "href": "https://www.sermi.com.br/produto/roda-de-aco-disco-aro-17-5-pneu-215-75r-sem-camara-6-furos/",
-   "est": 5,
+   "est": 4,
    "tipos": [
     "caminhao"
    ],

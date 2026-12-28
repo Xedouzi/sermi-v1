@@ -24,7 +24,7 @@ h2{font-size:clamp(1.6rem,2.7vw,2.3rem);letter-spacing:-.03em}
 .banner p{margin:1rem 0 0;font-size:1.12rem;color:#C9CBD1}
 .banner .acoes{margin-top:1.8rem}
 .banner :focus-visible{outline-color:#fff}
-.btn-vazado{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-claro{background:#fff;color:var(--tinta)}
 @keyframes assenta{from{opacity:0;transform:scale(1.04)}}
 @keyframes sobe{from{opacity:0;transform:translateY(12px)}}
 
@@ -127,7 +127,7 @@ h2{font-size:clamp(1.6rem,2.7vw,2.3rem);letter-spacing:-.03em}
 @media (hover:hover) and (pointer:fine){
   .topo nav a:hover,.lojas a:hover,.cabeca a:hover{color:var(--vermelho-forte)}
   .rodape nav a:hover{color:#fff}
-  .btn-vazado:hover{background:#fff;border-color:#fff;color:var(--tinta)}
+  .btn-claro:hover{background:var(--linha)}
   .deps a:hover img{transform:translateY(-6px)}
   .deps a:hover .seta,.veiculos a:hover .seta{transform:translateX(5px)}
   .mais-deps a:hover{background:var(--tinta);color:#fff}

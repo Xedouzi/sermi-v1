@@ -57,6 +57,8 @@
 
   /* ---------------- Dados reais (base 14/12/2026) ---------------- */
   const CDN = 'https://cdn.shoppub.io/cdn-cgi/image/w=600,h=600,q=80,f=auto/sermi/media/';
+  /* NÃO MUDE O FORMATO: a rotina diária troca preço e estoque aqui por texto. Um produto por linha, 4 espaços no começo e os campos
+     nesta ordem: id, sku, nome, marca, preco, est. Com menos de 10 linhas neste formato a rotina para (shoppub/scripts/atualizar_site.py). */
   const PRODUTOS = [
     { id: 82798, sku: '82798', nome: 'Kit Coxim Dianteiro Motor Sup/Inf Ford Novo Cargo 1722 2428 2429 2622 3132 R9024', marca: 'Suporte Rei', preco: 176.48, est: 0, cat: 'Motor', tipos: ['caminhao'], mont: ['Ford'], anos: [2012, 2026], aplica: 'Ford Cargo 1722 a 3132', img: CDN + 'migration/4c1853d52dadd6a8ea6f1484a4d280ba69a84d20/68442d62386cc.jpg', pos: ['Dianteiro'], vendas: 0 },
     { id: 72069, sku: '72069', nome: 'Aditivo Bardahl Combustível Max S10 Diesel 500ml', marca: 'Bardahl', preco: 50.98, est: 899, cat: 'Aditivos', tipos: ['caminhao', 'picape', 'carro', 'van'], mont: [], anos: [], aplica: 'Motores a diesel S10', img: CDN + 'migration/e69535d699671893ee01fb98df0428edd6a48b51/667962673c003.jpg', pos: [], vendas: 0 },

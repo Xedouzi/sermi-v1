@@ -7,6 +7,19 @@
 /* Hallmark · waive 42 · logo, busca no centro, entrar e carrinho à direita · o carrinho e a busca ficam no topo como o cliente de autopeças espera */
 /* Hallmark · waive 83 · fotos das prateleiras de produto · a home de loja mostra as fotos de cada produto em Mais vendidos e em categorias como Lubrificantes */
 /* Sermi: novo layout (mock), padrão Ouroborus com filtros no estilo Hipervarejo */
+/* SUMÁRIO, na ordem do arquivo. Busque pelo nome para chegar ao bloco.
+   A ordem importa: bloco de baixo corrige o de cima. Não mova regra nem junte @media sem conferir a tela.
+
+   Base:      variáveis (:root), Botões, Cabeçalho, Banners, Faixa de vantagens, Seções, Comece pelo veículo,
+              Cards de produto, Marcas, Lojas, Rodapé compacto, WhatsApp flutuante, Trilha
+   Compra:    Listagem, Página de produto
+   Ajustes:   Responsivo, Departamentos em carrossel, Setas dos trilhos, Prateleiras por categoria, Trilhos de produto,
+              Cabeçalho do celular, Card de produto mais compacto (celular) e mais discreto (computador), Botão Adicionar
+   Páginas:   Quem somos, Nossas lojas, Como comprar, Prazos e entregas, Trocas e devoluções, Conta: login e cadastro,
+              Aviso de peça sem estoque, Carrinho, Suporte, Finalizar compra, Minha conta, Página do pedido,
+              Confirmação de sair, Oficinas e frotistas, Política de privacidade, Página 404
+   Por cima:  Carrinho lateral, Veículo e filtros sempre à vista, Celular compacto, Revisão (zoom do iPhone),
+              lugar guardado do topo, prateleiras em abas */
 @font-face{font-family:Archivo;src:url(Archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 
 :root{

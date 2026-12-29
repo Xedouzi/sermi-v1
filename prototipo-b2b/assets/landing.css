@@ -78,7 +78,7 @@ h2{font-size:clamp(1.6rem,2.7vw,2.3rem);letter-spacing:-.03em}
 .canais{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .canais a{display:flex;align-items:center;gap:1.4rem;height:100%;padding:1.5rem 1.6rem;border-radius:16px;background:var(--nevoa-2);text-decoration:none}
 .canal-selo{position:relative;flex:none;display:grid;place-items:center;width:92px;height:92px;border-radius:16px;background:#fff;overflow:hidden}
-.canal-ml img{position:absolute;left:-40px;top:3px;width:172px;clip-path:inset(8% 0 22%);max-width:none;height:auto}
+.canal-ml img{width:92px;height:92px}
 .canal-shopee{width:56px;fill:#EE4D2D}
 .canal-nome{flex:1;min-width:0;color:var(--tinta-2)}
 .canal-nome small{display:block;font-size:.95rem}

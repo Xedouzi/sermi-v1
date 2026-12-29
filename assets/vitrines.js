@@ -8,7 +8,7 @@ window.SERMI_VITRINES = {
    "preco": 514.61,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/aoefbvyd/71595-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-diesel-lubrax-top-turbo-essencial-15w40-balde-20-litros-71595/",
-   "est": 26,
+   "est": 22,
    "tipos": [
     "caminhao"
    ],
@@ -67,7 +67,7 @@ window.SERMI_VITRINES = {
    "preco": 56.35,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/8ff0ec9520b896d6a8aced0cfc853fad0418508a/6689543ee805b.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-bardahl-power-diesel-500ml-72067/",
-   "est": 47,
+   "est": 43,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -178,7 +178,7 @@ window.SERMI_VITRINES = {
    "preco": 56.35,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/8ff0ec9520b896d6a8aced0cfc853fad0418508a/6689543ee805b.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-bardahl-power-diesel-500ml-72067/",
-   "est": 47,
+   "est": 43,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -227,7 +227,7 @@ window.SERMI_VITRINES = {
    "preco": 60.68,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/52f58137eb18fc601cc2ff8ebcb42c2f895a9d04/650ca306d278c.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-combustivel-bardahl-fuel-special-cleaner-6-em-1-flex-75240/",
-   "est": 11,
+   "est": 7,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -360,7 +360,7 @@ window.SERMI_VITRINES = {
    "preco": 344.0,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/chxsqgzx/file.png",
    "href": "https://www.sermi.com.br/produto/kit-pastilha-freio-dianteira-traseira-cobreq-hilux-sw4-2016-2026/",
-   "est": 1,
+   "est": 0,
    "tipos": [
     "picape"
    ],
@@ -616,7 +616,7 @@ window.SERMI_VITRINES = {
    "preco": 167.07,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/fspsxnkp/file.png",
    "href": "https://www.sermi.com.br/produto/par-jogo-ponteira-terminal-direcao-volks-6-90-7-100-7-110-8-120-8-140-8-150-9-150-9-160-28mm/",
-   "est": 2,
+   "est": 1,
    "tipos": [
     "caminhao"
    ],
@@ -679,7 +679,7 @@ window.SERMI_VITRINES = {
    "preco": 158.67,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/jqlzlbdh/file.png",
    "href": "https://www.sermi.com.br/produto/par-jogo-2-terminal-direcao-mb-1113-1114-rosca-24mm/",
-   "est": 1,
+   "est": 0,
    "tipos": [
     "caminhao"
    ],

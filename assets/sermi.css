@@ -31,7 +31,6 @@
   --rodape-texto:#C9CBD1;
   --ambar:#9A5B00;
   --ambar-claro:#FFF7E6;
-  --ambar-borda:#F5DDA8;
   --ambar-tinta:#6B4200;
   --fundo-hover:#FAFAFB;
   --slide-claro:#F1F2F4;
@@ -44,7 +43,6 @@
   --escuro-borda:#2C2E34;
   --escuro-hover:#2A2C32;
   --escuro-campo:#1C1D22;
-  --grafite:#17181C;
   --escuro-fundo:#141518;
   --zap-forte:#0c6a2f;
   --verde-tinta:#0B4F25;
@@ -55,17 +53,11 @@
   --branco-a15:rgba(255,255,255,.15);
   --branco-a18:rgba(255,255,255,.18);
   --branco-a4:rgba(255,255,255,.4);
-  --branco-a45:rgba(255,255,255,.45);
   --branco-a82:rgba(255,255,255,.82);
   --branco-a86:rgba(255,255,255,.86);
   --branco-a88:rgba(255,255,255,.88);
-  --branco-a9:rgba(255,255,255,.9);
-  --mascara:#000;
   --sombra-preta-a45:rgba(0,0,0,.45);
-  --tinta-a25:rgba(10,10,12,.25);
-  --tinta-a35:rgba(10,10,12,.35);
   --tinta-a45:rgba(10,10,12,.45);
-  --tinta-a6:rgba(10,10,12,.6);
   --tinta-a82:rgba(10,10,12,.82);
   --vermelho-a45:rgba(225,6,0,.45);
   --zap-a7:rgba(18,128,59,.7);
@@ -92,7 +84,7 @@ a{color:inherit;text-underline-offset:.2em}
 button,input,select{font:inherit;color:inherit}
 ::selection{background:var(--vermelho);color:var(--branco)}
 :focus-visible{outline:2px solid var(--vermelho);outline-offset:2px;border-radius:4px}
-.slide-vermelho :focus-visible,.slide-grafite :focus-visible,.loja-cta :focus-visible,.rodape :focus-visible,.meu-veiculo :focus-visible{outline-color:var(--branco)}
+.slide-vermelho :focus-visible,.loja-cta :focus-visible,.rodape :focus-visible,.meu-veiculo :focus-visible{outline-color:var(--branco)}
 h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0;overflow-wrap:break-word;min-width:0}
 p{text-wrap:pretty}
 .container{width:min(100% - 2*var(--margem),var(--largura));margin-inline:auto}
@@ -148,7 +140,6 @@ p{text-wrap:pretty}
 .menu a:focus-visible{outline:2px solid var(--tinta);outline-offset:-4px}
 .menu .todos{font-weight:750;margin-right:.4rem}
 .menu .todos .icone{width:18px;height:18px}
-.menu-mobile{display:none}
 
 /* ---------- Banners (estilo CravAço) ---------- */
 .destaques{padding-top:clamp(1rem,2vw,1.5rem)}
@@ -252,20 +243,6 @@ p{text-wrap:pretty}
 .select:disabled{background-color:var(--nevoa);color:var(--apoio);cursor:not-allowed;border-color:var(--linha-forte)}
 .select:focus,.input:focus{outline:none;border-color:var(--vermelho);box-shadow:0 0 0 3px var(--vermelho-claro)}
 .input{padding-right:.85rem}
-.dica{margin:0;color:var(--apoio);font-size:.82rem}
-
-/* ---------- Departamentos (chapa perfurada branca, como o cravAço) ---------- */
-.departamentos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-.depto{position:relative;display:grid;grid-template-rows:auto 1fr;overflow:hidden;border-radius:var(--raio);background:var(--branco);text-decoration:none;box-shadow:inset 0 0 0 1px var(--linha);transition:box-shadow .2s}
-.depto-chapa{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background-color:var(--branco);background-image:radial-gradient(circle,var(--furo) 0 2.2px,transparent 2.8px);background-size:22px 22px;background-position:11px 11px;border-bottom:1px solid var(--linha)}
-.depto-chapa::before{content:"";position:absolute;left:50%;top:9%;width:30px;height:10px;margin-left:-15px;border:2.5px solid var(--gancho);border-bottom:0;border-radius:15px 15px 0 0}
-.depto-chapa img{width:62%;height:76%;object-fit:contain;mix-blend-mode:multiply;transform-origin:50% 0;transition:transform .5s var(--ease)}
-.depto-nome{display:grid;align-content:center;gap:.1rem;padding:.8rem 1rem .9rem;transition:background .2s,color .2s}
-.depto-nome strong{font-size:1.05rem;font-weight:700}
-.depto-nome small{color:var(--tinta-2);font-size:.83rem;transition:color .2s}
-.depto:hover{box-shadow:inset 0 0 0 1.5px var(--vermelho)}
-.depto:hover .depto-nome{background:var(--vermelho);color:var(--branco)}
-.depto:hover .depto-nome small{color:var(--branco-a88)}
 
 /* ---------- Cards de produto ---------- */
 .vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin:0;padding:0;list-style:none}
@@ -289,7 +266,6 @@ p{text-wrap:pretty}
 .produto-aplica{display:flex;align-items:center;gap:.35rem;color:var(--tinta-2);font-size:.8rem}
 .produto-aplica .icone{width:16px;height:16px}
 .produto-preco{margin-top:auto;padding-top:.5rem;font-size:1.35rem;font-weight:750;letter-spacing:-.02em;line-height:1.1}
-.produto-parcela{color:var(--tinta-2);font-size:.8rem}
 .estoque{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:600;color:var(--verde)}
 .estoque::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .estoque.baixo{color:var(--ambar)}
@@ -377,8 +353,6 @@ p{text-wrap:pretty}
 .meu-veiculo .select:disabled{background-color:var(--escuro-fundo);color:var(--escuro-apagado);border-color:var(--escuro-apagado)}
 .meu-veiculo .select:focus{border-color:var(--branco);box-shadow:0 0 0 3px var(--branco-a15)}
 .meu-veiculo .linha2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.veiculo-salvo{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .7rem;border-radius:var(--raio-p);background:var(--branco-a08);font-size:.88rem}
-.veiculo-salvo button{border:0;background:none;color:var(--branco);text-decoration:underline;cursor:pointer;font-size:.82rem}
 
 .grupo{border:1px solid var(--linha);border-radius:var(--raio);background:var(--branco)}
 .grupo>summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.9rem 1rem;cursor:pointer;list-style:none;font-weight:650;font-size:.95rem}
@@ -524,7 +498,6 @@ p{text-wrap:pretty}
   .gaveta-fundo.aberto{opacity:1;pointer-events:auto}
   .ficha{grid-template-columns:minmax(0,1fr)}
   .lateral{position:static}
-  .departamentos{grid-template-columns:repeat(3,minmax(0,1fr))}
   .tipos-veiculo{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
@@ -543,7 +516,6 @@ p{text-wrap:pretty}
 }
 @media (max-width:640px){
   .tipos-veiculo{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .departamentos{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
   .tipo strong{font-size:1.1rem}
   .vantagens{grid-template-columns:1fr}
   .vitrine{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
@@ -554,7 +526,7 @@ p{text-wrap:pretty}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-@media (max-width:60rem){.trilha a,.link-seta,.resumo-aplicacao a,.exemplo figcaption a,.marca-linha a,.rodape-links a,.fecho-contato a{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:60rem){.trilha a,.link-seta,.resumo-aplicacao a,.marca-linha a,.rodape-links a{display:inline-flex;align-items:center;min-height:44px}}
 
 /* Departamentos em carrossel compacto */
 .deps{display:grid;grid-auto-flow:column;grid-auto-columns:128px;gap:1rem;margin:0;padding:4px 4px .75rem;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -651,7 +623,7 @@ p{text-wrap:pretty}
 .produto .btn-primario:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 /* Listagem: cards no mesmo tamanho discreto da home */
 @media (min-width:40.01rem){#resultados.vitrine{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:.85rem}}
-.produto-marca,.produto-aplica,.produto-preco,.produto-parcela,.produto .estoque{position:relative;z-index:1;pointer-events:none}
+.produto-marca,.produto-aplica,.produto-preco,.produto .estoque{position:relative;z-index:1;pointer-events:none}
 
 /* ===== Quem somos ===== */
 .qs-abertura{padding-bottom:clamp(2rem,4vw,3rem)}
@@ -676,7 +648,6 @@ p{text-wrap:pretty}
 .qs-linha li::before{content:"";position:absolute;left:0;top:0;width:var(--ponto);height:var(--ponto);border-radius:50%;background:var(--branco);box-shadow:inset 0 0 0 3px var(--vermelho)}
 .qs-linha li:first-child::before,.qs-linha li:last-child::before{background:var(--vermelho)}
 .qs-ano{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--vermelho)}
-.qs-ano.qs-pendente{font-size:.85rem;font-weight:600;line-height:1.76rem;color:var(--ambar-tinta)}
 .qs-linha strong{display:block;margin-top:.5rem;font-size:1.05rem}
 .qs-linha p{margin:.25rem 0 0;font-size:.93rem;color:var(--tinta-2)}
 
@@ -1474,7 +1445,7 @@ html:has(.gc[open]){overflow:hidden}
 }
 
 /* ===== Revisão: iPhone dá zoom na página ao tocar em campo com letra menor que 16px ===== */
-@media (pointer:coarse){input,select,textarea,.busca input,.ordenar .select,.frete input{font-size:1rem!important}}
+@media (pointer:coarse){input,select,textarea,.busca input,.ordenar .select{font-size:1rem!important}}
 
 /* o topo entra pelo script: guarda o lugar para a página não pular */
 #topo{min-height:139px}

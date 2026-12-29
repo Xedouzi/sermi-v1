@@ -74,6 +74,17 @@ h2{font-size:clamp(1.6rem,2.7vw,2.3rem);letter-spacing:-.03em}
 .veiculos strong{position:absolute;left:1.4rem;bottom:1.2rem;font-size:1.6rem;letter-spacing:-.03em}
 .veiculos .seta{position:absolute;right:1.3rem;bottom:1.5rem}
 
+/* Lojas nos marketplaces */
+.canais{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.canais a{display:flex;align-items:center;gap:1.4rem;height:100%;padding:1.5rem 1.6rem;border-radius:16px;background:var(--nevoa-2);text-decoration:none}
+.canal-selo{position:relative;flex:none;display:grid;place-items:center;width:92px;height:92px;border-radius:16px;background:#fff;overflow:hidden}
+.canal-ml img{position:absolute;left:-40px;top:3px;width:172px;clip-path:inset(8% 0 22%);max-width:none;height:auto}
+.canal-shopee{width:56px;fill:#EE4D2D}
+.canal-nome{flex:1;min-width:0;color:var(--tinta-2)}
+.canal-nome small{display:block;font-size:.95rem}
+.canal-nome strong{display:block;margin:.1rem 0 .3rem;font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;color:var(--tinta)}
+.canal-nome>span{font-weight:600;color:var(--vermelho-forte)}
+
 /* Revenda */
 .revenda{margin-top:clamp(3.2rem,6vw,5.6rem);padding-bottom:clamp(2.2rem,3.5vw,3.2rem);background:#0B0C0F;color:#fff}
 .revenda :focus-visible{outline-color:#fff}
@@ -135,6 +146,8 @@ h2{font-size:clamp(1.6rem,2.7vw,2.3rem);letter-spacing:-.03em}
   .produtos a:hover .prod-nome{text-decoration:underline;text-underline-offset:.2em}
   .marcas a:hover{color:var(--tinta)}
   .veiculos a:hover img{transform:scale(1.04)}
+  .canais a:hover .seta{transform:translateX(5px)}
+  .canais a:hover .canal-nome>span{text-decoration:underline;text-underline-offset:.2em}
 }
 @media (max-width:1100px){
   .topo nav{display:none}
@@ -160,6 +173,8 @@ h2{font-size:clamp(1.6rem,2.7vw,2.3rem);letter-spacing:-.03em}
   .revenda-topo{min-height:0}.revenda-topo picture{position:relative;inset:auto;display:block;order:2;height:clamp(260px,62vw,420px);margin-top:-1.5rem}.revenda-topo picture::after{background:linear-gradient(#0B0C0F,transparent 26%,transparent 70%,#0B0C0F)}
   .revenda-texto{padding-block:3rem 0}
   .veiculos{grid-template-columns:1fr 1fr;gap:10px}
+  .canais{grid-template-columns:minmax(0,1fr);gap:10px}
+  .canais a{gap:1rem;padding:1rem}.canal-nome strong{font-size:1.15rem}
   .lojas{grid-template-columns:minmax(0,1fr)}.loja-foto{min-height:0;aspect-ratio:16/9}
   .topo-landing{flex-wrap:wrap;gap:.7rem 1rem;padding-block:.65rem .75rem}
   .logo{width:104px;margin-right:auto}

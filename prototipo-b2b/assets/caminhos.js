@@ -13,5 +13,7 @@ window.CAMINHOS = {
   prazos: '../prazos-e-entregas.html',
   trocas: '../trocas-e-devolucoes.html',
   privacidade: '../privacidade.html',
+  mercadolivre: 'https://www.mercadolivre.com.br/pagina/sermipecas', /* loja 1, Platinum */
+  shopee: 'https://shopee.com.br/sermi_auto_pecas',
   whatsapp: 'https://wa.me/5516994017495'
 };

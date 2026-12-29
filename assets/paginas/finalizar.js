@@ -1,6 +1,6 @@
 /* catálogo em partes: baixa só os produtos desta página (assets/catalogo/) */
 window.Sermi.carrega({ ids: window.Sermi.carrinho.itens().map((i) => i.id) }).catch(() => {}).then(function () {
-  const S = window.Sermi, F = window.SERMI_FICHAS, $ = id => document.getElementById(id);
+  const S = window.Sermi, $ = id => document.getElementById(id);
   const form = $('fc-form'), itens = S.carrinho.lista();
   if (!itens.length) {
     form.hidden = true;
@@ -9,7 +9,7 @@ window.Sermi.carrega({ ids: window.Sermi.carrinho.itens().map((i) => i.id) }).ca
     return;
   }
   $('fc-login').hidden = S.conta.ativa();
-  const pix = itens.reduce((t, i) => t + i.p.preco * i.qtd, 0), cheio = itens.reduce((t, i) => t + F[i.id].cheio * i.qtd, 0);
+  const { pix, cheio } = S.carrinho.totais(itens);
   /* acréscimo de 7x a 12x medido nas páginas de produto da loja em 15/12/2026; até 6x é sem juros */
   const JUROS = { 7: 1.06, 8: 1.065, 9: 1.07, 10: 1.075, 11: 1.08, 12: 1.09 };
   const totalEm = n => cheio * (JUROS[n] || 1);

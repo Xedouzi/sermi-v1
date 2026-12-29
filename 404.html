@@ -68,7 +68,7 @@
 <script>
 (function () {
   const S = window.Sermi, $ = id => document.getElementById(id);
-  document.querySelectorAll('[data-icone]').forEach(el => { el.innerHTML = S.ic(el.dataset.icone); });
+  S.icones('*');
   $('zap-erro').href = S.ZAP + '?text=' + encodeURIComponent('Olá! Não achei uma página no site. Procuro esta peça: ');
 
   /* o endereço antigo costuma ter o nome e o código da peça: usa isso para sugerir */

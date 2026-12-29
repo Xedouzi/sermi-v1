@@ -177,9 +177,7 @@
 <script>
 (function () {
   const S = window.Sermi;
-  document.querySelectorAll('[data-icone]').forEach(el => {
-    if (el.matches('.pe-icone, .td-icone')) el.innerHTML = S.ic(el.dataset.icone); else el.outerHTML = S.ic(el.dataset.icone);
-  });
+  S.icones('.pe-icone, .td-icone');
   document.getElementById('zap-troca').href = S.ZAP + '?text=' + encodeURIComponent('Olá! Quero pedir uma troca ou devolução. Número do pedido: ');
 })();
 </script>

@@ -50,6 +50,11 @@
   };
   const veic = (t, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${V[t]}"/></svg>`;
 
+  /* preenche os [data-icone] da página: o ícone toma o lugar do elemento; em quem casa com `manter`, entra dentro dele */
+  const icones = (manter) => document.querySelectorAll('[data-icone]').forEach((el) => {
+    if (manter && el.matches(manter)) el.innerHTML = ic(el.dataset.icone); else el.outerHTML = ic(el.dataset.icone);
+  });
+
   /* ---------------- Dados reais (base 14/12/2026) ---------------- */
   const CDN = 'https://cdn.shoppub.io/cdn-cgi/image/w=600,h=600,q=80,f=auto/sermi/media/';
   const PRODUTOS = [
@@ -89,6 +94,24 @@
   const lojaZap = (l) => `https://wa.me/${l.zap}?text=${encodeURIComponent('Olá! Vim pelo site e quero falar com ' + (l.cd ? 'o Centro de Distribuição' : 'a loja de ' + l.nome) + '.')}`;
   const ZAP = 'https://wa.me/5516994017495';
   const mapa = (e) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Sermi Auto Peças ' + e);
+
+  /* cartões das lojas mais o convite do WhatsApp (início e Quem somos) */
+  const cartoesLojas = () => LOJAS.map(l => `<article class="loja">
+    <img class="loja-foto" src="${l.foto}" alt="${lojaAlt(l)}" loading="lazy">
+    <div class="loja-info">
+      <h3>${l.nome}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</h3>
+      <p>${ic('pin')}<span>${l.end}</span></p>
+      <p>${ic('fone')}<a href="tel:+55${l.fone.replace(/\D/g, '')}">${l.fone}</a></p>
+      <div class="loja-acoes"><a class="btn btn-contorno" href="${mapa(l.end)}" target="_blank" rel="noopener">${ic('pin')}Como chegar</a><a class="btn btn-zap" href="${lojaZap(l)}" target="_blank" rel="noopener">${ic('conversa')}WhatsApp</a></div>
+    </div>
+  </article>`).join('') + `<article class="loja loja-cta">
+    <div class="loja-info">
+      <h3>Não sabe qual peça pedir?</h3>
+      <p>Mande o modelo, o ano ou uma foto da peça antiga. Um vendedor responde e separa na loja mais perto de você.</p>
+      <div class="loja-acoes"><a class="btn btn-claro" href="${ZAP}" target="_blank" rel="noopener">${ic('conversa')}Chamar no WhatsApp</a></div>
+    </div>
+    <img class="cta-foto" src="assets/fotos/mecanico.webp" alt="Mecânico mostrando uma lista de peças a um cliente, com um caminhão ao fundo" width="1000" height="667" loading="lazy">
+  </article>`;
 
   const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const estoqueTxt = (n) => n <= 0 ? '<span class="estoque sem">Sem estoque</span>' : n <= 2 ? `<span class="estoque baixo">${n === 1 ? "Última unidade" : "Últimas " + n + " unidades"}</span>` : '<span class="estoque">Em estoque</span>';
@@ -181,6 +204,11 @@
   const carrinho = {
     itens() { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } },
     lista() { return carrinho.itens().map(i => ({ ...i, p: catalogo().find(p => p.id === i.id) })).filter(i => i.p && i.qtd > 0); },
+    /* itens, total no Pix e total cheio (cartão). Produto sem ficha conta pelo preço do Pix */
+    totais(l) {
+      const F = window.SERMI_FICHAS || {}, soma = (f) => l.reduce((t, i) => t + f(i) * i.qtd, 0);
+      return { n: soma(() => 1), pix: soma((i) => i.p.preco), cheio: soma((i) => F[i.id] ? F[i.id].cheio : i.p.preco) };
+    },
     grava(l) { try { localStorage.setItem(CHAVE, JSON.stringify(l)); } catch { /* navegador sem armazenamento */ } carrinho.conta(); },
     /* quieto: só guarda, sem abrir a gaveta (usado em "Comprar de novo") */
     soma(id, n = 1, quieto = false) {
@@ -249,15 +277,14 @@
     }
     const diz = (t) => { d.querySelector('.gc-aviso').textContent = t; };
     function desenha() {
-      const F = window.SERMI_FICHAS || {}, corpo = d.querySelector('.gc-corpo');
+      const corpo = d.querySelector('.gc-corpo');
       const l = carrinho.lista().sort((a, b) => (b.id === novo) - (a.id === novo));
-      const n = l.reduce((t, i) => t + i.qtd, 0);
+      const { n, pix, cheio } = carrinho.totais(l);
       d.querySelector('#gc-titulo').textContent = n ? `Carrinho (${n})` : 'Carrinho';
       if (!l.length) {
         corpo.innerHTML = `<div class="gc-vazio">${ic('carrinho')}<strong>Seu carrinho está vazio</strong><p>Busque pelo nome da peça ou escolha um departamento.</p><a class="btn btn-primario" href="categoria.html">Ver peças</a></div>`;
         return;
       }
-      const pix = l.reduce((t, i) => t + i.p.preco * i.qtd, 0), cheio = l.reduce((t, i) => t + (F[i.id] ? F[i.id].cheio : i.p.preco) * i.qtd, 0);
       corpo.innerHTML = `<ul class="gc-itens">${l.map(({ p, qtd }) => `<li class="gc-item" data-id="${p.id}">
           <img src="${p.img}" alt="" width="72" height="72">
           <div><a class="ca-nome" href="produto.html?id=${p.id}">${p.nome}</a>
@@ -491,7 +518,7 @@
     return { setTipo(t) { tipo = t; preencheMont(); }, get tipo() { return tipo; } };
   }
 
-  window.Sermi = { carrega, universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, ic, veic, VEICULOS, LOJAS, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata };
+  window.Sermi = { carrega, universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, ic, icones, veic, VEICULOS, LOJAS, cartoesLojas, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata };
   cabecalho();
   carrinho.conta();
   rodape();

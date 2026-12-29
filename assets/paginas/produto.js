@@ -1,7 +1,7 @@
 /* catálogo em partes: baixa só o departamento do produto e as sugestões do "Compre junto" (assets/catalogo/) */
 window.Sermi.carrega({ ids: [Number(new URLSearchParams(location.search).get('id') || 82798)], junto: true }).catch(() => {}).then(async function () {
   const S = window.Sermi;
-  document.querySelectorAll('[data-icone]').forEach(el => el.outerHTML = S.ic(el.dataset.icone));
+  S.icones();
 
   // qual produto abrir: produto.html?id=...
   const F = window.SERMI_FICHAS;

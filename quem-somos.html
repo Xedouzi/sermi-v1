@@ -99,22 +99,7 @@
 <script>
 (function () {
   const S = window.Sermi;
-  document.getElementById('lista-lojas').innerHTML = S.LOJAS.map(l => `<article class="loja">
-    <img class="loja-foto" src="${l.foto}" alt="${S.lojaAlt(l)}" loading="lazy">
-    <div class="loja-info">
-      <h3>${l.nome}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</h3>
-      <p>${S.ic('pin')}<span>${l.end}</span></p>
-      <p>${S.ic('fone')}<a href="tel:+55${l.fone.replace(/\D/g, '')}">${l.fone}</a></p>
-      <div class="loja-acoes"><a class="btn btn-contorno" href="${S.mapa(l.end)}" target="_blank" rel="noopener">${S.ic('pin')}Como chegar</a><a class="btn btn-zap" href="${S.lojaZap(l)}" target="_blank" rel="noopener">${S.ic('conversa')}WhatsApp</a></div>
-    </div>
-  </article>`).join('') + `<article class="loja loja-cta">
-    <div class="loja-info">
-      <h3>Não sabe qual peça pedir?</h3>
-      <p>Mande o modelo, o ano ou uma foto da peça antiga. Um vendedor responde e separa na loja mais perto de você.</p>
-      <div class="loja-acoes"><a class="btn btn-claro" href="${S.ZAP}" target="_blank" rel="noopener">${S.ic('conversa')}Chamar no WhatsApp</a></div>
-    </div>
-    <img class="cta-foto" src="assets/fotos/mecanico.webp" alt="Mecânico mostrando uma lista de peças a um cliente, com um caminhão ao fundo" width="1000" height="667" loading="lazy">
-  </article>`;
+  document.getElementById('lista-lojas').innerHTML = S.cartoesLojas();
 })();
 </script>
 </body>

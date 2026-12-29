@@ -99,9 +99,7 @@
 <script>
 (function () {
   const S = window.Sermi;
-  document.querySelectorAll('[data-icone]').forEach(el => {
-    if (el.classList.contains('pe-icone')) el.innerHTML = S.ic(el.dataset.icone); else el.outerHTML = S.ic(el.dataset.icone);
-  });
+  S.icones('.pe-icone');
   document.getElementById('zap-pacote').href = S.ZAP + '?text=' + encodeURIComponent('Olá! Meu pacote chegou violado e preciso de ajuda.');
 })();
 </script>

@@ -1,14 +1,13 @@
 /* catálogo em partes: baixa só os produtos desta página (assets/catalogo/) */
 window.Sermi.carrega({ ids: window.Sermi.carrinho.itens().map((i) => i.id) }).catch(() => {}).then(function () {
-  const S = window.Sermi, F = window.SERMI_FICHAS, alvo = document.getElementById('carrinho');
+  const S = window.Sermi, alvo = document.getElementById('carrinho');
   function desenha() {
     const l = S.carrinho.lista();
     if (!l.length) {
       alvo.innerHTML = `<div class="vazio">${S.ic('carrinho')}<h3>Seu carrinho está vazio</h3><p>Busque pelo nome da peça ou escolha um departamento.</p><a class="btn btn-primario" href="categoria.html">Ver peças</a></div>`;
       return;
     }
-    const n = l.reduce((t, i) => t + i.qtd, 0);
-    const pix = l.reduce((t, i) => t + i.p.preco * i.qtd, 0), cheio = l.reduce((t, i) => t + F[i.id].cheio * i.qtd, 0);
+    const { n, pix, cheio } = S.carrinho.totais(l);
     const zap = 'Olá! Quero ajuda com este pedido:\n' + l.map(i => `${i.qtd}x ${i.p.nome} (cód. ${i.p.sku})`).join('\n');
     alvo.innerHTML = `<div class="ca-grade">
       <ul class="ca-itens">${l.map(({ p, qtd }) => `<li class="ca-item" data-id="${p.id}">

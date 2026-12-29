@@ -1,6 +1,6 @@
 (function () {
   const S = window.Sermi;
-  document.querySelectorAll('[data-icone]').forEach(el => el.outerHTML = S.ic(el.dataset.icone));
+  S.icones();
 
   const lista = document.getElementById('lista');
   const aviso = document.getElementById('aviso');

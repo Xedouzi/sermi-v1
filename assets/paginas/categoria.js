@@ -2,7 +2,7 @@
 window.Sermi.carrega({ deps: [] }).catch(() => {}).then(async function () {
   const S = window.Sermi;
   const $ = (s, r = document) => r.querySelector(s);
-  document.querySelectorAll('[data-icone]').forEach(el => el.outerHTML = S.ic(el.dataset.icone));
+  S.icones();
 
   const norm = (t) => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const url = new URLSearchParams(location.search);

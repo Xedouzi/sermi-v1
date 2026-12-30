@@ -27,10 +27,12 @@
         <p>Já tem cadastro? <a href="entrar.html">Entrar</a></p>
       </div>
       <form onsubmit="return false" class="ct-cartao" id="cadastro" data-conta="Tudo certo. Na loja, a conta seria criada agora.">
-        <fieldset class="ct-tipos">
+        <fieldset>
           <legend>Para quem é a conta?</legend>
-          <label class="ct-tipo"><input type="radio" name="tipo_pessoa" value="PF" checked><span class="pe-icone" data-icone="usuario"></span><span><strong>Para mim</strong><small>Com CPF</small></span></label>
-          <label class="ct-tipo"><input type="radio" name="tipo_pessoa" value="PJ"><span class="pe-icone" data-icone="ferramenta"></span><span><strong>Oficina ou empresa</strong><small>Com CNPJ</small></span></label>
+          <div class="ct-tipos">
+            <label class="ct-tipo"><input type="radio" name="tipo_pessoa" value="PF" checked><span class="pe-icone" data-icone="usuario"></span><span><strong>Para mim</strong><small>Com CPF</small></span></label>
+            <label class="ct-tipo"><input type="radio" name="tipo_pessoa" value="PJ"><span class="pe-icone" data-icone="ferramenta"></span><span><strong>Oficina ou empresa</strong><small>Com CNPJ</small></span></label>
+          </div>
         </fieldset>
 
         <fieldset data-tipo="PF">

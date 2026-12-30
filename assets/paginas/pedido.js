@@ -1,5 +1,5 @@
 /* catálogo em partes: baixa só os produtos desta página (assets/catalogo/) */
-window.Sermi.carrega({ ids: [...window.Sermi.carrinho.itens().map((i) => i.id), ...(window.SermiPedidos ? window.SermiPedidos.ids() : [])] }).catch(() => {}).then(function () {
+window.Sermi?.carrega({ ids: [...window.Sermi.carrinho.itens().map((i) => i.id), ...(window.SermiPedidos ? window.SermiPedidos.ids() : [])] }).catch(() => {}).then(function () {
   const S = window.Sermi, P = window.SermiPedidos, alvo = document.getElementById('pedido');
   if (!P) return; /* sem login: pedidos.js já mandou para Entrar */
   const n = Number(new URLSearchParams(location.search).get('n'));

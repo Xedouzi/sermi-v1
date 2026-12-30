@@ -1,5 +1,5 @@
 /* catálogo em partes: baixa só os produtos desta página (assets/catalogo/) */
-window.Sermi.carrega({ ids: [...window.Sermi.carrinho.itens().map((i) => i.id), ...(window.SermiPedidos ? window.SermiPedidos.ids() : [])] }).catch(() => {}).then(function () {
+window.Sermi?.carrega({ ids: [...window.Sermi.carrinho.itens().map((i) => i.id), ...(window.SermiPedidos ? window.SermiPedidos.ids() : [])] }).catch(() => {}).then(function () {
   const S = window.Sermi, P = window.SermiPedidos, $ = id => document.getElementById(id);
   if (!P || !$('form-endereco')) return; /* sem login, pedidos.js já mandou para Entrar; sem conta.js, o aviso já está na tela */
   const texto = v => { const d = document.createElement('div'); d.textContent = v; return d.innerHTML.replace(/"/g, '&quot;'); };

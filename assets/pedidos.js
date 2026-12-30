@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   const S = window.Sermi;
+  if (!S) return; /* o aviso já está na tela */
 
   /* páginas da conta pedem login e voltam para o mesmo lugar depois */
   if (document.body.dataset.privada !== undefined && !S.conta.ativa()) {

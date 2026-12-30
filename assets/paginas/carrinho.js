@@ -1,4 +1,4 @@
-window.Sermi.carrinho.confere().then(function () {
+window.Sermi?.carrinho.confere().then(function () {
   const S = window.Sermi, alvo = document.getElementById('carrinho');
   const aviso = (t) => `<div class="ct-retorno ct-alerta" role="status"><p>${t}</p></div>`;
   const erro = (i) => i.falta ? `<p class="ct-erro">${S.carrinho.problema(i)}</p>` : '';

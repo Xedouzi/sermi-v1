@@ -1,5 +1,5 @@
 /* catálogo em partes: baixa só o departamento do produto e as sugestões do "Compre junto" (assets/catalogo/) */
-window.Sermi.carrega({ ids: [Number(new URLSearchParams(location.search).get('id') || 82798)], junto: true }).catch(() => {}).then(async function () {
+window.Sermi?.carrega({ ids: [Number(new URLSearchParams(location.search).get('id') || 82798)], junto: true }).catch(() => {}).then(async function () {
   const S = window.Sermi;
   S.icones();
 

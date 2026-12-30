@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const S = window.Sermi;
+  if (!S) return; /* o aviso já está na tela */
   document.querySelectorAll('[data-icone]').forEach(el => { el.innerHTML = S.ic(el.dataset.icone); });
 
   document.querySelectorAll('[data-mostrar]').forEach(b => b.addEventListener('click', () => {

@@ -20,6 +20,14 @@
 </main>
 
 <div id="rodape"></div>
+<script>
+/* sem sermi.js a página não monta: avisa no lugar do conteúdo */
+addEventListener('error', function (e) {
+  if (!/\/sermi\.js/.test(e.target.src || '')) return;
+  document.documentElement.className = '';
+  document.querySelector('main').innerHTML = '<div class="container"><div class="vazio" role="alert" style="margin-block:3rem"><h1>Não deu para carregar esta página</h1><p>Confira sua internet e recarregue.</p><button class="btn btn-primario" type="button" onclick="location.reload()">Recarregar</button></div></div>';
+}, true);
+</script>
 <script src="assets/sermi.js?v=202612301121"></script>
 <script src="assets/vitrines.js?v=202612301121"></script>
 <script src="assets/fichas.js?v=202612301121"></script>

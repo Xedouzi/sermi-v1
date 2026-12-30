@@ -741,6 +741,8 @@ p{text-wrap:pretty}
 .nl-cidades{margin-bottom:.4rem}
 .nl-aviso{min-height:1.5em;margin:0 0 .8rem;font-size:.93rem;color:var(--tinta-2)}
 .nl-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:1rem;margin:0;padding:0 0 clamp(2.5rem,5vw,4rem);list-style:none}
+/* rede lenta: o que vem depois da lista espera ela chegar, para nada pular */
+body:has(.nl-lista:empty) :is(.nl-retira,.rodape){visibility:hidden}
 .nl-loja{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);overflow:hidden;border-radius:var(--raio);background:var(--branco);box-shadow:inset 0 0 0 1px var(--linha)}
 .nl-midia{position:relative;min-height:220px;background:var(--nevoa)}
 .nl-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

@@ -156,7 +156,15 @@ window.Sermi.carrega({ deps: [] }).catch(() => {}).then(async function () {
   /* ---------- Preço ---------- */
   const pMin = $('#p-min'), pMax = $('#p-max');
   let tPreco;
-  [pMin, pMax].forEach(i => i.addEventListener('input', () => { clearTimeout(tPreco); tPreco = setTimeout(() => { estado.min = pMin.value.replace(/\D/g, ''); estado.max = pMax.value.replace(/\D/g, ''); render(); }, 350); }));
+  /* preço como se escreve aqui: vírgula separa centavos, ponto separa milhar. "10.50" também vale 10,50 */
+  const valor = (t) => {
+    t = t.replace(/[^\d.,]/g, '');
+    if (t.includes(',')) t = t.slice(0, t.lastIndexOf(',')).replace(/\D/g, '') + '.' + t.slice(t.lastIndexOf(',') + 1);
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    else t = t.replace(/\.(?=.*\.)/g, '');
+    return /\d/.test(t) ? String(+t) : '';
+  };
+  [pMin, pMax].forEach(i => i.addEventListener('input', () => { clearTimeout(tPreco); tPreco = setTimeout(() => { estado.min = valor(pMin.value); estado.max = valor(pMax.value); render(); }, 350); }));
   document.querySelectorAll('[data-faixa]').forEach(b => b.addEventListener('click', () => {
     const [a, z] = b.dataset.faixa.split('-');
     const ativo = estado.min === a && estado.max === z;

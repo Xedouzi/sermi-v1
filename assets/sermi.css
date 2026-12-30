@@ -1408,7 +1408,8 @@ html:has(.gc[open]){overflow:hidden}
   .tipos-faixa{margin-bottom:.75rem}
   .tipo-chip,.aplicado{flex:none;white-space:nowrap}
   .filtros{visibility:hidden;transition:transform .35s var(--ease),visibility .35s}
-  .filtros.aberto{visibility:visible}
+  .filtros.aberto{visibility:visible;transition:transform .35s var(--ease)}
+  .filtros:focus{outline:none}
 }
 
 /* ===== Celular compacto: menos quebra de linha, mais faixa que desliza ===== */

@@ -205,7 +205,15 @@ window.Sermi.carrega({ deps: [] }).catch(() => {}).then(async function () {
 
   /* ---------- Gaveta (celular) ---------- */
   const fil = $('#filtros'), fundo = $('#gaveta-fundo');
-  const gaveta = (abrir) => { fil.classList.toggle('aberto', abrir); fundo.classList.toggle('aberto', abrir); };
+  /* aberta, o resto da página fica inerte: Tab e leitor de tela não passam por trás. Ao fechar, o foco volta para o botão */
+  const gaveta = (abrir) => {
+    if (abrir === fil.classList.contains('aberto')) return;
+    fil.classList.toggle('aberto', abrir); fundo.classList.toggle('aberto', abrir);
+    for (let e = fil; e !== document.body; e = e.parentElement) for (const v of e.parentElement.children) if (v !== e && v !== fundo && v.tagName !== 'SCRIPT') v.inert = abrir;
+    if (abrir) { fil.setAttribute('role', 'dialog'); fil.setAttribute('aria-modal', 'true'); fil.focus(); }
+    else { fil.removeAttribute('role'); fil.removeAttribute('aria-modal'); $('#abrir-filtros').focus({ preventScroll: true }); }
+  };
+  estreito.addEventListener('change', () => gaveta(false)); /* tela larga não tem gaveta */
   $('#abrir-filtros').addEventListener('click', () => gaveta(true));
   fundo.addEventListener('click', () => gaveta(false));
   $('#ver-resultados').addEventListener('click', () => { gaveta(false); $('#resultados').scrollIntoView({ block: 'start' }); });

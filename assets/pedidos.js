@@ -93,10 +93,11 @@
     lista: () => [...feitos(), ...EXEMPLOS].map(completa),
     /* códigos de todos os produtos dos pedidos, para baixar só as partes do catálogo deles */
     ids: () => [...feitos(), ...EXEMPLOS].flatMap(p => p.itens.map(i => i[0])),
+    /* devolve o número do pedido só depois de gravar e conferir; 0 = o navegador não conseguiu guardar */
     cria(p) {
       const antes = guardados(), n = Math.max(10482, ...antes.map(x => Number.isSafeInteger(Number(x.n)) ? Number(x.n) : 0)) + 1;
-      try { localStorage.setItem(CHAVE, JSON.stringify([{ ...p, n, status: 'pagar', etapas: [new Date()] }, ...antes])); } catch { /* navegador sem armazenamento */ }
-      return n;
+      const texto = JSON.stringify([{ ...p, n, status: 'pagar', etapas: [new Date()] }, ...antes]);
+      try { localStorage.setItem(CHAVE, texto); return localStorage.getItem(CHAVE) === texto ? n : 0; } catch { return 0; }
     },
     /* aviso de peça sem dados, para a lista e para a página do pedido */
     alerta: falta => `<div class="pe-alerta" role="status">${S.ic('info')}<p>${falta === 'carga' ? 'Alguns dados não carregaram, e o total pode não aparecer. Confira sua internet e tente de novo.' : 'Uma peça deste pedido saiu da loja, e por isso o total não aparece.'}</p>${falta === 'carga' ? '<button class="btn btn-contorno" type="button" onclick="location.reload()">Tentar de novo</button>' : ''}</div>`,

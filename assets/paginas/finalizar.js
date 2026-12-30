@@ -106,6 +106,7 @@
     const passos = [PAGO, ['Separação', 'Começa quando o pagamento é confirmado, em até 2 dias úteis.'], casa ? ['Entrega', 'O código de rastreio chega por e-mail no despacho.'] : ['Retirada', `Na loja ${lojas[$('loja').value].nome}. Ela avisa quando estiver separado.`]];
     const pronto = $('fc-pronto');
     const numero = window.SermiPedidos.cria({ pag, vezes: pag === 'cartao' ? n : 0, pago: pag === 'cartao' ? totalEm(n) : 0, loja: casa ? '' : lojas[$('loja').value].nome, frete: casa ? null : 0, itens: itens.map(i => [i.p.id, i.qtd]) });
+    if (!numero) return avisa(['O pedido não foi feito: este navegador não conseguiu guardar os dados. Seu carrinho continua aqui. Tente de novo ou fale com um vendedor.'], '<button class="btn btn-primario" type="submit">Tentar de novo</button>');
     pronto.innerHTML = `<span class="pe-icone">${S.ic('check')}</span><h2 id="t-pronto">Pedido ${numero} recebido</h2><p>${casa ? 'Total sem o frete' : 'Total'}: <strong>${S.brl(total())}</strong></p>
       <ol>${passos.map((p, i) => `<li><span class="cc-num">${i + 1}</span><span><strong>${p[0]}</strong><small>${p[1]}</small></span></li>`).join('')}</ol>
       <p class="ct-teste">Layout de teste: nenhum pedido foi feito na loja.</p>

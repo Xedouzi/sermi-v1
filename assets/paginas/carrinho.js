@@ -4,14 +4,14 @@ window.Sermi.carrinho.confere().then(function () {
   const erro = (i) => i.falta ? `<p class="ct-erro">${S.carrinho.problema(i)}</p>` : '';
   const linha = ({ p, qtd, falta }) => `<li class="ca-item" data-id="${p.id}">
         <img src="${p.img}" alt="" width="96" height="96">
-        <div class="ca-info"><a class="ca-nome" href="produto.html?id=${p.id}">${p.nome}</a><small>${p.marca}, cód. ${p.sku}</small>${erro({ p, qtd, falta })}${falta && p.est > 0 ? `<button class="ca-tirar ca-ajusta" type="button" data-deixa="${p.est}" aria-label="Mudar para ${p.est} a quantidade de ${p.nome}">Mudar para ${p.est}</button>` : ''}<button class="ca-tirar" type="button" aria-label="Remover ${p.nome}">Remover</button></div>
-        <div class="qtd"><button type="button" data-muda="-1" aria-label="Diminuir quantidade de ${p.nome}"${qtd < 2 ? ' disabled' : ''}>−</button><input value="${qtd}" aria-label="Quantidade de ${p.nome}" readonly><button type="button" data-muda="1" aria-label="Aumentar quantidade de ${p.nome}"${qtd >= p.est ? ' disabled' : ''}>+</button></div>
+        <div class="ca-info"><a class="ca-nome" href="produto.html?id=${p.id}">${p.nome}</a><small>${p.marca}, cód. ${p.sku}</small>${erro({ p, qtd, falta })}${falta && p.est > 0 ? `<button class="ca-tirar ca-ajusta" type="button" data-deixa="${p.est}" aria-label="Mudar para ${p.est} a quantidade de ${S.attr(p.nome)}">Mudar para ${p.est}</button>` : ''}<button class="ca-tirar" type="button" aria-label="Remover ${S.attr(p.nome)}">Remover</button></div>
+        <div class="qtd"><button type="button" data-muda="-1" aria-label="Diminuir quantidade de ${S.attr(p.nome)}"${qtd < 2 ? ' disabled' : ''}>−</button><input value="${qtd}" aria-label="Quantidade de ${S.attr(p.nome)}" readonly><button type="button" data-muda="1" aria-label="Aumentar quantidade de ${S.attr(p.nome)}"${qtd >= p.est ? ' disabled' : ''}>+</button></div>
         <span class="ca-total">${S.brl(p.preco * qtd)}</span>
       </li>`;
   /* peça sem os dados da loja: continua à vista, só dá para remover */
   const semDados = (i) => `<li class="ca-item" data-id="${i.id}">
         <img src="${i.p ? i.p.img : 'assets/logo-sermi.svg'}" alt="" width="96" height="96">
-        <div class="ca-info"><span class="ca-nome">${i.nome}</span><small>${i.qtd} ${i.qtd === 1 ? 'unidade' : 'unidades'}</small>${erro(i)}<button class="ca-tirar" type="button" aria-label="Remover ${i.nome}">Remover</button></div>
+        <div class="ca-info"><span class="ca-nome">${i.nome}</span><small>${i.qtd} ${i.qtd === 1 ? 'unidade' : 'unidades'}</small>${erro(i)}<button class="ca-tirar" type="button" aria-label="Remover ${S.attr(i.nome)}">Remover</button></div>
       </li>`;
   function desenha() {
     const l = S.carrinho.situacao();

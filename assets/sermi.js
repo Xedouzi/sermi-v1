@@ -115,6 +115,8 @@
     <img class="cta-foto" src="assets/fotos/mecanico.webp" alt="Mecânico mostrando uma lista de peças a um cliente, com um caminhão ao fundo" width="1000" height="667" loading="lazy">
   </article>`;
 
+  /* texto do catálogo dentro de atributo: aspas no nome (4") não podem fechar o atributo */
+  const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const estoqueTxt = (n) => n <= 0 ? '<span class="estoque sem">Sem estoque</span>' : n <= 2 ? `<span class="estoque baixo">${n === 1 ? "Última unidade" : "Últimas " + n + " unidades"}</span>` : '<span class="estoque">Em estoque</span>';
 
@@ -319,7 +321,6 @@
   const gaveta = (() => {
     let d, novo;
     const SAIU = 'Esta peça já tinha saído do carrinho.';
-    const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     const falta = () => carrinho.itens().some(i => !catalogo().some(p => p.id === i.id) || !(window.SERMI_FICHAS || {})[i.id]);
     /* página sem o catálogo completo: baixa só quando o carrinho tem peça que ela não conhece */
     const prepara = () => !falta() ? Promise.resolve() : carrega({ ids: carrinho.itens().map(i => i.id) });
@@ -595,7 +596,7 @@
     return { setTipo(t) { tipo = t; preencheMont(); }, get tipo() { return tipo; } };
   }
 
-  window.Sermi = { carrega, falha, guardado, aviso, universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, ic, icones, veic, VEICULOS, LOJAS, cartoesLojas, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata };
+  window.Sermi = { carrega, falha, guardado, aviso, attr, universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, ic, icones, veic, VEICULOS, LOJAS, cartoesLojas, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata };
   cabecalho();
   carrinho.conta();
   rodape();

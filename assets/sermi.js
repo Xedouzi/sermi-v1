@@ -259,6 +259,14 @@
       return { n: soma(() => 1), pix: soma((i) => i.p.preco), cheio: soma((i) => F[i.id] ? F[i.id].cheio : i.p.preco) };
     },
     grava(l) { try { localStorage.setItem(CHAVE, JSON.stringify(l)); } catch { /* navegador sem armazenamento */ } carrinho.conta(); },
+    /* troca a quantidade no carrinho gravado; false = outra aba já tirou a peça */
+    muda(id, nova) {
+      const l = carrinho.itens(), i = l.find(x => x.id === id);
+      if (!i) return false;
+      i.qtd = Math.max(1, nova(i.qtd));
+      carrinho.grava(l);
+      return true;
+    },
     /* quieto: só guarda, sem abrir a gaveta (usado em "Comprar de novo") */
     soma(id, n = 1, quieto = false) {
       const p = catalogo().find(x => x.id === id);
@@ -310,6 +318,7 @@
   /* ---------------- Carrinho lateral: abre ao adicionar e ao tocar no carrinho do topo ---------------- */
   const gaveta = (() => {
     let d, novo;
+    const SAIU = 'Esta peça já tinha saído do carrinho.';
     const attr = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     const falta = () => carrinho.itens().some(i => !catalogo().some(p => p.id === i.id) || !(window.SERMI_FICHAS || {})[i.id]);
     /* página sem o catálogo completo: baixa só quando o carrinho tem peça que ela não conhece */
@@ -323,15 +332,15 @@
         <div class="gc-corpo"></div>
       </div>`;
       document.body.append(d);
-      d.addEventListener('click', e => {
+      d.addEventListener('click', async e => {
         if (e.target === d || e.target.closest('.gc-fecha, .gc-segue')) return d.close();
         const li = e.target.closest('.gc-item'), muda = e.target.closest('[data-muda]');
         if (!li || !muda && !e.target.closest('.ca-tirar')) return;
         const id = Number(li.dataset.id);
-        let l = carrinho.itens();
-        if (muda) l.find(i => i.id === id).qtd += Number(muda.dataset.muda); else l = l.filter(i => i.id !== id);
-        carrinho.grava(l);
-        diz(muda ? '' : 'Peça removida.');
+        let ok = true;
+        if (muda) ok = carrinho.muda(id, q => q + Number(muda.dataset.muda)); else carrinho.grava(carrinho.itens().filter(i => i.id !== id));
+        diz(!ok ? SAIU : muda ? '' : 'Peça removida.');
+        if (falta()) await prepara().catch(() => {}); /* outra aba somou peça que esta página ainda não baixou */
         desenha();
         (muda && d.querySelector(`[data-id="${id}"] [data-muda="${muda.dataset.muda}"]:not(:disabled)`) || d.querySelector('.gc-fecha')).focus();
       });
@@ -586,7 +595,7 @@
     return { setTipo(t) { tipo = t; preencheMont(); }, get tipo() { return tipo; } };
   }
 
-  window.Sermi = { carrega, falha, guardado, universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, ic, icones, veic, VEICULOS, LOJAS, cartoesLojas, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata };
+  window.Sermi = { carrega, falha, guardado, aviso, universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, ic, icones, veic, VEICULOS, LOJAS, cartoesLojas, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata };
   cabecalho();
   carrinho.conta();
   rodape();

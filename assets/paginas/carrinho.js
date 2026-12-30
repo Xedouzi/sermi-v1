@@ -54,11 +54,10 @@ window.Sermi.carrinho.confere().then(function () {
     const li = e.target.closest('.ca-item'); if (!li) return;
     const id = Number(li.dataset.id), muda = e.target.closest('[data-muda]'), deixa = e.target.closest('[data-deixa]');
     if (!muda && !e.target.closest('.ca-tirar')) return;
-    let l = S.carrinho.itens();
-    if (deixa) l.find(i => i.id === id).qtd = Number(deixa.dataset.deixa);
-    else if (muda) l.find(i => i.id === id).qtd += Number(muda.dataset.muda);
-    else l = l.filter(i => i.id !== id);
-    S.carrinho.grava(l);
+    if (deixa || muda) {
+      if (!S.carrinho.muda(id, q => deixa ? Number(deixa.dataset.deixa) : q + Number(muda.dataset.muda))) S.aviso('Esta peça já tinha saído do carrinho.');
+    } else S.carrinho.grava(S.carrinho.itens().filter(i => i.id !== id));
+    if (S.carrinho.situacao().some(i => i.falta === 'carga')) await S.carrinho.confere(); /* outra aba somou peça que esta página ainda não baixou */
     desenha();
     const b = (muda || deixa) && alvo.querySelector(`[data-id="${id}"] [data-muda="${muda ? muda.dataset.muda : -1}"]:not(:disabled)`);
     if (b) b.focus();

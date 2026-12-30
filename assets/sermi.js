@@ -216,14 +216,20 @@
     situacao() {
       const K = window.SERMI_CATALOGO;
       return carrinho.itens().filter(i => i.qtd > 0).map(i => {
-        const p = catalogo().find(p => p.id === i.id);
-        const falta = semCatalogo || !p && (!K || i.id in K.onde) ? 'carga' : !p ? 'loja' : i.qtd > p.est ? 'estoque' : '';
-        return { ...i, p, falta, nome: p ? p.nome : 'Peça cód. ' + i.id };
+        const p = catalogo().find(p => p.id === i.id), nome = p ? p.nome : 'Peça cód. ' + i.id;
+        if (semCatalogo || !p && (!K || i.id in K.onde)) return { ...i, p, nome, falta: 'carga' };
+        if (K && !(i.id in K.onde)) return { ...i, nome, falta: 'loja' }; /* mesmo que ainda esteja na amostra */
+        return { ...i, p, nome, falta: i.qtd > p.est ? 'estoque' : '' };
       });
     },
     /* baixa os dados das peças do carrinho e devolve a situação; novo: relê o estoque e o preço da loja */
     async confere(novo) {
-      try { await carrega({ ids: carrinho.itens().map(i => i.id), novo }); semCatalogo = false; } catch { semCatalogo = true; }
+      const ids = () => carrinho.itens().map(i => i.id);
+      let pedidos;
+      try {
+        do { pedidos = ids(); await carrega({ ids: pedidos, novo }); } while (ids().some(id => !pedidos.includes(id))); /* outra aba pode somar peça enquanto baixa */
+        semCatalogo = false;
+      } catch { semCatalogo = true; }
       return carrinho.situacao();
     },
     problema: (i) => ({

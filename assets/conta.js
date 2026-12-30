@@ -35,9 +35,24 @@
     fone,
     data: v => so(v).slice(0, 8).replace(/(\d{2})(\d)/, '$1/$2').replace(/(\d{2})(\d{1,4})$/, '$1/$2')
   };
-  document.querySelectorAll('[data-mascara]').forEach(c => c.addEventListener('input', () => {
-    if (c.selectionStart === c.value.length) c.value = MASCARAS[c.dataset.mascara](c.value);
-  }));
+  /* no meio do campo a máscara também vale, e o cursor fica depois do mesmo número. Campo cheio: o que passa do limite não entra */
+  document.querySelectorAll('[data-mascara]').forEach(c => {
+    const m = c.dataset.mascara, sinal = m === 'cnpj' ? /[0-9A-Za-z]/ : /\d/, conta = t => [...t].filter(x => sinal.test(x)).length;
+    let ultimo = '';
+    c.addEventListener('focus', () => { ultimo = c.value; });
+    c.addEventListener('input', () => {
+      const v = c.value, novo = MASCARAS[m](v), i = c.selectionStart;
+      if (i === v.length) c.value = novo;
+      else {
+        const passou = conta(novo) < conta(v);
+        let n = conta(v.slice(0, i)) - (passou ? conta(v) - conta(ultimo) : 0), k = 0;
+        c.value = passou ? ultimo : novo;
+        while (n > 0 && k < c.value.length) if (sinal.test(c.value[k++])) n--;
+        c.setSelectionRange(k, k);
+      }
+      ultimo = c.value;
+    });
+  });
 
   const TAMANHO = { cpf: [14, 'O CPF tem 11 números.'], cnpj: [18, 'O CNPJ tem 14 caracteres.'], cep: [9, 'O CEP tem 8 números.'], fone: [14, 'Digite o telefone com DDD.'] };
   /* dígitos verificadores: pega número inventado ou digitado errado */

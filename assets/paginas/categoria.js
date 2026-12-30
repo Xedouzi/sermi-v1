@@ -140,10 +140,12 @@ window.Sermi.carrega({ deps: [] }).catch(() => {}).then(async function () {
       e.target.checked ? set.add(e.target.value) : set.delete(e.target.value);
       limpaSubs();
       render();
+      /* a lista foi refeita: o foco volta para a mesma opção (ou para o título do grupo, se ela saiu da lista), senão o teclado sai do painel */
+      ([...g.querySelectorAll('.opcao input')].find(i => i.value === e.target.value) || g.querySelector('summary')).focus({ preventScroll: true });
     });
     g.addEventListener('click', (e) => {
       if (!e.target.classList.contains('ver-mais')) return;
-      const c = g.querySelector('.grupo-corpo'); c.dataset.expandido = c.dataset.expandido === '1' ? '0' : '1'; render();
+      const c = g.querySelector('.grupo-corpo'); c.dataset.expandido = c.dataset.expandido === '1' ? '0' : '1'; render(); g.querySelector('.ver-mais')?.focus({ preventScroll: true });
     });
     g.querySelector('.grupo-busca')?.addEventListener('input', render);
   });

@@ -877,6 +877,9 @@ body:has(.nl-lista:empty) :is(.nl-retira,.rodape){visibility:hidden}
 .pe-alerta p{flex:1;margin:0}
 .pe-alerta .btn{flex:none}
 .pe-alerta .btn .icone{width:20px;height:20px}
+aside .pe-alerta{flex-wrap:wrap}
+aside .pe-alerta p{flex:1 1 70%}
+aside .pe-alerta .btn{flex:1 1 100%}
 @media (max-width:40rem){
   .pe-formas{grid-template-columns:minmax(0,1fr)}
   .pe-alerta{flex-wrap:wrap}

@@ -10,7 +10,9 @@
 
   // vitrine: peça esgotada vai para o fim da fila
   const temAntes = (a, b) => (b.est > 0) - (a.est > 0);
-  document.getElementById('vendidos').innerHTML = [...window.SERMI_VENDIDOS.vitrine].sort(temAntes).map(p => S.card(p)).join('');
+  const vendidos = document.getElementById('vendidos');
+  vendidos.innerHTML = [...((window.SERMI_VENDIDOS || {}).vitrine || [])].sort(temAntes).map(p => S.card(p)).join('');
+  if (!vendidos.children.length) vendidos.closest('section').hidden = true; /* vendidos.js não baixou: o resto da página segue */
 
   // prateleiras por categoria
   const V = window.SERMI_VITRINES || {};

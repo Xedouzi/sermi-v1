@@ -33,7 +33,7 @@
   function arruma(c, digitado) {
     const v = c.value.replace(/\bramal.*$/i, ''), d = so(v);
     /* DDD 55 completo com um número a mais: erro de digitação, e não o 55 do país */
-    const n = digitado && d.length === 12 && !mais(v) && foneOk(d.slice(0, 11)) ? '' : numero(v);
+    const n = (digitado || /^\D*\(55\)/.test(v)) && d.length === 12 && !mais(v) && foneOk(d.slice(0, 11)) ? '' : numero(v);
     c.value = n ? poe(n) : fone(v);
   }
   const MASCARAS = {

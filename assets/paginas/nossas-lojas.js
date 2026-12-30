@@ -1,5 +1,6 @@
 (function () {
   const S = window.Sermi;
+  if (!S) return;
   S.icones();
 
   const lista = document.getElementById('lista');

@@ -33,6 +33,7 @@
     <p class="nl-aviso" id="aviso" aria-live="polite"></p>
 
     <ul class="nl-lista" id="lista" data-swiper></ul>
+    <script>document.documentElement.classList.add('nl-espera')</script>
   </div>
 
   <!-- Retirada e horário -->
@@ -60,7 +61,7 @@
 </main>
 
 <div id="rodape"></div>
-<script src="assets/sermi.js?v=202612301121"></script>
+<script src="assets/sermi.js?v=202612301121" onerror="document.documentElement.classList.remove('nl-espera')"></script>
 <script src="assets/paginas/nossas-lojas.js?v=202612301121"></script>
 </body>
 </html>

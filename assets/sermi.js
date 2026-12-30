@@ -269,15 +269,20 @@
       carrinho.grava(l);
       return true;
     },
-    /* quieto: só guarda, sem abrir a gaveta (usado em "Comprar de novo") */
-    soma(id, n = 1, quieto = false) {
+    /* "Comprar de novo": põe a quantidade do pedido, sem cortar. O que passar do estoque é avisado na página do carrinho */
+    repoe(pecas) {
+      const l = carrinho.itens();
+      pecas.forEach(({ id, qtd }) => { const i = l.find(x => x.id === id); if (i) i.qtd += qtd; else l.push({ id, qtd }); });
+      carrinho.grava(l);
+    },
+    soma(id, n = 1) {
       const p = catalogo().find(x => x.id === id);
       if (!p) return;
       if (p.est < 1) return aviso(`${p.nome} está sem estoque.`);
       const l = carrinho.itens(), i = l.find(x => x.id === id), antes = i ? i.qtd : 0, qtd = Math.min(p.est, antes + n);
       if (i) i.qtd = qtd; else l.push({ id, qtd });
       carrinho.grava(l);
-      if (!quieto) gaveta.abre(id, qtd - antes < n ? `Só temos ${p.est} em estoque desta peça.` : 'Peça adicionada ao carrinho.');
+      gaveta.abre(id, qtd - antes < n ? `Só temos ${p.est} em estoque desta peça.` : 'Peça adicionada ao carrinho.');
     },
     conta() {
       const n = carrinho.itens().reduce((t, x) => t + x.qtd, 0), a = document.querySelector('.topo .carrinho');

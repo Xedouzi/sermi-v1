@@ -99,7 +99,7 @@ window.Sermi.carrega({ ids: [...window.Sermi.carrinho.itens().map((i) => i.id), 
 
   const $ = id => document.getElementById(id);
   if ($('de-novo')) $('de-novo').addEventListener('click', () => {
-    p.itens.forEach(i => S.carrinho.soma(i.p.id, i.qtd, true));
+    S.carrinho.repoe(p.itens.filter(i => i.id));
     location.href = 'carrinho.html';
   });
   if ($('pagar')) $('pagar').addEventListener('click', ev => {

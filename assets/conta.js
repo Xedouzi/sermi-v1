@@ -50,8 +50,8 @@
     let ultimo = '';
     c.addEventListener('focus', () => { ultimo = c.value; });
     c.addEventListener('input', e => {
-      /* entrou mais de um número de uma vez: colado ou preenchido pelo navegador */
-      if (m === 'fone' && (e.inputType === 'insertFromPaste' || conta(c.value) - conta(ultimo) > 1)) { arruma(c); ultimo = c.value; return; }
+      /* não veio tecla por tecla: colado ou preenchido pelo navegador */
+      if (m === 'fone' && !/^(delete|insertComposition)/.test(e.inputType) && !(e.inputType === 'insertText' && (e.data || '').length < 2)) { arruma(c); ultimo = c.value; return; }
       const v = c.value, novo = MASCARAS[m](v), i = c.selectionStart;
       if (i === v.length) c.value = novo;
       else {

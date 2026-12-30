@@ -206,16 +206,32 @@
     return window.SERMI_CATALOGO;
   }
 
+  /* lista guardada neste navegador. Se o texto estiver estragado, aproveita os itens que ainda dá para ler */
+  function guardado(chave) {
+    let t = '', l;
+    try { t = localStorage.getItem(chave) || ''; } catch { /* navegador sem armazenamento */ }
+    try { l = JSON.parse(t); } catch { l = (t.match(/\{[^{}]*\}/g) || []).flatMap(o => { try { return [JSON.parse(o)]; } catch { return []; } }); }
+    return [].concat(l).filter(o => o && typeof o === 'object');
+  }
+
   /* ---------------- Carrinho (fica só neste navegador) ---------------- */
   const CHAVE = 'sermi-carrinho';
   let semCatalogo = false; /* a última conferência não conseguiu baixar o catálogo */
   const carrinho = {
-    itens() { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } },
+    /* só código e quantidade que valem; peça com a quantidade ilegível fica com 1, para não sumir */
+    itens() {
+      const m = new Map();
+      guardado(CHAVE).forEach(o => {
+        const id = Number(o.id), q = Number(o.qtd ?? NaN), qtd = Number.isFinite(q) ? Math.floor(q) : 1;
+        if (Number.isInteger(id) && id > 0 && qtd > 0) m.set(id, (m.get(id) || 0) + qtd);
+      });
+      return [...m].map(([id, qtd]) => ({ id, qtd }));
+    },
     /* toda peça guardada, com o que impede a compra em `falta`: 'carga' = os dados dela não baixaram; 'loja' = saiu da loja; 'estoque' = pediu mais do que há; '' = nada.
        Nenhuma some da lista: quem mostra ou fecha o pedido decide o que dizer. Com falta, `p` pode não existir */
     situacao() {
       const K = window.SERMI_CATALOGO;
-      return carrinho.itens().filter(i => i.qtd > 0).map(i => {
+      return carrinho.itens().map(i => {
         const p = catalogo().find(p => p.id === i.id), nome = p ? p.nome : 'Peça cód. ' + i.id;
         if (semCatalogo || !p && (!K || i.id in K.onde)) return { ...i, p, nome, falta: 'carga' };
         if (K && !(i.id in K.onde)) return { ...i, nome, falta: 'loja' }; /* mesmo que ainda esteja na amostra */
@@ -570,7 +586,7 @@
     return { setTipo(t) { tipo = t; preencheMont(); }, get tipo() { return tipo; } };
   }
 
-  window.Sermi = { carrega, falha, universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, ic, icones, veic, VEICULOS, LOJAS, cartoesLojas, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata };
+  window.Sermi = { carrega, falha, guardado, universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, ic, icones, veic, VEICULOS, LOJAS, cartoesLojas, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata };
   cabecalho();
   carrinho.conta();
   rodape();

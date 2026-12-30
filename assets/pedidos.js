@@ -73,15 +73,24 @@
 
   /* pedidos feitos no mock de Finalizar compra: só código, quantidade e escolhas, sem dado pessoal */
   const CHAVE = 'sermi-pedidos';
+  const guardados = () => S.guardado(CHAVE);
+  /* só os que dá para mostrar: precisa de número, data, pagamento e peças. O resto continua guardado, sem aparecer */
   function feitos() {
-    try { return (JSON.parse(localStorage.getItem(CHAVE)) || []).map(p => ({ ...p, etapas: p.etapas.map(d => new Date(d)) })); } catch { return []; }
+    return guardados().flatMap(p => {
+      const n = Number(p.n), etapas = (Array.isArray(p.etapas) ? p.etapas : []).filter(Boolean).map(d => new Date(d)).filter(d => !isNaN(d));
+      /* peça ilegível fica com código 0, para o pedido não aparecer como se ela não existisse */
+      const itens = (Array.isArray(p.itens) ? p.itens : []).map(i => { const [id, qtd] = Array.isArray(i) ? i.map(Number) : []; return id > 0 && qtd > 0 ? [id, qtd] : [0, 1]; });
+      if (!Number.isSafeInteger(n) || n < 1 || !etapas.length || !itens.length || !['pix', 'boleto', 'cartao'].includes(p.pag)) return [];
+      return [{ n, etapas, itens, pag: p.pag, status: Object.hasOwn(STATUS, p.status) ? p.status : 'pagar', vezes: Number(p.vezes) || 0, pago: Number(p.pago) || 0,
+        loja: S.LOJAS.some(l => l.nome === p.loja) ? p.loja : '', frete: typeof p.frete === 'number' ? p.frete : null }];
+    });
   }
   window.SermiPedidos = {
     lista: () => [...feitos(), ...EXEMPLOS].map(completa).filter(p => p.itens.length),
     /* códigos de todos os produtos dos pedidos, para baixar só as partes do catálogo deles */
     ids: () => [...feitos(), ...EXEMPLOS].flatMap(p => p.itens.map(i => i[0])),
     cria(p) {
-      const antes = feitos(), n = 10483 + antes.length;
+      const antes = guardados(), n = Math.max(10482, ...antes.map(x => Number.isSafeInteger(Number(x.n)) ? Number(x.n) : 0)) + 1;
       try { localStorage.setItem(CHAVE, JSON.stringify([{ ...p, n, status: 'pagar', etapas: [new Date()] }, ...antes])); } catch { /* navegador sem armazenamento */ }
       return n;
     },

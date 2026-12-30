@@ -1,7 +1,9 @@
 /* catálogo em partes: baixa só os produtos desta página (assets/catalogo/) */
 window.Sermi.carrega({ ids: window.Sermi.carrinho.itens().map((i) => i.id) }).catch(() => {}).then(function () {
   const S = window.Sermi, $ = id => document.getElementById(id);
-  const form = $('fc-form'), itens = S.carrinho.lista();
+  const form = $('fc-form');
+  if (!form) return; /* faltou um script: o aviso de sermi.js já está na tela */
+  const itens = S.carrinho.lista();
   if (!itens.length) {
     form.hidden = true;
     $('fc-vazio').hidden = false;
@@ -42,6 +44,7 @@ window.Sermi.carrega({ ids: window.Sermi.carrinho.itens().map((i) => i.id) }).ca
   }
   form.addEventListener('change', atualiza);
   atualiza();
+  form.querySelector('.ct-retorno').hidden = true; /* quem enviou antes de a página carregar viu um aviso que não vale mais */
 
   /* roda depois da conferência dos campos, em conta.js */
   form.addEventListener('submit', () => {

@@ -247,6 +247,17 @@
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-comprar]'); if (b) carrinho.soma(Number(b.dataset.comprar)); });
 
+  /* script da página que não baixou: troca o conteúdo por um aviso, em vez de deixar a tela vazia ou pela metade.
+     Na finalização, conta.js e pedidos.js também são obrigatórios: sem eles não há conferência nem pedido */
+  addEventListener('error', e => {
+    const src = e.target.tagName === 'SCRIPT' ? e.target.src : '';
+    if (!src.includes('/paginas/') && !(document.body.dataset.pagina === 'finalizar' && /\/(conta|pedidos)\.js/.test(src))) return;
+    document.documentElement.classList.remove('abrindo');
+    const m = document.querySelector('main');
+    m.innerHTML = `<div class="container"><div class="vazio" role="alert" style="margin-block:3rem">${ic('info')}<h1>Não deu para carregar esta página</h1><p>Confira sua internet e recarregue.</p><button class="btn btn-primario" type="button">Recarregar</button></div></div>`;
+    m.querySelector('button').addEventListener('click', () => location.reload());
+  }, true);
+
   /* ---------------- Carrinho lateral: abre ao adicionar e ao tocar no carrinho do topo ---------------- */
   const gaveta = (() => {
     let d, novo;

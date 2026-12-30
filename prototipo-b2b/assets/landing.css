@@ -85,6 +85,19 @@ h2{font-size:clamp(1.6rem,2.7vw,2.3rem);letter-spacing:-.03em}
 .canal-nome strong{display:block;margin:.1rem 0 .3rem;font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;color:var(--tinta)}
 .canal-nome>span{font-weight:600;color:var(--vermelho-forte)}
 
+/* Avaliações do Google: uma linha por loja */
+.avaliacoes li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) auto;gap:1rem clamp(1.4rem,3.5vw,3.5rem);align-items:center;padding-block:1.35rem;border-top:1px solid var(--linha)}
+.avaliacoes li:last-child{border-bottom:1px solid var(--linha)}
+.aval-loja strong{display:block;font-size:1.12rem;letter-spacing:-.01em}
+.aval-nota{display:flex;align-items:center;gap:.35rem;font-size:.94rem;color:var(--tinta-2)}
+.aval-nota b{font-size:1.35rem;letter-spacing:-.02em;color:var(--tinta)}
+.aval-nota svg{width:20px;margin-right:.3rem;fill:#F5A300}
+.avaliacoes figure,.avaliacoes blockquote{margin:0}
+.avaliacoes blockquote{font-size:1.08rem;white-space:pre-line;line-height:1.45;text-wrap:pretty}
+.avaliacoes figcaption{margin-top:.3rem;font-size:.92rem;color:var(--tinta-2)}
+.avaliacoes li>a{padding:.6rem 0;font-weight:600;white-space:nowrap}
+.aval-fonte{margin:.9rem 0 0;font-size:.9rem;color:var(--tinta-2)}
+
 /* Revenda */
 .revenda{margin-top:clamp(3.2rem,6vw,5.6rem);padding-bottom:clamp(2.2rem,3.5vw,3.2rem);background:#0B0C0F;color:#fff}
 .revenda :focus-visible{outline-color:#fff}
@@ -136,7 +149,7 @@ h2{font-size:clamp(1.6rem,2.7vw,2.3rem);letter-spacing:-.03em}
 .rodape .simular{margin-top:1.6rem;color:#8F939C}
 
 @media (hover:hover) and (pointer:fine){
-  .topo nav a:hover,.lojas a:hover,.cabeca a:hover{color:var(--vermelho-forte)}
+  .topo nav a:hover,.lojas a:hover,.avaliacoes a:hover,.cabeca a:hover{color:var(--vermelho-forte)}
   .rodape nav a:hover{color:#fff}
   .btn-claro:hover{background:var(--linha)}
   .deps a:hover img{transform:translateY(-6px)}
@@ -175,6 +188,7 @@ h2{font-size:clamp(1.6rem,2.7vw,2.3rem);letter-spacing:-.03em}
   .veiculos{grid-template-columns:1fr 1fr;gap:10px}
   .canais{grid-template-columns:minmax(0,1fr);gap:10px}
   .canais a{gap:1rem;padding:1rem}.canal-nome strong{font-size:1.15rem}
+  .avaliacoes li{grid-template-columns:minmax(0,1fr);gap:.6rem}.avaliacoes li>a{justify-self:start}
   .lojas{grid-template-columns:minmax(0,1fr)}.loja-foto{min-height:0;aspect-ratio:16/9}
   .topo-landing{flex-wrap:wrap;gap:.7rem 1rem;padding-block:.65rem .75rem}
   .logo{width:104px;margin-right:auto}

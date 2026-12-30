@@ -18,6 +18,17 @@
   $('veiculos').innerHTML = [['caminhao', 'Caminhão'], ['van', 'Van'], ['picape', 'Picape'], ['carro', 'Carro']]
     .map(([t, n]) => `<li><a href="${C.veiculo + t}"><img src="assets/fotos/${t}.webp?v=2" alt="" width="800" height="800" loading="lazy"><strong>${n}</strong>${seta}</a></li>`).join('');
 
+  /* ---- Google: notas e comentários reais, copiados em 30/12/2026. Texto igual ao original; […] marca corte.
+     Ordem igual à de S.LOJAS: nota, total, código do lugar no Google, comentário, autor, data ---- */
+  const estrela = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.300l6.200 3.700-1.600-7L22 9.200l-7.200-.600L12 2 9.200 8.600 2 9.200l5.500 4.800L5.800 21z"/></svg>';
+  $('lista-avaliacoes').innerHTML = [
+    ['4,7', 270, 'ChIJR5SMutT2uJQROSQwITSwllw', 'Sermi, empresa espetacular, cancelei todos os meus fornecedores de peças e só compro da Sermi. […]', 'lincoln campos', 'novembro de 2026'],
+    ['5,0', 8, 'ChIJOVijioDJuZQRzu_wmVmICVw', 'Excelente atendimento, preço e qualidade nos produtos, vendedores qualificados dão todo o suporte também no pós venda […]', 'Renato Serra', 'novembro de 2026'],
+    ['4,9', 20, 'ChIJ5__8LL_vt5QR9bh3XUuE6_I', 'Atendimento técnico diferenciado, logística especializada e preços justos!', 'Tiago Merchan', 'maio de 2024'],
+    ['4,7', 46, 'ChIJke3EW9OIt5QRJZj71og4I_4', 'Atendimento especializado, preço justo. Excelente.', 'Ricardo Santos', 'abril de 2023'],
+    ['4,7', 95, 'ChIJ-26Bk9T2uJQRJiEHbhdzjJ4', 'Foi um atendimento rápido e prático\nNão precisei nem sair de onde estava pra obter as minhas peças', 'Rafael Otavio Silva', 'novembro de 2026']
+  ].map(([nota, total, lugar, texto, autor, data], i) => { const l = S.LOJAS[i]; return `<li><div class="aval-loja"><strong>${l.nome}</strong><span class="aval-nota"><span class="oculto">Nota </span><b>${nota}</b>${estrela}<span>${total} avaliações</span></span></div><figure><blockquote>${S.esc(texto)}</blockquote><figcaption>${S.esc(autor)}, ${data}</figcaption></figure><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Sermi ' + l.end + ' ' + l.nome)}&query_place_id=${lugar}">Ver no Google<span class="oculto">: loja ${l.nome}, abre em outra aba</span></a></li>`; }).join('');
+
   /* ---- Lojas: a foto acompanha a loja escolhida ---- */
   $('loja-foto').innerHTML = S.LOJAS.map((l, i) => `<img src="${l.foto.replace('w=700', 'w=1200')}" alt="Fachada da loja em ${l.nome}" loading="lazy" ${i ? 'hidden' : ''}>`).join('');
   $('lista-lojas').innerHTML = S.LOJAS.map((l, i) => `<li><button type="button" aria-pressed="${!i}"><strong>${l.nome}</strong><span>${l.end}</span></button><div><a href="tel:+55${l.fone.replace(/\D/g, '')}">${l.fone}</a><a target="_blank" rel="noopener" aria-label="Como chegar em ${l.nome}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Sermi Auto Peças ' + l.end + ' ' + l.nome)}">Como chegar</a></div></li>`).join('');

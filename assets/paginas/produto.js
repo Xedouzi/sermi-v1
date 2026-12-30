@@ -4,12 +4,14 @@ window.Sermi.carrega({ ids: [Number(new URLSearchParams(location.search).get('id
   S.icones();
 
   // qual produto abrir: produto.html?id=...
-  const F = window.SERMI_FICHAS;
   const $ = id => document.getElementById(id);
   const todos = S.catalogo();
+  const F = window.SERMI_FICHAS || {}; /* depois de catalogo(), que cria as fichas se fichas.js não baixou */
   const por = id => todos.find(x => x.id === id);
   const pedido = new URLSearchParams(location.search).get('id');
-  const p = por(Number(pedido || 82798));
+  const id = Number(pedido || 82798), p = por(id), K = window.SERMI_CATALOGO;
+  /* o produto existe, ou não dá para saber, mas os dados dele não vieram */
+  if (p ? !F[id] : !K || id in K.onde) { document.title = 'Produto | Sermi Auto Peças'; return S.falha(); }
   document.documentElement.className = '';
   if (!p) {
     document.title = 'Produto não encontrado | Sermi Auto Peças';
@@ -84,4 +86,4 @@ window.Sermi.carrega({ ids: [Number(new URLSearchParams(location.search).get('id
   /* o departamento não tem 8 peças para mostrar: completa com o resto do catálogo, como antes */
   if (outros.slice(0, 8).some(x => x.cat !== p.cat) || outros.length < 8) { await S.carrega().catch(() => {}); outros = escolhe(S.catalogo()); }
   $('relacionados').innerHTML = outros.slice(0, 8).map(x => S.card(x)).join('');
-});
+}).catch((e) => { window.Sermi.falha(); throw e; }); /* nunca deixar a página montada pela metade */

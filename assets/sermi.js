@@ -282,12 +282,14 @@
      Na finalização, conta.js e pedidos.js também são obrigatórios: sem eles não há conferência nem pedido */
   addEventListener('error', e => {
     const src = e.target.tagName === 'SCRIPT' ? e.target.src : '';
-    if (!src.includes('/paginas/') && !(document.body.dataset.pagina === 'finalizar' && /\/(conta|pedidos)\.js/.test(src))) return;
+    if (src.includes('/paginas/') || document.body.dataset.pagina === 'finalizar' && /\/(conta|pedidos)\.js/.test(src)) falha();
+  }, true);
+  function falha() {
     document.documentElement.classList.remove('abrindo');
     const m = document.querySelector('main');
     m.innerHTML = `<div class="container"><div class="vazio" role="alert" style="margin-block:3rem">${ic('info')}<h1>Não deu para carregar esta página</h1><p>Confira sua internet e recarregue.</p><button class="btn btn-primario" type="button">Recarregar</button></div></div>`;
     m.querySelector('button').addEventListener('click', () => location.reload());
-  }, true);
+  }
 
   /* ---------------- Carrinho lateral: abre ao adicionar e ao tocar no carrinho do topo ---------------- */
   const gaveta = (() => {
@@ -568,7 +570,7 @@
     return { setTipo(t) { tipo = t; preencheMont(); }, get tipo() { return tipo; } };
   }
 
-  window.Sermi = { carrega, universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, ic, icones, veic, VEICULOS, LOJAS, cartoesLojas, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata };
+  window.Sermi = { carrega, falha, universalServe, mesmoPorte, mesmoTipo, catalogo, carrinho, conta, CLIENTE, ic, icones, veic, VEICULOS, LOJAS, cartoesLojas, lojaAlt, lojaZap, ZAP, mapa, brl, card, carrossel, cascata };
   cabecalho();
   carrinho.conta();
   rodape();

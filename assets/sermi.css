@@ -1388,6 +1388,8 @@ html:has(.gc[open]){overflow:hidden}
 .gc-vazio strong{font-size:1.1rem;color:var(--tinta)}
 .gc-vazio p{margin:0 0 .5rem}
 .gc-espera{margin:auto;color:var(--tinta-2)}
+/* tela baixa (celular deitado): itens e total rolam juntos, senão sobra um fio para os itens */
+@media (max-height:30rem){.gc-corpo{overflow-y:auto;overscroll-behavior:contain}.gc-itens,.gc-fim{flex:none}.gc-itens{overflow:visible}}
 
 /* ===== Veículo e filtros sempre à vista (celular e tablet) ===== */
 .pontos[hidden]{display:none}

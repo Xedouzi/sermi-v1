@@ -8,7 +8,7 @@ window.SERMI_VITRINES = {
    "preco": 514.61,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/aoefbvyd/71595-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-diesel-lubrax-top-turbo-essencial-15w40-balde-20-litros-71595/",
-   "est": 22,
+   "est": 17,
    "tipos": [
     "caminhao"
    ],
@@ -227,7 +227,7 @@ window.SERMI_VITRINES = {
    "preco": 60.68,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/52f58137eb18fc601cc2ff8ebcb42c2f895a9d04/650ca306d278c.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-combustivel-bardahl-fuel-special-cleaner-6-em-1-flex-75240/",
-   "est": 7,
+   "est": 0,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -272,7 +272,7 @@ window.SERMI_VITRINES = {
    "preco": 30.17,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/329df0ece6186e394d2c5ad792d72d6df1366682/667590051467b.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-bardahl-proal-combustivel-alcool-etanol-limpa-bico-motor-200ml-78209/",
-   "est": 2,
+   "est": 0,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -616,7 +616,7 @@ window.SERMI_VITRINES = {
    "preco": 167.07,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/fspsxnkp/file.png",
    "href": "https://www.sermi.com.br/produto/par-jogo-ponteira-terminal-direcao-volks-6-90-7-100-7-110-8-120-8-140-8-150-9-150-9-160-28mm/",
-   "est": 1,
+   "est": 0,
    "tipos": [
     "caminhao"
    ],
@@ -995,7 +995,7 @@ window.SERMI_VITRINES = {
    "preco": 15.02,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/gtiqstfp/file.png",
    "href": "https://www.sermi.com.br/produto/tampao-tampa-para-tanque-diesel-sistema-encaixe-caminhoes-273-120-05219/",
-   "est": 14,
+   "est": 13,
    "tipos": [
     "caminhao"
    ],

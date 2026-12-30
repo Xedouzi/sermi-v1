@@ -1,16 +1,17 @@
 window.Sermi.carrinho.confere().then(function () {
   const S = window.Sermi, alvo = document.getElementById('carrinho');
   const aviso = (t) => `<div class="ct-retorno ct-alerta" role="status"><p>${t}</p></div>`;
-  const linha = ({ p, qtd }) => `<li class="ca-item" data-id="${p.id}">
+  const erro = (i) => i.falta ? `<p class="ct-erro">${S.carrinho.problema(i)}</p>` : '';
+  const linha = ({ p, qtd, falta }) => `<li class="ca-item" data-id="${p.id}">
         <img src="${p.img}" alt="" width="96" height="96">
-        <div class="ca-info"><a class="ca-nome" href="produto.html?id=${p.id}">${p.nome}</a><small>${p.marca}, cód. ${p.sku}</small><button class="ca-tirar" type="button" aria-label="Remover ${p.nome}">Remover</button></div>
+        <div class="ca-info"><a class="ca-nome" href="produto.html?id=${p.id}">${p.nome}</a><small>${p.marca}, cód. ${p.sku}</small>${erro({ p, qtd, falta })}${falta && p.est > 0 ? `<button class="ca-tirar ca-ajusta" type="button" data-deixa="${p.est}" aria-label="Mudar para ${p.est} a quantidade de ${p.nome}">Mudar para ${p.est}</button>` : ''}<button class="ca-tirar" type="button" aria-label="Remover ${p.nome}">Remover</button></div>
         <div class="qtd"><button type="button" data-muda="-1" aria-label="Diminuir quantidade de ${p.nome}"${qtd < 2 ? ' disabled' : ''}>−</button><input value="${qtd}" aria-label="Quantidade de ${p.nome}" readonly><button type="button" data-muda="1" aria-label="Aumentar quantidade de ${p.nome}"${qtd >= p.est ? ' disabled' : ''}>+</button></div>
         <span class="ca-total">${S.brl(p.preco * qtd)}</span>
       </li>`;
   /* peça sem os dados da loja: continua à vista, só dá para remover */
   const semDados = (i) => `<li class="ca-item" data-id="${i.id}">
         <img src="${i.p ? i.p.img : 'assets/logo-sermi.svg'}" alt="" width="96" height="96">
-        <div class="ca-info"><span class="ca-nome">${i.nome}</span><small>${i.qtd} ${i.qtd === 1 ? 'unidade' : 'unidades'}</small><p class="ct-erro">${S.carrinho.problema(i)}</p><button class="ca-tirar" type="button" aria-label="Remover ${i.nome}">Remover</button></div>
+        <div class="ca-info"><span class="ca-nome">${i.nome}</span><small>${i.qtd} ${i.qtd === 1 ? 'unidade' : 'unidades'}</small>${erro(i)}<button class="ca-tirar" type="button" aria-label="Remover ${i.nome}">Remover</button></div>
       </li>`;
   function desenha() {
     const l = S.carrinho.situacao();
@@ -51,13 +52,15 @@ window.Sermi.carrinho.confere().then(function () {
       return alvo.querySelector('.btn').focus();
     }
     const li = e.target.closest('.ca-item'); if (!li) return;
-    const id = Number(li.dataset.id), muda = e.target.closest('[data-muda]');
+    const id = Number(li.dataset.id), muda = e.target.closest('[data-muda]'), deixa = e.target.closest('[data-deixa]');
     if (!muda && !e.target.closest('.ca-tirar')) return;
     let l = S.carrinho.itens();
-    if (muda) l.find(i => i.id === id).qtd += Number(muda.dataset.muda); else l = l.filter(i => i.id !== id);
+    if (deixa) l.find(i => i.id === id).qtd = Number(deixa.dataset.deixa);
+    else if (muda) l.find(i => i.id === id).qtd += Number(muda.dataset.muda);
+    else l = l.filter(i => i.id !== id);
     S.carrinho.grava(l);
     desenha();
-    const b = muda && alvo.querySelector(`[data-id="${id}"] [data-muda="${muda.dataset.muda}"]:not(:disabled)`);
+    const b = (muda || deixa) && alvo.querySelector(`[data-id="${id}"] [data-muda="${muda ? muda.dataset.muda : -1}"]:not(:disabled)`);
     if (b) b.focus();
   });
   desenha();

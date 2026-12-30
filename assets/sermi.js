@@ -130,7 +130,10 @@
       p.mont = [...new Set(v.map(x => x.mont))];
       m.set(id, p);
       if (!F[id]) F[id] = { sku, est, cheio, fotos: foto ? [K.cdn + foto] : [], desc: '', parte: id % K.partes };
-      else if (!F[id].desc) F[id].parte = id % K.partes; /* ficha fixa sem texto: a descrição vem do catálogo */
+      else {
+        Object.assign(F[id], { est, cheio }); /* o catálogo pode ser relido com a página aberta */
+        if (!F[id].desc) F[id].parte = id % K.partes; /* ficha fixa sem texto: a descrição vem do catálogo */
+      }
     });
     Object.values(VEICULOS).forEach(v => { v.mont = {}; });
     K.modelos.forEach(([mt, md, t]) => { if (!VEICULOS[t]) return; const l = VEICULOS[t].mont[mt] = VEICULOS[t].mont[mt] || []; if (md) l.push(md); });
@@ -184,16 +187,18 @@
 
   /* Catálogo em partes (assets/catalogo/, gerado por shoppub/scripts/gerar_catalogo_partes.js): cada página baixa só o que usa.
      carrega({ deps: ['Freios'] }) = departamentos; ({ ids: [82798] }) = a parte de cada produto; ({ junto: true }) = sugestões do "Compre junto";
-     carrega() = tudo. Junta o que já veio, na ordem original, e refaz a lista. Parte que falhar fica de fora e é tentada de novo na próxima vez. */
+     carrega() = tudo; com novo: true, relê da loja em vez de usar o que já veio. Junta o que já veio, na ordem original, e refaz a lista. Parte que falhar fica de fora e é tentada de novo na próxima vez. */
   const PASTA = (AQUI || '').replace(/sermi\.js.*/, 'catalogo/'), VERSAO = ((AQUI || '').match(/\?.*/) || [''])[0];
   let indice;
   const partes = new Map();
-  const pega = (f) => fetch(PASTA + f + VERSAO).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
-  const parte = (f) => partes.get(f) || partes.set(f, pega(f).catch(() => { partes.delete(f); return []; })).get(f);
+  const pega = (f, novo) => fetch(PASTA + f + VERSAO, novo ? { cache: 'no-cache', signal: AbortSignal.timeout?.(20000) } : {}).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+  const parte = (f, novo) => partes.get(f) || partes.set(f, pega(f, novo).catch(() => { partes.delete(f); return []; })).get(f);
   async function carrega(o) {
-    indice = indice || pega('indice.json').catch((e) => { indice = null; throw e; });
+    const novo = !!(o && o.novo);
+    if (novo) { indice = null; partes.clear(); }
+    indice = indice || pega('indice.json', novo).catch((e) => { indice = null; throw e; });
     const I = await indice, n = o ? [...(o.deps || []).map(d => I.deps.indexOf(d)), ...(o.ids || []).map(id => I.onde[id])].filter(x => x >= 0) : I.deps.map((_, i) => i);
-    await Promise.all([...new Set(n)].map(i => parte(`d${i}.json`)).concat(o && o.junto ? [parte('junto.json')] : []));
+    await Promise.all([...new Set(n)].map(i => parte(`d${i}.json`, novo)).concat(o && o.junto ? [parte('junto.json')] : []));
     const linhas = new Map();
     for (const l of await Promise.all(partes.values())) l.forEach(x => linhas.set(x[0], x));
     window.SERMI_CATALOGO = { ...I, tudo: I.deps.every((_, i) => partes.has(`d${i}.json`)), p: [...linhas.keys()].sort((a, b) => a - b).map(i => linhas.get(i).slice(1)) };
@@ -206,22 +211,26 @@
   let semCatalogo = false; /* a última conferência não conseguiu baixar o catálogo */
   const carrinho = {
     itens() { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } },
-    /* toda peça guardada, com o que impede a compra em `falta`: 'carga' = os dados dela não baixaram; 'loja' = saiu da loja; '' = nada.
+    /* toda peça guardada, com o que impede a compra em `falta`: 'carga' = os dados dela não baixaram; 'loja' = saiu da loja; 'estoque' = pediu mais do que há; '' = nada.
        Nenhuma some da lista: quem mostra ou fecha o pedido decide o que dizer. Com falta, `p` pode não existir */
     situacao() {
       const K = window.SERMI_CATALOGO;
       return carrinho.itens().filter(i => i.qtd > 0).map(i => {
         const p = catalogo().find(p => p.id === i.id);
-        const falta = semCatalogo || !p && (!K || i.id in K.onde) ? 'carga' : p ? '' : 'loja';
+        const falta = semCatalogo || !p && (!K || i.id in K.onde) ? 'carga' : !p ? 'loja' : i.qtd > p.est ? 'estoque' : '';
         return { ...i, p, falta, nome: p ? p.nome : 'Peça cód. ' + i.id };
       });
     },
-    /* baixa os dados das peças do carrinho e devolve a situação */
-    async confere() {
-      try { await carrega({ ids: carrinho.itens().map(i => i.id) }); semCatalogo = false; } catch { semCatalogo = true; }
+    /* baixa os dados das peças do carrinho e devolve a situação; novo: relê o estoque e o preço da loja */
+    async confere(novo) {
+      try { await carrega({ ids: carrinho.itens().map(i => i.id), novo }); semCatalogo = false; } catch { semCatalogo = true; }
       return carrinho.situacao();
     },
-    problema: (i) => ({ carga: 'Não deu para carregar esta peça.', loja: 'Esta peça saiu da loja. Remova para finalizar.' })[i.falta] || '',
+    problema: (i) => ({
+      carga: () => 'Não deu para carregar esta peça.',
+      loja: () => 'Esta peça saiu da loja. Remova para finalizar.',
+      estoque: () => i.p.est < 1 ? 'Sem estoque. Remova para finalizar.' : `${i.p.est === 1 ? 'Só temos 1 unidade' : `Só temos ${i.p.est} unidades`}, e você pediu ${i.qtd}.`
+    })[i.falta]?.() || '',
     /* itens, total no Pix e total cheio (cartão). Produto sem ficha conta pelo preço do Pix */
     totais(l) {
       const F = window.SERMI_FICHAS || {}, soma = (f) => l.reduce((t, i) => t + f(i) * i.qtd, 0);

@@ -959,6 +959,7 @@ p{text-wrap:pretty}
 .ct-link:hover,.ct-senha button:hover{text-decoration:underline}
 .ct-retorno{margin:0;padding:1rem 1.2rem;border-radius:var(--raio);background:var(--verde-claro);color:var(--verde-tinta)}
 .ct-alerta{display:grid;gap:.75rem;background:var(--ambar-claro);color:var(--ambar-tinta)}
+.ct-alerta:focus{outline:none}
 .ct-teste{margin:1.25rem 0 0;font-size:.88rem;color:var(--apoio)}
 .ct-entrar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;max-width:1040px;margin:1.5rem auto 0}
 .ct-entrar form{display:grid;gap:1rem;margin-top:1.5rem}
@@ -1039,6 +1040,7 @@ p{text-wrap:pretty}
 .ca-item small{display:block;margin-top:.2rem;font-size:.88rem;color:var(--apoio)}
 .ca-item .qtd{height:46px}
 .ca-tirar{min-height:44px;padding:0;border:0;background:none;font-size:.92rem;font-weight:600;color:var(--vermelho-forte);cursor:pointer}
+.ca-ajusta{margin-right:1rem}
 .ca-tirar:hover{text-decoration:underline}
 .ca-total{font-size:1.1rem;font-weight:750;text-align:right}
 .ca-resumo{display:grid;gap:1rem;padding:1.5rem;border-radius:var(--raio);background:var(--nevoa)}

@@ -40,6 +40,11 @@
     atualiza();
   }
 
+  const diz = (textos, botao = '') => { retorno.innerHTML = textos.map(t => `<p>${t}</p>`).join('') + botao; retorno.hidden = false; };
+  const avisa = (textos, botao) => { diz(textos, botao); retorno.focus(); };
+  const problemas = presas => presas.map(i => `<strong>${i.nome}</strong><br>${S.carrinho.problema(i)}`);
+  const AJUSTA = '<a class="btn btn-primario" href="carrinho.html">Ajustar no carrinho</a>';
+
   /* carrinho que não dá para finalizar: o aviso entra no lugar do formulário */
   function quadro(icone, titulo, textos, botoes) {
     form.hidden = true;
@@ -51,7 +56,7 @@
     const l = await S.carrinho.confere(), presas = l.filter(i => i.falta);
     if (!l.length) return quadro('carrinho', 'Seu carrinho está vazio', ['Escolha as peças para finalizar a compra.'], '<a class="btn btn-primario" href="categoria.html">Ver peças</a>');
     if (presas.some(i => i.falta === 'carga')) return quadro('info', 'Não deu para carregar suas peças', ['Seu carrinho continua guardado. Confira sua internet e tente de novo.'], '<button class="btn btn-primario" type="button" data-tenta>Tentar de novo</button>');
-    if (presas.length) return quadro('info', 'Ajuste o carrinho para finalizar', presas.map(i => `<strong>${i.nome}</strong><br>${S.carrinho.problema(i)}`), '<a class="btn btn-primario" href="carrinho.html">Ajustar no carrinho</a>');
+    if (presas.length) return quadro('info', 'Ajuste o carrinho para finalizar', problemas(presas), AJUSTA);
     vazio.hidden = true;
     form.hidden = false;
     retorno.hidden = true; /* quem enviou antes de a página carregar viu um aviso que não vale mais */
@@ -69,9 +74,21 @@
   form.addEventListener('change', () => { if (itens.length) atualiza(); });
   abre();
 
+  let conferindo = false;
+
   /* roda depois da conferência dos campos, em conta.js. Sem itens a página ainda não carregou: fica o aviso de data-conta */
-  form.addEventListener('submit', () => {
+  form.addEventListener('submit', async () => {
     if (retorno.hidden || !itens.length) return;
+    diz(['Conferindo o estoque...']);
+    if (conferindo) return;
+    /* o estoque pode ter mudado desde que a página abriu: relê antes de fechar, com os campos parados até a resposta */
+    const campos = form.querySelector('.fc-passos');
+    conferindo = campos.inert = true;
+    const l = await S.carrinho.confere(true), presas = l.filter(i => i.falta);
+    conferindo = campos.inert = false;
+    if (presas.some(i => i.falta === 'carga')) return avisa(['O pedido não foi feito: não deu para conferir o estoque. Confira sua internet e tente de novo.'], '<button class="btn btn-primario" type="submit">Tentar de novo</button>');
+    if (presas.length) return avisa(['O pedido não foi feito.', ...problemas(presas)], AJUSTA);
+
     const pag = marcado('pagamento'), casa = marcado('entrega') === 'casa', n = Number($('parcelas').value);
     const PAGO = {
       pix: ['Pague com Pix', 'Na loja, o QR Code e o código para copiar aparecem aqui.'],

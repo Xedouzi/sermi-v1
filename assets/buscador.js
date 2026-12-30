@@ -18,7 +18,8 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
   const junto = (t) => t.replace(/[^a-z0-9]/g, '');
 
   /* ---------- Palavras ---------- */
-  const ABREV = { diant: 'dianteiro', dt: 'dianteiro', tras: 'traseiro', esq: 'esquerdo', dir: 'direito', sup: 'superior', inf: 'inferior', comb: 'combustivel', embr: 'embreagem', embreag: 'embreagem', amort: 'amortecedor',
+  /* __proto__: null = tabela sem chave herdada: sem isso, buscar "constructor" ou "toString" achava função no lugar de palavra */
+  const ABREV = { __proto__: null, diant: 'dianteiro', dt: 'dianteiro', tras: 'traseiro', esq: 'esquerdo', dir: 'direito', sup: 'superior', inf: 'inferior', comb: 'combustivel', embr: 'embreagem', embreag: 'embreagem', amort: 'amortecedor',
     reserv: 'reservatorio', temp: 'temperatura', inj: 'injecao', rol: 'rolamento', valv: 'valvula', distr: 'distribuicao', transm: 'transmissao', hid: 'hidraulico', hidr: 'hidraulico', ext: 'externo', int: 'interno',
     estab: 'estabilizador', estabil: 'estabilizador', escap: 'escapamento', rad: 'radiador', sist: 'sistema', conj: 'conjunto', limp: 'limpador', lub: 'lubrificante', cil: 'cilindro', susp: 'suspensao', interr: 'interruptor', autom: 'automatico', eletr: 'eletrico', band: 'bandeja' };
   const PARADAS = new Set(('a o as os e em no na nos nas de do da dos das d para pra pro p com c um uma uns umas meu minha meus minhas que carro carros veiculo automotivo peca pecas negocio coisa lado quero preciso comprar preco barato original completo completa' +
@@ -30,7 +31,7 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
     return w.length > 4 ? w.replace(/[aoe]$/, '') : w;
   };
   /* outras palavras para a mesma peça: quem digita a da esquerda também recebe a da direita */
-  const TAMBEM = { gasolina: ['combustivel'], cheirinho: ['aromatizante'], cheiro: ['aromatizante'], perfume: ['aromatizante'], odorizador: ['aromatizante'], parabarro: ['paralama'], paralama: ['parabarro'], limpador: ['palheta'], cabine: ['condicionado'],
+  const TAMBEM = { __proto__: null, gasolina: ['combustivel'], cheirinho: ['aromatizante'], cheiro: ['aromatizante'], perfume: ['aromatizante'], odorizador: ['aromatizante'], parabarro: ['paralama'], paralama: ['parabarro'], limpador: ['palheta'], cabine: ['condicionado'],
     anticongelante: ['aditivo'], wd40: ['desengripante'], farolete: ['farol'], descarga: ['escapamento'], surdina: ['silencioso', 'abafador'], ventoinha: ['eletroventilador'], disjuntor: ['rele'] };
   const FRASES = [
     [/\b(motor (de )?)?arranque\b/g, 'motor partida'], [/^(?:palhetas?|limpador(?:es)?|borrach\w*)(?: (?:do|de|da|para|pro))?(?: limpador(?:es)?)?(?: (?:do|de|da|para|pro))? parabrisas?\b/, 'palheta'],
@@ -38,12 +39,12 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
     [/\bfiltro (?:de |do )?ar condicionado\b/g, 'filtro cabine'], [/\b(gol|uno|fusca|kombi|celta|palio)(?:zinho|zinha)\b/g, '$1'], [/\bfusquinha\b/g, 'fusca'], [/\beco esporte?\b/g, 'ecosport'], [/\bpretinho\b/g, 'limpa pneu'],
     [/\barla ?32\b/g, 'arla'] /* ARLA 32 é o único Arla: o 32 não filtra */
   ];
-  const TIPOS = { caminhao: 'caminhao', caminhoes: 'caminhao', truck: 'caminhao', moto: 'moto', motos: 'moto', motocicleta: 'moto', onibus: 'onibus', van: 'van', vans: 'van', picape: 'picape', picapes: 'picape', caminhonete: 'picape', carreta: 'carreta', carretas: 'carreta' };
-  const PALAVRA_TIPO = { caminhao: /\b(caminh\w+|cam|truck)\b/, moto: /\bmotos?\b/, onibus: /\bonibus\b/, van: /\bvans?\b/, picape: /\b(picapes?|caminhonetes?|pick-?up)\b/, carreta: /\bcarretas?\b/ };
+  const TIPOS = { __proto__: null, caminhao: 'caminhao', caminhoes: 'caminhao', truck: 'caminhao', moto: 'moto', motos: 'moto', motocicleta: 'moto', onibus: 'onibus', van: 'van', vans: 'van', picape: 'picape', picapes: 'picape', caminhonete: 'picape', carreta: 'carreta', carretas: 'carreta' };
+  const PALAVRA_TIPO = { __proto__: null, caminhao: /\b(caminh\w+|cam|truck)\b/, moto: /\bmotos?\b/, onibus: /\bonibus\b/, van: /\bvans?\b/, picape: /\b(picapes?|caminhonetes?|pick-?up)\b/, carreta: /\bcarretas?\b/ };
 
   /* ---------- Detalhes que mudam a peça ---------- */
   /* lado, eixo e com/sem são lidos do nome. O nome dizendo o contrário tira a peça; o nome não dizendo nada, ela aparece depois, com aviso */
-  const LADO = { direito: 'dir', direita: 'dir', dir: 'dir', passageiro: 'dir', carona: 'dir', esquerdo: 'esq', esquerda: 'esq', esq: 'esq', motorista: 'esq' };
+  const LADO = { __proto__: null, direito: 'dir', direita: 'dir', dir: 'dir', passageiro: 'dir', carona: 'dir', esquerdo: 'esq', esquerda: 'esq', esq: 'esq', motorista: 'esq' };
   const ITEM = (w) => /^(ar( cond\w*)?|acd|adc|ac)$/.test(w) ? 'ar' : /^(dh|direcao hidraulica)$/.test(w) ? 'dh' : raiz(w);
   const COMSEM = /(?:\b(s|c)\/ ?|\b(sem|com) )(ar cond\w*|direcao hidraulica|[a-z]{2,})\b/g;
   const detalhes = (nome) => {
@@ -55,13 +56,13 @@ window.SermiBusca = function (TODOS, MODELOS, DESC) {
   };
 
   /* ---------- Carros ---------- */
-  const APELIDO = { vw: 'volkswagen', volks: 'volkswagen', gm: 'chevrolet', mb: 'mercedes', mbb: 'mercedes', mercedez: 'mercedes', pejo: 'peugeot', pejot: 'peugeot' };
+  const APELIDO = { __proto__: null, vw: 'volkswagen', volks: 'volkswagen', gm: 'chevrolet', mb: 'mercedes', mbb: 'mercedes', mercedez: 'mercedes', pejo: 'peugeot', pejot: 'peugeot' };
   const CARROS = new Set(MODELOS.flatMap(([mt, md]) => norm(`${mt} ${md}`).match(/[a-z]{2,}/g) || []));
   /* modelo escrito junto: F-1000 = f1000, HR-V = hrv, 8.150 = 8150 */
   const SIGLAS = new Set(MODELOS.map(([, md]) => norm(md)).filter((md) => md && !md.includes(' ') && (/\d/.test(md) || /[-!]/.test(md))).map(junto));
   ['crossfox', 'spacefox', 'ecosport', 'trailblazer'].forEach((x) => SIGLAS.add(x));
   /* geração do Gol: só os anos que são dela com certeza, para não misturar com a vizinha */
-  const GERACAO = { quadrado: [1981, 1993], quadrada: [1981, 1993], bola: [1996, 1998], bolinha: [1996, 1998], g2: [1996, 1998], g3: [2000, 2004], g4: [2006, 2007], g5: [2009, 2011], g6: [2013, 2015], g7: [2017, 2017] };
+  const GERACAO = { __proto__: null, quadrado: [1981, 1993], quadrada: [1981, 1993], bola: [1996, 1998], bolinha: [1996, 1998], g2: [1996, 1998], g3: [2000, 2004], g4: [2006, 2007], g5: [2009, 2011], g6: [2013, 2015], g7: [2017, 2017] };
   const noAno = (v, a) => { for (let i = 0; i < v.anos.length; i += 2) if (a >= v.anos[i] && (!v.anos[i + 1] || a <= v.anos[i + 1])) return true; return false; };
 
   /* ---------- Índice ---------- */

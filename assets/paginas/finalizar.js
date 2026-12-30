@@ -1,28 +1,16 @@
-/* catálogo em partes: baixa só os produtos desta página (assets/catalogo/) */
-window.Sermi.carrega({ ids: window.Sermi.carrinho.itens().map((i) => i.id) }).catch(() => {}).then(function () {
+(function () {
   const S = window.Sermi, $ = id => document.getElementById(id);
-  const form = $('fc-form');
+  const form = $('fc-form'), vazio = $('fc-vazio');
   if (!form) return; /* faltou um script: o aviso de sermi.js já está na tela */
-  const itens = S.carrinho.lista();
-  if (!itens.length) {
-    form.hidden = true;
-    $('fc-vazio').hidden = false;
-    $('fc-vazio').innerHTML = `<div class="vazio">${S.ic('carrinho')}<h2>Seu carrinho está vazio</h2><p>Escolha as peças para finalizar a compra.</p><a class="btn btn-primario" href="categoria.html">Ver peças</a></div>`;
-    return;
-  }
-  $('fc-login').hidden = S.conta.ativa();
-  const { pix, cheio } = S.carrinho.totais(itens);
+  const retorno = form.querySelector('.ct-retorno');
   /* acréscimo de 7x a 12x medido nas páginas de produto da loja em 15/12/2026; até 6x é sem juros */
   const JUROS = { 7: 1.06, 8: 1.065, 9: 1.07, 10: 1.075, 11: 1.08, 12: 1.09 };
-  const totalEm = n => cheio * (JUROS[n] || 1);
   const marcado = nome => form.querySelector(`[name="${nome}"]:checked`).value;
   const lojas = S.LOJAS.filter(l => !l.cd);
-
-  $('fc-itens').innerHTML = itens.map(({ p, qtd }) => `<li><img src="${p.img}" alt="" width="56" height="56"><span><strong>${p.nome}</strong><small>${qtd} ${qtd === 1 ? 'unidade' : 'unidades'}</small></span></li>`).join('');
-  $('loja').innerHTML = lojas.map((l, i) => `<option value="${i}">${l.nome}</option>`).join('');
-  $('parcelas').innerHTML = Array.from({ length: 12 }, (_, i) => i + 1).map(n => `<option value="${n}">${n}x de ${S.brl(totalEm(n) / n)} ${JUROS[n] ? `com juros (total ${S.brl(totalEm(n))})` : 'sem juros'}</option>`).join('');
-
+  let itens = [], pix = 0, cheio = 0; /* o pedido que está na tela; vazio enquanto a página não carregou */
+  const totalEm = n => cheio * (JUROS[n] || 1);
   const total = () => marcado('pagamento') === 'cartao' ? totalEm(Number($('parcelas').value)) : pix;
+
   function mostra(grupo) {
     form.querySelectorAll(`[data-${grupo}]`).forEach(e => {
       const sim = e.dataset[grupo] === marcado(grupo);
@@ -42,13 +30,48 @@ window.Sermi.carrega({ ids: window.Sermi.carrinho.itens().map((i) => i.id) }).ca
       + linha(casa ? 'Frete' : 'Retirada', casa ? 'Pelo CEP' : 'Grátis')
       + linha(casa ? 'Total sem o frete' : 'Total', S.brl(t), true);
   }
-  form.addEventListener('change', atualiza);
-  atualiza();
-  form.querySelector('.ct-retorno').hidden = true; /* quem enviou antes de a página carregar viu um aviso que não vale mais */
+  function desenha(l) {
+    itens = l;
+    ({ pix, cheio } = S.carrinho.totais(itens));
+    $('fc-itens').innerHTML = itens.map(({ p, qtd }) => `<li><img src="${p.img}" alt="" width="56" height="56"><span><strong>${p.nome}</strong><small>${qtd} ${qtd === 1 ? 'unidade' : 'unidades'}</small></span></li>`).join('');
+    const vezes = $('parcelas').value;
+    $('parcelas').innerHTML = Array.from({ length: 12 }, (_, i) => i + 1).map(n => `<option value="${n}">${n}x de ${S.brl(totalEm(n) / n)} ${JUROS[n] ? `com juros (total ${S.brl(totalEm(n))})` : 'sem juros'}</option>`).join('');
+    if (vezes) $('parcelas').value = vezes;
+    atualiza();
+  }
 
-  /* roda depois da conferência dos campos, em conta.js */
+  /* carrinho que não dá para finalizar: o aviso entra no lugar do formulário */
+  function quadro(icone, titulo, textos, botoes) {
+    form.hidden = true;
+    vazio.hidden = false;
+    vazio.innerHTML = `<div class="vazio">${S.ic(icone)}<h2>${titulo}</h2>${textos.map(t => `<p>${t}</p>`).join('')}${botoes}</div>`;
+  }
+  /* sem peça, com peça que não carregou ou com peça que não pode ser comprada, o formulário não abre */
+  async function abre() {
+    const l = await S.carrinho.confere(), presas = l.filter(i => i.falta);
+    if (!l.length) return quadro('carrinho', 'Seu carrinho está vazio', ['Escolha as peças para finalizar a compra.'], '<a class="btn btn-primario" href="categoria.html">Ver peças</a>');
+    if (presas.some(i => i.falta === 'carga')) return quadro('info', 'Não deu para carregar suas peças', ['Seu carrinho continua guardado. Confira sua internet e tente de novo.'], '<button class="btn btn-primario" type="button" data-tenta>Tentar de novo</button>');
+    if (presas.length) return quadro('info', 'Ajuste o carrinho para finalizar', presas.map(i => `<strong>${i.nome}</strong><br>${S.carrinho.problema(i)}`), '<a class="btn btn-primario" href="carrinho.html">Ajustar no carrinho</a>');
+    vazio.hidden = true;
+    form.hidden = false;
+    retorno.hidden = true; /* quem enviou antes de a página carregar viu um aviso que não vale mais */
+    $('fc-login').hidden = S.conta.ativa();
+    desenha(l);
+  }
+  vazio.addEventListener('click', async e => {
+    const b = e.target.closest('[data-tenta]'); if (!b) return;
+    b.disabled = true; b.textContent = 'Carregando...';
+    await abre();
+    (form.hidden ? vazio.querySelector('.btn') : $('nome')).focus();
+  });
+
+  $('loja').innerHTML = lojas.map((l, i) => `<option value="${i}">${l.nome}</option>`).join('');
+  form.addEventListener('change', () => { if (itens.length) atualiza(); });
+  abre();
+
+  /* roda depois da conferência dos campos, em conta.js. Sem itens a página ainda não carregou: fica o aviso de data-conta */
   form.addEventListener('submit', () => {
-    if (form.querySelector('.ct-retorno').hidden) return;
+    if (retorno.hidden || !itens.length) return;
     const pag = marcado('pagamento'), casa = marcado('entrega') === 'casa', n = Number($('parcelas').value);
     const PAGO = {
       pix: ['Pague com Pix', 'Na loja, o QR Code e o código para copiar aparecem aqui.'],
@@ -68,4 +91,4 @@ window.Sermi.carrega({ ids: window.Sermi.carrinho.itens().map((i) => i.id) }).ca
     scrollTo(0, 0);
     pronto.focus({ preventScroll: true });
   });
-});
+})();

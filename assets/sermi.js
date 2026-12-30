@@ -203,9 +203,25 @@
 
   /* ---------------- Carrinho (fica só neste navegador) ---------------- */
   const CHAVE = 'sermi-carrinho';
+  let semCatalogo = false; /* a última conferência não conseguiu baixar o catálogo */
   const carrinho = {
     itens() { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } },
-    lista() { return carrinho.itens().map(i => ({ ...i, p: catalogo().find(p => p.id === i.id) })).filter(i => i.p && i.qtd > 0); },
+    /* toda peça guardada, com o que impede a compra em `falta`: 'carga' = os dados dela não baixaram; 'loja' = saiu da loja; '' = nada.
+       Nenhuma some da lista: quem mostra ou fecha o pedido decide o que dizer. Com falta, `p` pode não existir */
+    situacao() {
+      const K = window.SERMI_CATALOGO;
+      return carrinho.itens().filter(i => i.qtd > 0).map(i => {
+        const p = catalogo().find(p => p.id === i.id);
+        const falta = semCatalogo || !p && (!K || i.id in K.onde) ? 'carga' : p ? '' : 'loja';
+        return { ...i, p, falta, nome: p ? p.nome : 'Peça cód. ' + i.id };
+      });
+    },
+    /* baixa os dados das peças do carrinho e devolve a situação */
+    async confere() {
+      try { await carrega({ ids: carrinho.itens().map(i => i.id) }); semCatalogo = false; } catch { semCatalogo = true; }
+      return carrinho.situacao();
+    },
+    problema: (i) => ({ carga: 'Não deu para carregar esta peça.', loja: 'Esta peça saiu da loja. Remova para finalizar.' })[i.falta] || '',
     /* itens, total no Pix e total cheio (cartão). Produto sem ficha conta pelo preço do Pix */
     totais(l) {
       const F = window.SERMI_FICHAS || {}, soma = (f) => l.reduce((t, i) => t + f(i) * i.qtd, 0);
@@ -289,25 +305,31 @@
       d.addEventListener('close', () => { document.documentElement.style.paddingRight = ''; });
     }
     const diz = (t) => { d.querySelector('.gc-aviso').textContent = t; };
+    const falhou = () => { d.querySelector('.gc-corpo').innerHTML = '<div class="gc-vazio"><p>Não deu para carregar o carrinho aqui.</p><a class="btn btn-primario" href="carrinho.html">Abrir a página do carrinho</a></div>'; };
+    function linha(i) {
+      const { p, qtd, nome } = i, erro = carrinho.problema(i);
+      return `<li class="gc-item" data-id="${i.id}">
+          <img src="${p ? p.img : 'assets/logo-sermi.svg'}" alt="" width="72" height="72">
+          <div>${p ? `<a class="ca-nome" href="produto.html?id=${p.id}">${nome}</a>
+            <div class="gc-linha"><div class="qtd"><button type="button" data-muda="-1" aria-label="Diminuir quantidade de ${attr(nome)}"${qtd < 2 ? ' disabled' : ''}>−</button><span>${qtd}</span><button type="button" data-muda="1" aria-label="Aumentar quantidade de ${attr(nome)}"${qtd >= p.est ? ' disabled' : ''}>+</button></div><strong>${brl(p.preco * qtd)}</strong></div>` : `<span class="ca-nome">${nome}</span>`}
+            ${erro ? `<p class="ct-erro">${erro}</p>` : ''}<button class="ca-tirar" type="button" aria-label="Remover ${attr(nome)}">Remover</button>
+          </div></li>`;
+    }
     function desenha() {
       const corpo = d.querySelector('.gc-corpo');
-      const l = carrinho.lista().sort((a, b) => (b.id === novo) - (a.id === novo));
-      const { n, pix, cheio } = carrinho.totais(l);
+      const l = carrinho.situacao().sort((a, b) => (b.id === novo) - (a.id === novo));
+      if (l.some(i => i.falta === 'carga')) return falhou();
+      const { n, pix, cheio } = carrinho.totais(l.filter(i => i.p)), preso = l.some(i => i.falta);
       d.querySelector('#gc-titulo').textContent = n ? `Carrinho (${n})` : 'Carrinho';
       if (!l.length) {
         corpo.innerHTML = `<div class="gc-vazio">${ic('carrinho')}<strong>Seu carrinho está vazio</strong><p>Busque pelo nome da peça ou escolha um departamento.</p><a class="btn btn-primario" href="categoria.html">Ver peças</a></div>`;
         return;
       }
-      corpo.innerHTML = `<ul class="gc-itens">${l.map(({ p, qtd }) => `<li class="gc-item" data-id="${p.id}">
-          <img src="${p.img}" alt="" width="72" height="72">
-          <div><a class="ca-nome" href="produto.html?id=${p.id}">${p.nome}</a>
-            <div class="gc-linha"><div class="qtd"><button type="button" data-muda="-1" aria-label="Diminuir quantidade de ${attr(p.nome)}"${qtd < 2 ? ' disabled' : ''}>−</button><span>${qtd}</span><button type="button" data-muda="1" aria-label="Aumentar quantidade de ${attr(p.nome)}"${qtd >= p.est ? ' disabled' : ''}>+</button></div><strong>${brl(p.preco * qtd)}</strong></div>
-            <button class="ca-tirar" type="button" aria-label="Remover ${attr(p.nome)}">Remover</button>
-          </div></li>`).join('')}</ul>
+      corpo.innerHTML = `<ul class="gc-itens">${l.map(linha).join('')}</ul>
         <div class="gc-fim">
           <p class="gc-total"><span>Total no Pix</span><strong>${brl(pix)}</strong></p>
           <p class="gc-cartao">No cartão, ${brl(cheio)} em até 6x sem juros. Frete calculado pelo CEP.</p>
-          <a class="btn btn-primario" href="finalizar.html">Finalizar compra</a>
+          ${preso ? '<a class="btn btn-primario" href="carrinho.html">Ajustar no carrinho</a>' : '<a class="btn btn-primario" href="finalizar.html">Finalizar compra</a>'}
           <div class="gc-outros"><a class="btn btn-contorno" href="carrinho.html">Ver carrinho</a><button class="btn btn-contorno gc-segue" type="button">Continuar comprando</button></div>
         </div>`;
     }
@@ -322,7 +344,7 @@
           d.showModal();
         }
         if (falta() && !window.SERMI_CATALOGO) d.querySelector('.gc-corpo').innerHTML = '<p class="gc-espera">Carregando seu carrinho...</p>';
-        prepara().then(desenha, () => { d.querySelector('.gc-corpo').innerHTML = '<div class="gc-vazio"><p>Não deu para carregar o carrinho aqui.</p><a class="btn btn-primario" href="carrinho.html">Abrir a página do carrinho</a></div>'; });
+        prepara().then(desenha, falhou);
       }
     };
   })();

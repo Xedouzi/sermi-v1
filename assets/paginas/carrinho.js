@@ -1,37 +1,55 @@
-/* catálogo em partes: baixa só os produtos desta página (assets/catalogo/) */
-window.Sermi.carrega({ ids: window.Sermi.carrinho.itens().map((i) => i.id) }).catch(() => {}).then(function () {
+window.Sermi.carrinho.confere().then(function () {
   const S = window.Sermi, alvo = document.getElementById('carrinho');
-  function desenha() {
-    const l = S.carrinho.lista();
-    if (!l.length) {
-      alvo.innerHTML = `<div class="vazio">${S.ic('carrinho')}<h3>Seu carrinho está vazio</h3><p>Busque pelo nome da peça ou escolha um departamento.</p><a class="btn btn-primario" href="categoria.html">Ver peças</a></div>`;
-      return;
-    }
-    const { n, pix, cheio } = S.carrinho.totais(l);
-    const zap = 'Olá! Quero ajuda com este pedido:\n' + l.map(i => `${i.qtd}x ${i.p.nome} (cód. ${i.p.sku})`).join('\n');
-    alvo.innerHTML = `<div class="ca-grade">
-      <ul class="ca-itens">${l.map(({ p, qtd }) => `<li class="ca-item" data-id="${p.id}">
+  const aviso = (t) => `<div class="ct-retorno ct-alerta" role="status"><p>${t}</p></div>`;
+  const linha = ({ p, qtd }) => `<li class="ca-item" data-id="${p.id}">
         <img src="${p.img}" alt="" width="96" height="96">
         <div class="ca-info"><a class="ca-nome" href="produto.html?id=${p.id}">${p.nome}</a><small>${p.marca}, cód. ${p.sku}</small><button class="ca-tirar" type="button" aria-label="Remover ${p.nome}">Remover</button></div>
         <div class="qtd"><button type="button" data-muda="-1" aria-label="Diminuir quantidade de ${p.nome}"${qtd < 2 ? ' disabled' : ''}>−</button><input value="${qtd}" aria-label="Quantidade de ${p.nome}" readonly><button type="button" data-muda="1" aria-label="Aumentar quantidade de ${p.nome}"${qtd >= p.est ? ' disabled' : ''}>+</button></div>
         <span class="ca-total">${S.brl(p.preco * qtd)}</span>
-      </li>`).join('')}</ul>
-      <aside class="ca-resumo" aria-label="Resumo do pedido">
-        <h2>Resumo</h2>
-        <dl>
+      </li>`;
+  /* peça sem os dados da loja: continua à vista, só dá para remover */
+  const semDados = (i) => `<li class="ca-item" data-id="${i.id}">
+        <img src="${i.p ? i.p.img : 'assets/logo-sermi.svg'}" alt="" width="96" height="96">
+        <div class="ca-info"><span class="ca-nome">${i.nome}</span><small>${i.qtd} ${i.qtd === 1 ? 'unidade' : 'unidades'}</small><p class="ct-erro">${S.carrinho.problema(i)}</p><button class="ca-tirar" type="button" aria-label="Remover ${i.nome}">Remover</button></div>
+      </li>`;
+  function desenha() {
+    const l = S.carrinho.situacao();
+    if (!l.length) {
+      alvo.innerHTML = `<div class="vazio">${S.ic('carrinho')}<h3>Seu carrinho está vazio</h3><p>Busque pelo nome da peça ou escolha um departamento.</p><a class="btn btn-primario" href="categoria.html">Ver peças</a></div>`;
+      return;
+    }
+    const carga = l.filter(i => i.falta === 'carga').length, presas = l.some(i => i.falta);
+    const { n, pix, cheio } = S.carrinho.totais(l.filter(i => i.p));
+    const zap = 'Olá! Quero ajuda com este pedido:\n' + l.map(i => `${i.qtd}x ${i.nome}${i.p ? ` (cód. ${i.p.sku})` : ''}`).join('\n');
+    const contas = `<dl>
           <div><dt>${n} ${n === 1 ? 'item' : 'itens'}</dt><dd>${S.brl(cheio)}</dd></div>
           <div><dt>Desconto no Pix</dt><dd>- ${S.brl(cheio - pix)}</dd></div>
           <div><dt>Frete</dt><dd>Calculado pelo CEP</dd></div>
           <div class="ca-soma"><dt>Total no Pix</dt><dd>${S.brl(pix)}</dd></div>
         </dl>
-        <p>No cartão, ${S.brl(cheio)} em até 6x sem juros.</p>
-        <a class="btn btn-primario" href="finalizar.html">Finalizar compra</a>
+        <p>No cartão, ${S.brl(cheio)} em até 6x sem juros.</p>`;
+    /* sem os dados de todas as peças não há total certo: no lugar das contas entra o aviso */
+    const fecha = carga ? aviso(`${carga === 1 ? 'Uma peça não carregou' : carga + ' peças não carregaram'}. Seu carrinho continua guardado. Confira sua internet e tente de novo.`) + '<button class="btn btn-primario" type="button" data-tenta>Tentar de novo</button>'
+      : contas + (presas ? aviso('Ajuste as peças marcadas para finalizar.') + '<button class="btn btn-primario" type="button" disabled>Finalizar compra</button>'
+        : '<a class="btn btn-primario" href="finalizar.html">Finalizar compra</a>');
+    alvo.innerHTML = `<div class="ca-grade">
+      <ul class="ca-itens">${l.map(i => i.falta === 'carga' || !i.p ? semDados(i) : linha(i)).join('')}</ul>
+      <aside class="ca-resumo" aria-label="Resumo do pedido">
+        <h2>Resumo</h2>
+        ${fecha}
         <a class="btn btn-contorno" href="${S.ZAP}?text=${encodeURIComponent(zap)}" target="_blank" rel="noopener">Pedir ajuda no WhatsApp</a>
         <a class="link-seta" href="categoria.html">Continuar comprando</a>
       </aside>
     </div>`;
   }
-  alvo.addEventListener('click', e => {
+  alvo.addEventListener('click', async e => {
+    const tenta = e.target.closest('[data-tenta]');
+    if (tenta) {
+      tenta.disabled = true; tenta.textContent = 'Carregando...';
+      await S.carrinho.confere();
+      desenha();
+      return alvo.querySelector('.btn').focus();
+    }
     const li = e.target.closest('.ca-item'); if (!li) return;
     const id = Number(li.dataset.id), muda = e.target.closest('[data-muda]');
     if (!muda && !e.target.closest('.ca-tirar')) return;

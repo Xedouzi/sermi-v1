@@ -2,7 +2,7 @@
    As datas contam a partir de hoje, para o exemplo não envelhecer. Nada é enviado. */
 (function () {
   'use strict';
-  const S = window.Sermi, F = window.SERMI_FICHAS;
+  const S = window.Sermi;
 
   /* páginas da conta pedem login e voltam para o mesmo lugar depois */
   if (document.body.dataset.privada !== undefined && !S.conta.ativa()) {
@@ -47,12 +47,16 @@
       : ['Pedido feito', 'Pagamento', 'Separação', 'Enviado', 'Entregue'];
 
   function completa(p) {
-    const itens = p.itens.map(([id, qtd]) => ({ qtd, p: S.catalogo().find(x => x.id === id) })).filter(i => i.p);
+    const todos = S.catalogo(), F = window.SERMI_FICHAS || {}, K = window.SERMI_CATALOGO;
+    const itens = p.itens.map(([id, qtd]) => { const x = todos.find(y => y.id === id); return { id, qtd, p: x && F[id] ? x : null, nome: x ? x.nome : id ? 'Peça cód. ' + id : 'Peça sem identificação' }; });
+    /* falta: peça sem dados. O pedido aparece inteiro e sem total, porque a soma sairia menor. 'carga' = não baixou; 'loja' = não existe mais */
+    const sem = itens.filter(i => !i.p), falta = !sem.length ? '' : sem.some(i => i.id && (!K || i.id in K.onde)) ? 'carga' : 'loja';
+    if (falta) return { ...p, itens, falta, total: null, data: p.etapas[0], st: STATUS[p.status], andando: !['entregue', 'cancelado'].includes(p.status), passos: passosDe(p) };
     const cheio = itens.reduce((t, i) => t + F[i.p.id].cheio * i.qtd, 0);
     const pix = itens.reduce((t, i) => t + i.p.preco * i.qtd, 0);
     const produtos = p.pag === 'cartao' ? p.pago || cheio : pix;
     return {
-      ...p, itens, cheio, desconto: p.pag === 'cartao' ? 0 : cheio - pix, juros: Math.max(0, produtos - cheio),
+      ...p, itens, falta, cheio, desconto: p.pag === 'cartao' ? 0 : cheio - pix, juros: Math.max(0, produtos - cheio),
       produtos, total: produtos + (p.frete || 0), data: p.etapas[0], st: STATUS[p.status],
       andando: !['entregue', 'cancelado'].includes(p.status), passos: passosDe(p)
     };
@@ -86,7 +90,7 @@
     });
   }
   window.SermiPedidos = {
-    lista: () => [...feitos(), ...EXEMPLOS].map(completa).filter(p => p.itens.length),
+    lista: () => [...feitos(), ...EXEMPLOS].map(completa),
     /* códigos de todos os produtos dos pedidos, para baixar só as partes do catálogo deles */
     ids: () => [...feitos(), ...EXEMPLOS].flatMap(p => p.itens.map(i => i[0])),
     cria(p) {
@@ -94,6 +98,8 @@
       try { localStorage.setItem(CHAVE, JSON.stringify([{ ...p, n, status: 'pagar', etapas: [new Date()] }, ...antes])); } catch { /* navegador sem armazenamento */ }
       return n;
     },
+    /* aviso de peça sem dados, para a lista e para a página do pedido */
+    alerta: falta => `<div class="pe-alerta" role="status">${S.ic('info')}<p>${falta === 'carga' ? 'Alguns dados não carregaram, e o total pode não aparecer. Confira sua internet e tente de novo.' : 'Uma peça deste pedido saiu da loja, e por isso o total não aparece.'}</p>${falta === 'carga' ? '<button class="btn btn-contorno" type="button" onclick="location.reload()">Tentar de novo</button>' : ''}</div>`,
     etiqueta: p => `<span class="cl-status cl-${p.st.tom}">${S.ic(p.st.icone)}${p.st.nome}</span>`,
     recado, curta, longa, ENDERECO
   };

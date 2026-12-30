@@ -23,15 +23,15 @@ window.Sermi.carrega({ ids: [...window.Sermi.carrinho.itens().map((i) => i.id), 
   const linha = p => {
     const n = p.itens.reduce((t, i) => t + i.qtd, 0), mais = p.itens.length - 1;
     return `<li><a class="cl-pedido" href="pedido.html?n=${p.n}">
-      <img src="${p.itens[0].p.img}" alt="" width="72" height="72">
-      <span class="cl-pedido-info">${P.etiqueta(p)}<strong>${p.itens[0].p.nome}</strong>${mais ? `<small>e mais ${mais} ${mais === 1 ? 'produto' : 'produtos'}</small>` : ''}${p.andando ? `<span class="cl-recado">${P.recado(p)}</span>` : ''}</span>
-      <span class="cl-pedido-fim"><small>Pedido ${p.n}, ${P.curta(p.data)}</small><strong>${S.brl(p.total)}</strong><small>${n} ${n === 1 ? 'item' : 'itens'}${p.frete === null ? ', sem o frete' : ''}</small></span>
+      <img src="${p.itens[0].p ? p.itens[0].p.img : 'assets/logo-sermi.svg'}" alt="" width="72" height="72">
+      <span class="cl-pedido-info">${P.etiqueta(p)}<strong>${p.itens[0].nome}</strong>${mais ? `<small>e mais ${mais} ${mais === 1 ? 'produto' : 'produtos'}</small>` : ''}${p.andando ? `<span class="cl-recado">${P.recado(p)}</span>` : ''}</span>
+      <span class="cl-pedido-fim"><small>Pedido ${p.n}, ${P.curta(p.data)}</small><strong>${p.falta ? 'Total indisponível' : S.brl(p.total)}</strong><small>${n} ${n === 1 ? 'item' : 'itens'}${p.frete === null && !p.falta ? ', sem o frete' : ''}</small></span>
       ${S.ic('dir', 'icone cl-seta')}
     </a></li>`;
   };
   const grupo = (t, l) => l.length ? `<h3>${t}</h3><ul class="cl-pedidos">${l.map(linha).join('')}</ul>` : '';
   $('pedidos-lista').innerHTML = pedidos.length
-    ? grupo('Em andamento', pedidos.filter(p => p.andando)) + grupo('Anteriores', pedidos.filter(p => !p.andando))
+    ? (pedidos.some(p => p.falta === 'carga') ? P.alerta('carga') : '') + grupo('Em andamento', pedidos.filter(p => p.andando)) + grupo('Anteriores', pedidos.filter(p => !p.andando))
     : `<div class="vazio">${S.ic('caixa')}<h3>Você ainda não tem pedidos</h3><p>Quando comprar, você acompanha cada etapa por aqui.</p><a class="btn btn-primario" href="categoria.html">Ver peças</a></div>`;
 
   /* ---- Dados ---- */

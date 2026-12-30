@@ -65,7 +65,10 @@ window.Sermi.carrega({ ids: [...window.Sermi.carrinho.itens().map((i) => i.id), 
     <div class="ca-grade pd-grade">
       <section aria-labelledby="t-itens">
         <h2 id="t-itens">Produtos</h2>
-        <ul class="ca-itens">${p.itens.map(({ p: x, qtd }) => {
+        <ul class="ca-itens">${p.itens.map(({ p: x, qtd, nome }) => {
+          if (p.falta) return `<li class="ca-item pd-item">
+          <img src="${x ? x.img : 'assets/logo-sermi.svg'}" alt="" width="96" height="96">
+          <div class="ca-info">${x ? `<a class="ca-nome" href="produto.html?id=${x.id}">${nome}</a><small>${x.marca}, cód. ${x.sku}</small>` : `<span class="ca-nome">${nome}</span>`}<small>${qtd} ${qtd === 1 ? 'unidade' : 'unidades'}</small>${x ? '' : `<p class="ct-erro">${p.falta === 'carga' ? 'Não deu para carregar esta peça.' : 'Esta peça saiu da loja.'}</p>`}</div></li>`;
           const unit = p.produtos / (p.cheio - p.desconto + p.juros) * (p.pag === 'cartao' ? window.SERMI_FICHAS[x.id].cheio : x.preco);
           return `<li class="ca-item pd-item">
           <img src="${x.img}" alt="" width="96" height="96">
@@ -76,14 +79,14 @@ window.Sermi.carrega({ ids: [...window.Sermi.carrinho.itens().map((i) => i.id), 
 
       <aside class="ca-resumo" aria-label="Pagamento e entrega">
         <h2>Pagamento</h2>
-        <p>${PAG[p.pag]}${p.vezes ? `, ${p.vezes}x de ${S.brl(p.total / p.vezes)}` : ''}</p>
-        <dl>
+        <p>${PAG[p.pag]}${p.vezes ? `, ${p.vezes}x${p.falta ? '' : ` de ${S.brl(p.total / p.vezes)}`}` : ''}</p>
+        ${p.falta ? P.alerta(p.falta) : `<dl>
           ${linha('Produtos', S.brl(p.cheio))}
           ${p.desconto > .004 ? linha('Desconto à vista', '- ' + S.brl(p.desconto)) : ''}
           ${p.juros > .004 ? linha('Juros do cartão', S.brl(p.juros)) : ''}
           ${linha(p.loja ? 'Retirada' : 'Frete', p.loja ? 'Grátis' : semFrete ? 'Pelo CEP' : S.brl(p.frete))}
           ${linha(semFrete ? 'Total sem o frete' : 'Total', S.brl(p.total), true)}
-        </dl>
+        </dl>`}
         <div class="pd-entrega">
           <h2>${p.loja ? 'Retirada na loja' : 'Entrega'}</h2>
           ${loja ? `<p><strong>${loja.nome}</strong><br>${loja.end}<br><a href="tel:+55${loja.fone.replace(/\D/g, '')}">${loja.fone}</a></p>`

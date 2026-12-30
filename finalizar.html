@@ -23,7 +23,7 @@
     </ol>
     <h1>Finalizar compra</h1>
     <div id="fc-vazio" hidden></div>
-    <form class="ca-grade" id="fc-form" data-conta="O pedido ainda não foi feito. A página não terminou de carregar: espere um pouco ou recarregue.">
+    <form onsubmit="return false" class="ca-grade" id="fc-form" data-conta="O pedido ainda não foi feito. A página não terminou de carregar: espere um pouco ou recarregue.">
       <div class="fc-passos">
         <fieldset class="ct-cartao">
           <legend><span class="cc-num">1</span>Seus dados</legend>
@@ -99,6 +99,14 @@
 </main>
 
 <div id="rodape"></div>
+<script>
+/* sem sermi.js não há cabeçalho nem conferência dos campos: avisa no lugar do formulário */
+addEventListener('error', function (e) {
+  if (!/\/sermi\.js/.test(e.target.src || '')) return;
+  document.documentElement.className = '';
+  document.querySelector('main').innerHTML = '<div class="container"><div class="vazio" role="alert" style="margin-block:3rem"><h1>Não deu para carregar esta página</h1><p>Confira sua internet e recarregue.</p><button class="btn btn-primario" type="button" onclick="location.reload()">Recarregar</button></div></div>';
+}, true);
+</script>
 <script src="assets/sermi.js?v=202612301044"></script>
 <script src="assets/vitrines.js?v=202612301044"></script>
 <script src="assets/fichas.js?v=202612301044"></script>

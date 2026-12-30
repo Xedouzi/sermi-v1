@@ -305,14 +305,15 @@
   document.addEventListener('click', e => { const b = e.target.closest('[data-comprar]'); if (b) carrinho.soma(Number(b.dataset.comprar)); });
 
   /* script da página que não baixou: troca o conteúdo por um aviso, em vez de deixar a tela vazia ou pela metade.
-     Na finalização, conta.js e pedidos.js também são obrigatórios: sem eles não há conferência nem pedido */
+     pedidos.js e conta.js também são obrigatórios nas páginas que os usam */
   addEventListener('error', e => {
     const src = e.target.tagName === 'SCRIPT' ? e.target.src : '';
-    if (src.includes('/paginas/') || document.body.dataset.pagina === 'finalizar' && /\/(conta|pedidos)\.js/.test(src)) falha();
+    if (/\/(paginas\/|pedidos\.js)/.test(src)) falha();
+    /* sem conta.js ninguém confere os campos. No Suporte só o formulário sai; o resto da página não depende dele */
+    if (/\/conta\.js/.test(src) && document.querySelector('form[data-conta]')) falha(document.getElementById('fale') || undefined);
   }, true);
-  function falha() {
+  function falha(m = document.querySelector('main')) {
     document.documentElement.classList.remove('abrindo');
-    const m = document.querySelector('main');
     m.innerHTML = `<div class="container"><div class="vazio" role="alert" style="margin-block:3rem">${ic('info')}<h1>Não deu para carregar esta página</h1><p>Confira sua internet e recarregue.</p><button class="btn btn-primario" type="button">Recarregar</button></div></div>`;
     m.querySelector('button').addEventListener('click', () => location.reload());
   }

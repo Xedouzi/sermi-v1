@@ -26,7 +26,7 @@
         <h1>Criar conta</h1>
         <p>Já tem cadastro? <a href="entrar.html">Entrar</a></p>
       </div>
-      <form class="ct-cartao" id="cadastro" data-conta="Tudo certo. Na loja, a conta seria criada agora.">
+      <form onsubmit="return false" class="ct-cartao" id="cadastro" data-conta="Tudo certo. Na loja, a conta seria criada agora.">
         <fieldset class="ct-tipos">
           <legend>Para quem é a conta?</legend>
           <label class="ct-tipo"><input type="radio" name="tipo_pessoa" value="PF" checked><span class="pe-icone" data-icone="usuario"></span><span><strong>Para mim</strong><small>Com CPF</small></span></label>
@@ -96,11 +96,20 @@
 </main>
 
 <div id="rodape"></div>
+<script>
+/* sem sermi.js não há cabeçalho nem conferência dos campos: avisa no lugar do formulário */
+addEventListener('error', function (e) {
+  if (!/\/sermi\.js/.test(e.target.src || '')) return;
+  document.documentElement.className = '';
+  document.querySelector('main').innerHTML = '<div class="container"><div class="vazio" role="alert" style="margin-block:3rem"><h1>Não deu para carregar esta página</h1><p>Confira sua internet e recarregue.</p><button class="btn btn-primario" type="button" onclick="location.reload()">Recarregar</button></div></div>';
+}, true);
+</script>
 <script src="assets/sermi.js?v=202612301044"></script>
 <script src="assets/conta.js?v=202612301044"></script>
 <script>
 (function () {
   const f = document.getElementById('cadastro');
+  if (!f) return; /* conta.js não baixou: o aviso já está na tela */
   function tipo(t) {
     f.querySelectorAll('[data-tipo]').forEach(b => { b.hidden = b.disabled = b.dataset.tipo !== t; });
   }

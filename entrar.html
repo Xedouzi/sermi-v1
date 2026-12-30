@@ -24,7 +24,7 @@
       <section class="ct-cartao" aria-labelledby="t-entrar">
         <h1 id="t-entrar">Entrar</h1>
 
-        <form data-tela="senha" data-conta="Tudo certo. Abrindo sua conta.">
+        <form onsubmit="return false" data-tela="senha" data-conta="Tudo certo. Abrindo sua conta.">
           <div class="campo"><label for="username">E-mail, CPF ou CNPJ</label><input class="input" id="username" name="username" type="text" autocomplete="username" data-vazio="Digite seu e-mail, CPF ou CNPJ." required></div>
           <div class="campo"><label for="password">Senha</label><div class="ct-senha"><input class="input" id="password" name="password" type="password" autocomplete="current-password" data-vazio="Digite sua senha." required><button type="button" data-mostrar="password" aria-label="Mostrar senha">Mostrar</button></div></div>
           <button class="ct-link" type="button" data-ir="esqueci">Esqueci a senha</button>
@@ -33,7 +33,7 @@
           <p class="ct-retorno" role="status" hidden></p>
         </form>
 
-        <form data-tela="codigo" data-conta="Código enviado. Na loja, o próximo passo é digitar o código." hidden>
+        <form onsubmit="return false" data-tela="codigo" data-conta="Código enviado. Na loja, o próximo passo é digitar o código." hidden>
           <p>Entre sem senha. Enviamos um código de acesso para o e-mail do seu cadastro.</p>
           <div class="campo"><label for="username-codigo">E-mail, CPF ou CNPJ</label><input class="input" id="username-codigo" name="username-codigo" type="text" autocomplete="username" data-vazio="Digite seu e-mail, CPF ou CNPJ." required></div>
           <button class="btn btn-primario btn-bloco" type="submit">Enviar código</button>
@@ -41,7 +41,7 @@
           <p class="ct-retorno" role="status" hidden></p>
         </form>
 
-        <form data-tela="esqueci" data-conta="Pedido recebido. Na loja, o e-mail para criar a senha nova sairia agora." hidden>
+        <form onsubmit="return false" data-tela="esqueci" data-conta="Pedido recebido. Na loja, o e-mail para criar a senha nova sairia agora." hidden>
           <p>Digite o e-mail do seu cadastro para criar uma senha nova.</p>
           <div class="campo"><label for="email-senha">E-mail</label><input class="input" id="email-senha" name="email-senha" type="email" autocomplete="email" data-vazio="Digite seu e-mail." required></div>
           <button class="btn btn-primario btn-bloco" type="submit">Recuperar senha</button>
@@ -63,11 +63,20 @@
 </main>
 
 <div id="rodape"></div>
+<script>
+/* sem sermi.js não há cabeçalho nem conferência dos campos: avisa no lugar do formulário */
+addEventListener('error', function (e) {
+  if (!/\/sermi\.js/.test(e.target.src || '')) return;
+  document.documentElement.className = '';
+  document.querySelector('main').innerHTML = '<div class="container"><div class="vazio" role="alert" style="margin-block:3rem"><h1>Não deu para carregar esta página</h1><p>Confira sua internet e recarregue.</p><button class="btn btn-primario" type="button" onclick="location.reload()">Recarregar</button></div></div>';
+}, true);
+</script>
 <script src="assets/sermi.js?v=202612301044"></script>
 <script src="assets/conta.js?v=202612301044"></script>
 <script>
 (function () {
   const telas = [...document.querySelectorAll('[data-tela]')];
+  if (!telas.length) return; /* conta.js não baixou: o aviso já está na tela */
   const TITULO = { senha: 'Entrar', codigo: 'Entrar com código', esqueci: 'Recuperar senha' };
   document.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => {
     telas.forEach(t => { t.hidden = t.dataset.tela !== b.dataset.ir; });

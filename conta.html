@@ -42,7 +42,7 @@
 
         <section data-secao="dados" aria-labelledby="t-dados" hidden>
           <h2 id="t-dados" tabindex="-1">Meus dados</h2>
-          <form data-conta="Tudo certo. Na loja, os dados seriam salvos agora.">
+          <form onsubmit="return false" data-conta="Tudo certo. Na loja, os dados seriam salvos agora.">
             <div class="ct-grade">
               <div class="campo"><label for="nome">Nome completo</label><input class="input" id="nome" name="nome" type="text" autocomplete="name" data-vazio="Digite seu nome." required></div>
               <div class="campo"><label for="cpf">CPF <span>(para corrigir, fale com a loja)</span></label><input class="input" id="cpf" name="cpf" type="text" disabled></div>
@@ -54,7 +54,7 @@
           </form>
 
           <h3>Trocar senha</h3>
-          <form data-conta="Tudo certo. Na loja, a senha seria trocada agora.">
+          <form onsubmit="return false" data-conta="Tudo certo. Na loja, a senha seria trocada agora.">
             <div class="ct-grade">
               <div class="campo"><label for="senha-atual">Senha atual</label><div class="ct-senha"><input class="input" id="senha-atual" name="senha-atual" type="password" autocomplete="current-password" data-vazio="Digite a senha atual." required><button type="button" data-mostrar="senha-atual" aria-label="Mostrar senha">Mostrar</button></div></div>
               <div class="campo"><label for="senha-nova">Senha nova</label><div class="ct-senha"><input class="input" id="senha-nova" name="senha-nova" type="password" autocomplete="new-password" data-vazio="Digite a senha nova." required><button type="button" data-mostrar="senha-nova" aria-label="Mostrar senha">Mostrar</button></div></div>
@@ -69,7 +69,7 @@
           <ul class="cl-enderecos" id="enderecos-lista"></ul>
           <p class="cl-desfazer" id="desfazer" role="status"></p>
           <button class="btn btn-contorno" id="novo-endereco" type="button">Adicionar endereço</button>
-          <form id="form-endereco" data-conta="ok" hidden>
+          <form onsubmit="return false" id="form-endereco" data-conta="ok" hidden>
             <h3 id="t-form">Endereço novo</h3>
             <div class="ct-grade ct-endereco">
               <div class="campo ct-4"><label for="apelido">Nome do endereço</label><input class="input" id="apelido" name="nome" type="text" placeholder="Casa, oficina" data-vazio="Dê um nome, como Casa." required></div>
@@ -97,6 +97,14 @@
 </dialog>
 
 <div id="rodape"></div>
+<script>
+/* sem sermi.js não há cabeçalho nem conferência dos campos: avisa no lugar do formulário */
+addEventListener('error', function (e) {
+  if (!/\/sermi\.js/.test(e.target.src || '')) return;
+  document.documentElement.className = '';
+  document.querySelector('main').innerHTML = '<div class="container"><div class="vazio" role="alert" style="margin-block:3rem"><h1>Não deu para carregar esta página</h1><p>Confira sua internet e recarregue.</p><button class="btn btn-primario" type="button" onclick="location.reload()">Recarregar</button></div></div>';
+}, true);
+</script>
 <script src="assets/sermi.js?v=202612301044"></script>
 <script src="assets/vitrines.js?v=202612301044"></script>
 <script src="assets/fichas.js?v=202612301044"></script>

@@ -31,7 +31,7 @@ window.SERMI_VITRINES = {
    "preco": 52.55,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/uploads/produtos/foto/sgkuhpep/63714-1.png",
    "href": "https://www.sermi.com.br/produto/oleo-motor-mobil-5w30-api-sm-sn-alta-performance-1-litro/",
-   "est": 1,
+   "est": 0,
    "tipos": [
     "carro"
    ],
@@ -67,7 +67,7 @@ window.SERMI_VITRINES = {
    "preco": 56.35,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/8ff0ec9520b896d6a8aced0cfc853fad0418508a/6689543ee805b.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-bardahl-power-diesel-500ml-72067/",
-   "est": 43,
+   "est": 41,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -178,7 +178,7 @@ window.SERMI_VITRINES = {
    "preco": 56.35,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/8ff0ec9520b896d6a8aced0cfc853fad0418508a/6689543ee805b.jpg",
    "href": "https://www.sermi.com.br/produto/aditivo-bardahl-power-diesel-500ml-72067/",
-   "est": 43,
+   "est": 41,
    "tipos": [],
    "aplica": "",
    "vendas": 0,
@@ -306,7 +306,7 @@ window.SERMI_VITRINES = {
    "preco": 122.63,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/87d6a4fcf88e8db91a794eeff927a74bfaa1b8f8/64b836bb86dc5.jpg",
    "href": "https://www.sermi.com.br/produto/pacote-de-rebite-aluminio-10x14-para-lona-de-freio-linha-pesada-caminhoes-71623/",
-   "est": 41,
+   "est": 40,
    "tipos": [
     "caminhao"
    ],
@@ -591,7 +591,7 @@ window.SERMI_VITRINES = {
    "preco": 466.88,
    "img": "https://cdn.shoppub.io/cdn-cgi/image/w=400,h=400,q=80,f=auto/sermi/media/migration/23f8a0f20bec88adf04ef33234957f8f64e450e0/66620b2b290b1.jpg",
    "href": "https://www.sermi.com.br/produto/bomba-d-agua-vw-gol-saveiro-voyage-fox-up-nivus-t-cross-virtus-1-0-12v-1-6-16v-2015-indisa-452506-64885/",
-   "est": 5,
+   "est": 4,
    "tipos": [
     "carro",
     "picape"
